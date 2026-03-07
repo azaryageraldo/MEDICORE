@@ -1,0 +1,6 @@
+@import "tailwindcss";
+
+/* Komponen Tambahan Jika Diperlukan */
+@layer components {
+  /* ... */
+}
