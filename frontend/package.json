@@ -10,7 +10,19 @@
   },
   "dependencies": {
     "@tailwindcss/vite": "^4.2.1",
-    "vue": "^3.4.35"
+    "@tanstack/vue-table": "^8.21.3",
+    "@vueuse/core": "^14.2.1",
+    "apexcharts": "^5.10.3",
+    "class-variance-authority": "^0.7.1",
+    "clsx": "^2.1.1",
+    "lucide-vue-next": "^0.577.0",
+    "radix-vue": "^1.9.17",
+    "reka-ui": "^2.9.0",
+    "tailwind-merge": "^3.5.0",
+    "tailwindcss-animate": "^1.0.7",
+    "vue": "^3.4.35",
+    "vue-router": "^4.6.4",
+    "vue3-apexcharts": "^1.11.1"
   },
   "devDependencies": {
     "@vitejs/plugin-vue": "^5.1.2",

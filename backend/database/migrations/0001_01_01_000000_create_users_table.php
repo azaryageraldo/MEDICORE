@@ -13,10 +13,13 @@ return new class extends Migration
     {
         Schema::create('users', function (Blueprint $table) {
             $table->id();
+            $table->foreignId('hospital_id')->nullable(); // Foreign key added later to avoid issues
             $table->string('name');
             $table->string('email')->unique();
             $table->timestamp('email_verified_at')->nullable();
             $table->string('password');
+            $table->enum('role', ['super_admin', 'admin_rs', 'doctor', 'nurse', 'cashier'])->default('admin_rs');
+            $table->string('specialization')->nullable(); // Only for doctors
             $table->rememberToken();
             $table->timestamps();
         });
