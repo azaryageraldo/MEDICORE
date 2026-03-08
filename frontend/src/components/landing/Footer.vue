@@ -10,7 +10,7 @@ import { MapPin, Phone, Mail, Instagram, Facebook, Linkedin, Twitter } from 'luc
           <!-- Brand Column -->
           <div class="md:col-span-5 lg:col-span-4">
             <div class="mb-6">
-              <img src="/asset/logo.png" alt="Medicore Logo" class="h-32 w-auto brightness-0 invert opacity-90 hover:opacity-100 transition-opacity" />
+              <img src="/asset/logo.png" alt="Medicore Logo" class="h-15 w-auto brightness-0 invert opacity-90 hover:opacity-100 transition-opacity" />
             </div>
             <p class="mb-8 text-slate-400 leading-relaxed text-[15px] pr-4">
               Sistem Informasi Manajemen Rumah Sakit (SIMRS) berbasis cloud modern yang dirancang khusus untuk meningkatkan utilitas operasional dan efisiensi tenaga medis di era digital.

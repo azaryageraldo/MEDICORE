@@ -1,6 +1,7 @@
 <script setup>
 import { computed } from "vue";
-import { useRoute } from "vue-router";
+import { useRoute, useRouter } from "vue-router";
+import api from "@/services/api";
 import {
   LayoutDashboard,
   Users,
@@ -22,6 +23,22 @@ const menuItems = [
   { name: "Farmasi", icon: Pill, path: "/pharmacy" },
   { name: "Tagihan", icon: DollarSign, path: "/billing" },
 ];
+
+const router = useRouter();
+
+const handleLogout = async () => {
+    try {
+        // Revoke token on the server
+        await api.post('/auth/logout');
+    } catch (error) {
+        console.error("Failed to revoke token on server", error);
+    } finally {
+        // Always clean up locally
+        localStorage.removeItem('auth_token');
+        localStorage.removeItem('user');
+        router.push('/login');
+    }
+};
 </script>
 
 <template>
@@ -30,10 +47,7 @@ const menuItems = [
   >
     <!-- Logo -->
     <div class="flex h-16 shrink-0 items-center border-b px-6">
-      <HeartPulse class="h-6 w-6 text-teal-600 mr-2" />
-      <span class="text-xl font-bold font-sans text-slate-800 tracking-tight"
-        >HospitaSys</span
-      >
+      <img src="/asset/logo.png" alt="Medicore Logo" class="h-32 w-auto" />
     </div>
 
     <!-- Navigation -->
@@ -65,6 +79,7 @@ const menuItems = [
         </li>
         <li>
           <button
+            @click="handleLogout"
             class="flex w-full items-center gap-3 rounded-md px-3 py-2 text-sm font-medium transition-colors hover:bg-red-50 hover:text-red-700 text-slate-600"
           >
             <LogOut class="h-5 w-5 text-slate-400 group-hover:text-red-500" />

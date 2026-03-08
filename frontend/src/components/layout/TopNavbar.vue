@@ -10,6 +10,37 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
+import { ref, onMounted, computed } from "vue";
+import { useRouter } from "vue-router";
+import api from "@/services/api";
+
+const router = useRouter();
+const user = ref({ name: 'Pengguna', email: '' });
+
+onMounted(() => {
+    const userData = localStorage.getItem('user');
+    if (userData) {
+        try {
+            user.value = JSON.parse(userData);
+        } catch(e) {}
+    }
+});
+
+const getInitials = computed(() => {
+    return user.value.name.substring(0, 2).toUpperCase();
+});
+
+const handleLogout = async () => {
+    try {
+        await api.post('/auth/logout');
+    } catch (error) {
+        console.error("Logout failed", error);
+    } finally {
+        localStorage.removeItem('auth_token');
+        localStorage.removeItem('user');
+        router.push('/login');
+    }
+};
 </script>
 
 <template>
@@ -54,7 +85,7 @@ import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
               <AvatarImage src="" alt="User" />
               <AvatarFallback
                 class="bg-teal-100 text-teal-700 font-semibold font-sans"
-                >SA</AvatarFallback
+                >{{ getInitials }}</AvatarFallback
               >
             </Avatar>
           </Button>
@@ -63,10 +94,10 @@ import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
           <DropdownMenuLabel>
             <div class="flex flex-col space-y-1">
               <p class="text-sm font-medium leading-none">
-                Super Administrator
+                {{ user.name }}
               </p>
               <p class="text-xs leading-none text-slate-500">
-                superadmin@medicore.com
+                {{ user.email }}
               </p>
             </div>
           </DropdownMenuLabel>
@@ -74,7 +105,7 @@ import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
           <DropdownMenuItem> Profil Saya </DropdownMenuItem>
           <DropdownMenuItem> Pengaturan Akun </DropdownMenuItem>
           <DropdownMenuSeparator />
-          <DropdownMenuItem class="text-red-600 cursor-pointer">
+          <DropdownMenuItem @click="handleLogout" class="text-red-600 cursor-pointer">
             Keluar
           </DropdownMenuItem>
         </DropdownMenuContent>

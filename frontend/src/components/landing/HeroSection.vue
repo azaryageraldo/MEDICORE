@@ -18,7 +18,7 @@ import { ShieldCheck, Activity, Users } from 'lucide-vue-next';
             Sistem Manajemen Klinik & Rumah Sakit #1
           </div>
           
-          <h1 class="text-5xl lg:text-h1 lg:text-[4rem] font-extrabold tracking-tight text-slate-900 mb-6 leading-[1.15]">
+          <h1 class="text-4xl md:text-5xl lg:text-[4rem] font-extrabold tracking-tight text-slate-900 mb-6 leading-[1.2] lg:leading-[1.15]">
             Modernisasi <span class="text-transparent bg-clip-text bg-gradient-to-r from-teal-600 to-cyan-500">Pelayanan Kesehatan</span> Anda
           </h1>
           
