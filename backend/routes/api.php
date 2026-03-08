@@ -2,8 +2,8 @@
 
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
-use App\Http\Controllers\Api\LandingPageController;
-use App\Http\Controllers\Api\AuthController;
+use App\Http\Controllers\Landing\LandingPageController;
+use App\Http\Controllers\Auth\AuthController;
 
 // Public Data
 Route::get('/landing', [LandingPageController::class, 'index']);
