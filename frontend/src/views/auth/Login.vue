@@ -38,8 +38,16 @@ const handleLogin = async () => {
         localStorage.setItem('auth_token', response.data.access_token);
         localStorage.setItem('user', JSON.stringify(response.data.user));
         
-        // Redirect to dashboard
-        router.push('/dashboard');
+        // Define map route berdasarkan modul.txt role mapping
+        const routeMaps = {
+            'super_admin': '/superadmin/dashboard',
+            'admin_rs': '/admin-hospital/dashboard',
+            'doctor': '/doctor/dashboard',
+            'nurse': '/nurse/dashboard',
+            'cashier': '/cashier/dashboard',
+        };
+        const redirectPath = routeMaps[response.data.user.role] || '/';
+        router.push(redirectPath);
     } catch (error) {
         if (error.response && error.response.status === 422) {
             errors.value = error.response.data.errors;
@@ -138,7 +146,7 @@ const handleLogin = async () => {
 
           <div class="flex items-center justify-between">
             <div class="flex items-center">
-              <input id="remember-me" name="remember-me" type="checkbox" class="h-4 w-4 text-teal-600 focus:ring-teal-500 border-gray-300 rounded" />
+              <input id="remember-me" name="remember-me" type="checkbox" class="h-4 w-4 text-teal-600 focus:ring-teal-500 border-slate-300 rounded" />
               <label for="remember-me" class="ml-2 block text-sm text-slate-700">
                 Ingat saya
               </label>

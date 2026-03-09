@@ -73,7 +73,8 @@ class AuthController extends Controller
             ]);
         }
 
-        if (is_null($user->email_verified_at)) {
+        // Only require email verification for admin_rs role (who registers manually)
+        if ($user->role === 'admin_rs' && is_null($user->email_verified_at)) {
             throw ValidationException::withMessages([
                 'email' => ['Akun Anda belum diverifikasi. Masukkan kode OTP terlebih dahulu untuk melanjutkan.'],
             ]);

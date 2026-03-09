@@ -1,8 +1,8 @@
 import { createRouter, createWebHistory } from 'vue-router'
-import Dashboard from '@/views/Dashboard.vue'
 import LandingPage from '@/views/LandingPage.vue'
 import Login from '@/views/auth/Login.vue'
 import Register from '@/views/auth/Register.vue'
+import SuperAdminDashboard from '@/views/SuperAdmin/Dashboard.vue'
 
 const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
@@ -25,9 +25,9 @@ const router = createRouter({
       meta: { guestOnly: true }
     },
     {
-      path: '/dashboard',
-      name: 'dashboard',
-      component: Dashboard,
+      path: '/superadmin/dashboard',
+      name: 'superadmin.dashboard',
+      component: SuperAdminDashboard,
       meta: { requiresAuth: true }
     }
   ],
@@ -43,7 +43,19 @@ router.beforeEach((to, from, next) => {
   if (to.meta.requiresAuth && !token) {
     next('/login')
   } else if (to.meta.guestOnly && token) {
-    next('/dashboard')
+    try {
+      const user = JSON.parse(localStorage.getItem('user'));
+      const routeMaps = {
+          'super_admin': '/superadmin/dashboard',
+          'admin_rs': '/admin-hospital/dashboard',
+          'doctor': '/doctor/dashboard',
+          'nurse': '/nurse/dashboard',
+          'cashier': '/cashier/dashboard',
+      };
+      next(routeMaps[user?.role] || '/');
+    } catch {
+      next('/');
+    }
   } else {
     next()
   }

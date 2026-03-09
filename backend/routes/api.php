@@ -21,4 +21,9 @@ Route::middleware('auth:sanctum')->group(function () {
     
     Route::get('/auth/me', [AuthController::class, 'me']);
     Route::post('/auth/logout', [AuthController::class, 'logout']);
+    
+    // SuperAdmin Routes
+    Route::prefix('superadmin')->group(function () {
+        Route::get('/dashboard', [\App\Http\Controllers\SuperAdmin\DashboardController::class, 'index']);
+    });
 });
