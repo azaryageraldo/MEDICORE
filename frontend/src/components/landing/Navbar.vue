@@ -36,7 +36,7 @@ const scrollTo = (id, event) => {
       
       <!-- CTA Buttons & Mobile Toggle -->
       <div class="flex items-center gap-3">
-        <router-link to="/dashboard" class="hidden sm:inline-flex">
+        <router-link to="/login" class="hidden sm:inline-flex">
           <Button variant="ghost" class="text-teal-700 hover:text-teal-800 hover:bg-teal-50 font-semibold rounded-full px-5">Masuk</Button>
         </router-link>
         <Button class="hidden md:inline-flex bg-teal-600 hover:bg-teal-700 text-white rounded-full font-semibold px-6 shadow-md shadow-teal-500/20">Coba Gratis</Button>
@@ -58,7 +58,7 @@ const scrollTo = (id, event) => {
         <a href="#faq" @click="(e) => scrollTo('faq', e)" class="block text-left text-[17px] py-3 hover:text-teal-600">FAQ</a>
         
         <div class="pt-4 flex flex-col gap-3 pb-2">
-          <router-link to="/dashboard" class="w-full">
+          <router-link to="/login" class="w-full">
               <Button variant="outline" class="w-full justify-center text-teal-700 border-teal-200 hover:bg-teal-50 h-12 text-[17px]">Masuk Dashboard</Button>
           </router-link>
           <Button class="w-full justify-center bg-teal-600 hover:bg-teal-700 text-white h-12 text-[17px] shadow-lg shadow-teal-500/20">Coba Gratis</Button>
