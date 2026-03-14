@@ -25,5 +25,6 @@ Route::middleware('auth:sanctum')->group(function () {
     // SuperAdmin Routes
     Route::prefix('superadmin')->group(function () {
         Route::get('/dashboard', [\App\Http\Controllers\SuperAdmin\DashboardController::class, 'index']);
+        Route::apiResource('hospitals', \App\Http\Controllers\SuperAdmin\HospitalController::class);
     });
 });
