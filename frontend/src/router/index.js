@@ -3,6 +3,7 @@ import LandingPage from '@/views/LandingPage.vue'
 import Login from '@/views/auth/Login.vue'
 import Register from '@/views/auth/Register.vue'
 import SuperAdminDashboard from '@/views/SuperAdmin/Dashboard.vue'
+import SuperAdminHospitals from '@/views/SuperAdmin/Hospitals.vue'
 
 const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
@@ -28,6 +29,12 @@ const router = createRouter({
       path: '/superadmin/dashboard',
       name: 'superadmin.dashboard',
       component: SuperAdminDashboard,
+      meta: { requiresAuth: true }
+    },
+    {
+      path: '/superadmin/hospitals',
+      name: 'superadmin.hospitals',
+      component: SuperAdminHospitals,
       meta: { requiresAuth: true }
     }
   ],
