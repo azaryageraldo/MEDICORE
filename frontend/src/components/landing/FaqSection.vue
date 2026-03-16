@@ -34,29 +34,34 @@ const toggleFaq = (index) => {
 </script>
 
 <template>
-  <section id="faq" class="py-24 bg-white relative">
+  <section id="faq" class="py-24 bg-white relative border-t border-slate-100">
     <div class="container mx-auto px-4 max-w-4xl relative z-10">
-      <div class="text-center mb-16">
-        <h2 class="text-3xl md:text-5xl font-extrabold text-slate-900 mb-4 tracking-tight">Pertanyaan Populer</h2>
-        <p class="text-lg text-slate-600 max-w-2xl mx-auto">Kami mengumpulkan keraguan populer calon pimpinan klien rumah sakit sebelum mereka beralih dan mencoba sistem kami.</p>
+      <div class="text-center mb-20">
+        <h2 class="text-3xl md:text-5xl lg:text-6xl font-extrabold text-slate-900 mb-8 tracking-tighter italic uppercase drop-shadow-sm">
+          Pertanyaan <span class="text-transparent bg-clip-text bg-gradient-to-r from-teal-600 to-cyan-500">Populer</span>
+        </h2>
+        <div class="w-24 h-1.5 bg-teal-500 mx-auto mb-8"></div>
+        <p class="text-lg md:text-xl text-slate-600 max-w-2xl mx-auto font-medium">Kami mengumpulkan keraguan populer calon pimpinan klien rumah sakit sebelum mereka beralih dan mencoba sistem kami.</p>
       </div>
 
-      <div class="space-y-4">
+      <div class="space-y-6">
         <div v-for="(faq, index) in faqs" :key="index" 
-             class="border border-slate-200 rounded-2xl bg-white overflow-hidden transition-all duration-300 shadow-sm"
-             :class="openIndex === index ? 'ring-2 ring-teal-500/20 border-teal-300' : 'hover:border-teal-200 hover:shadow-md'">
+             class="border-2 border-slate-100 rounded-none bg-white overflow-hidden transition-all duration-300 shadow-sm"
+             :class="openIndex === index ? 'border-teal-500 shadow-md' : 'hover:border-teal-300 hover:shadow-md'">
           
           <button @click="toggleFaq(index)" 
                   class="w-full flex items-center justify-between p-6 text-left focus:outline-none transition-colors"
-                  :class="openIndex === index ? 'bg-teal-50/30' : 'bg-white'">
-             <h3 :class="['text-lg md:text-xl font-bold tracking-tight pr-6 transition-colors duration-300', openIndex === index ? 'text-teal-700' : 'text-slate-800']">
+                  :class="openIndex === index ? 'bg-teal-50/50' : 'bg-white'">
+             <h3 :class="['text-lg md:text-xl font-extrabold tracking-tight pr-6 transition-colors duration-300 uppercase', openIndex === index ? 'text-teal-700' : 'text-slate-800']">
                {{ faq.q }}
              </h3>
-             <ChevronDown :class="['w-6 h-6 shrink-0 text-slate-400 transition-transform duration-300', openIndex === index ? 'rotate-180 text-teal-600' : '']" />
+             <div :class="['w-10 h-10 shrink-0 flex items-center justify-center border-2 transition-colors duration-300', openIndex === index ? 'border-teal-500 bg-teal-500 text-white' : 'border-slate-200 text-slate-400']">
+               <ChevronDown :class="['w-6 h-6 transition-transform duration-300', openIndex === index ? 'rotate-180' : '']" />
+             </div>
           </button>
           
           <div v-show="openIndex === index" 
-               class="px-6 pb-7 text-slate-600 leading-relaxed text-[16px] border-t border-slate-100 pt-5 bg-white">
+               class="px-6 pb-8 text-slate-600 leading-relaxed font-medium text-[16px] md:text-[17px] border-t-2 border-slate-100 pt-6 bg-white">
             {{ faq.a }}
           </div>
         </div>

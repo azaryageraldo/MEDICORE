@@ -66,48 +66,59 @@ onUnmounted(() => {
 </script>
 
 <template>
-  <section id="testimonials" class="py-24 bg-slate-50 relative overflow-hidden">
-    <div class="container mx-auto px-4 max-w-6xl">
-      <div class="text-center mb-16">
-        <h2 class="text-3xl md:text-5xl font-extrabold text-slate-900 mb-6 tracking-tight">Kisah Sukses Mitra Kami</h2>
-        <p class="text-lg md:text-xl text-slate-600 max-w-2xl mx-auto">Mendengarkan pengalaman terbaik dari pimpinan fasilitas layanan kesehatan terkemuka yang telah menggunakan layanan kami.</p>
+  <section id="testimonials" class="py-24 bg-white relative overflow-hidden border-t border-slate-100">
+    <div class="container mx-auto px-4 max-w-7xl">
+      <div class="text-center mb-20">
+        <h2 class="text-3xl md:text-5xl lg:text-6xl font-extrabold text-slate-900 mb-8 tracking-tighter italic uppercase drop-shadow-sm">
+          Kisah Sukses <span class="text-transparent bg-clip-text bg-gradient-to-r from-teal-600 to-cyan-500">Mitra Kami</span>
+        </h2>
+        <div class="w-24 h-1.5 bg-teal-500 mx-auto mb-8"></div>
+        <p class="text-lg md:text-xl text-slate-600 max-w-2xl mx-auto font-medium">
+          Mendengarkan pengalaman terbaik dari pimpinan fasilitas layanan kesehatan terkemuka yang telah menggunakan layanan kami.
+        </p>
       </div>
 
       <!-- Main Slider Wrapper -->
-      <div class="relative bg-transparent max-w-5xl mx-auto flex items-center group">
+      <div class="relative bg-transparent max-w-6xl mx-auto flex items-center group">
         
         <!-- Left Button (Chevron) -->
         <button @click="prevTestimonial" 
-                class="absolute left-0 z-20 w-12 h-12 bg-slate-200/50 hover:bg-teal-600 text-slate-600 hover:text-white rounded-full flex items-center justify-center transition-all shadow-sm -ml-4 md:-ml-12 focus:outline-none">
-          <ChevronLeft class="w-6 h-6" />
+                class="absolute left-0 z-20 w-14 h-14 bg-white border-2 border-slate-100 hover:border-teal-500 hover:bg-teal-50 text-slate-600 hover:text-teal-600 rounded-none flex items-center justify-center transition-all shadow-lg -ml-4 md:-ml-7 focus:outline-none">
+          <ChevronLeft class="w-8 h-8" />
         </button>
 
         <!-- Right Button (Chevron) -->
         <button @click="nextTestimonial" 
-                class="absolute right-0 z-20 w-12 h-12 bg-slate-200/50 hover:bg-teal-600 text-slate-600 hover:text-white rounded-full flex items-center justify-center transition-all shadow-sm -mr-4 md:-mr-12 focus:outline-none">
-          <ChevronRight class="w-6 h-6" />
+                class="absolute right-0 z-20 w-14 h-14 bg-white border-2 border-slate-100 hover:border-teal-500 hover:bg-teal-50 text-slate-600 hover:text-teal-600 rounded-none flex items-center justify-center transition-all shadow-lg -mr-4 md:-mr-7 focus:outline-none">
+          <ChevronRight class="w-8 h-8" />
         </button>
 
         <!-- Dynamic Slide Content mimicking reference -->
-        <div class="flex-1 px-8 md:px-16 flex flex-col md:flex-row items-center gap-8 md:gap-14 animate-fade-in transition-all duration-300 min-h-[220px]">
+        <div class="flex-1 px-8 md:px-20 flex flex-col md:flex-row items-center gap-10 md:gap-16 animate-fade-in transition-all duration-300 min-h-[250px] md:min-h-[300px]">
           
-          <!-- Image Section (Dark Blue Wrapping) -->
+          <!-- Image Section (Square Wrapping) -->
           <div class="shrink-0 relative">
-             <div class="w-40 h-40 md:w-56 md:h-56 bg-[#0a386e] rounded-2xl md:rounded-3xl overflow-hidden shadow-lg border-2 border-slate-100 flex items-end justify-center">
+             <div class="w-48 h-48 md:w-64 md:h-64 bg-slate-900 rounded-none overflow-hidden shadow-2xl border-4 border-white flex items-center justify-center relative group-hover:-translate-y-2 transition-transform duration-500 z-10">
                  <img :src="testimonials[currentIndex].photo" :alt="testimonials[currentIndex].name" 
-                      class="w-full h-full object-cover opacity-90 transition-opacity hover:opacity-100 grayscale hover:grayscale-0" />
+                      class="w-full h-full object-cover opacity-90 transition-all duration-500 group-hover:opacity-100 grayscale group-hover:grayscale-0 group-hover:scale-105" />
              </div>
+             
+             <!-- Decorative Border Accents -->
+             <div class="absolute -bottom-4 -right-4 w-24 h-24 border-b-4 border-r-4 border-teal-500 z-0 pointer-events-none transition-transform duration-500 group-hover:translate-x-2 group-hover:translate-y-2"></div>
+             <div class="absolute -top-4 -left-4 w-24 h-24 border-t-4 border-l-4 border-teal-500 z-0 pointer-events-none transition-transform duration-500 group-hover:-translate-x-2 group-hover:-translate-y-2"></div>
           </div>
 
           <!-- Text/Quote Section -->
-          <div class="flex-1 text-center md:text-left flex flex-col justify-center gap-6">
-              <h3 class="text-2xl md:text-3xl font-medium text-slate-700 leading-snug">
+          <div class="flex-1 text-center md:text-left flex flex-col justify-center gap-8 relative mt-8 md:mt-0">
+              <div class="absolute -top-12 -left-8 text-9xl text-slate-100 font-serif opacity-50 z-0 select-none">"</div>
+              
+              <h3 class="text-2xl md:text-3xl lg:text-4xl font-extrabold text-slate-800 leading-tight relative z-10 italic">
                 "{{ testimonials[currentIndex].quote }}"
               </h3>
               
-              <div class="space-y-1">
-                <p class="text-lg font-bold text-slate-900 tracking-wide">{{ testimonials[currentIndex].name }}</p>
-                <p class="text-teal-500 font-bold text-sm uppercase tracking-wider">{{ testimonials[currentIndex].position }}</p>
+              <div class="space-y-2 relative z-10">
+                <p class="text-xl md:text-2xl font-bold text-slate-900 tracking-wider uppercase">{{ testimonials[currentIndex].name }}</p>
+                <p class="text-teal-600 font-extrabold text-xs md:text-sm uppercase tracking-[0.2em]">{{ testimonials[currentIndex].position }}</p>
               </div>
           </div>
           
@@ -115,14 +126,14 @@ onUnmounted(() => {
       </div>
 
       <!-- Navigation Dots -->
-      <div class="flex items-center justify-center gap-3 mt-14">
+      <div class="flex items-center justify-center gap-4 mt-20">
         <button 
           v-for="(_, index) in testimonials" 
           :key="index"
           @click="goTo(index)"
           :class="[
-            'rounded-full transition-all duration-300 border-2',
-            currentIndex === index ? 'bg-slate-800 border-slate-800 w-3 h-3' : 'bg-transparent border-slate-400 w-3 h-3 hover:bg-slate-300'
+            'rounded-none transition-all duration-300',
+            currentIndex === index ? 'bg-teal-500 w-12 h-2.5 shadow-md border-b-2 border-teal-700' : 'bg-slate-200 w-6 h-2 hover:bg-slate-300 hover:w-8 border-b-2 border-transparent'
           ]"
           aria-label="View testimonial"
         ></button>
@@ -134,11 +145,11 @@ onUnmounted(() => {
 
 <style scoped>
 .animate-fade-in {
-  animation: fadeIn 0.5s ease-out;
+  animation: fadeIn 0.4s ease-out;
 }
 
 @keyframes fadeIn {
-  0% { opacity: 0; transform: scale(0.98); }
-  100% { opacity: 1; transform: scale(1); }
+  0% { opacity: 0; transform: translateY(10px) scale(0.99); }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
 }
 </style>

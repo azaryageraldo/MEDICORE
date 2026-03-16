@@ -78,52 +78,65 @@ const handleVerifyOtp = async () => {
 </script>
 
 <template>
-  <div class="min-h-screen bg-slate-50 flex flex-col justify-center py-12 sm:px-6 lg:px-8 relative overflow-hidden font-sans">
+  <div class="min-h-screen bg-white flex relative overflow-hidden font-sans">
     
-    <!-- Background Decor -->
-    <div class="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-teal-100/50 via-slate-50 to-slate-50"></div>
-    <div class="absolute top-0 left-0 -translate-y-12 -translate-x-1/3 w-[800px] h-[800px] bg-cyan-50 rounded-full blur-3xl opacity-50 -z-10 pointer-events-none"></div>
-    
-    <div class="sm:mx-auto sm:w-full sm:max-w-md">
-      <div class="flex justify-center mb-6">
-        <router-link to="/" class="flex flex-col items-center">
-            <img src="/asset/logo.png" alt="Medicore Logo" class="h-18 w-auto" />
+    <!-- Left: Image Section (Hidden on mobile) -->
+    <div class="hidden lg:flex lg:w-1/2 relative bg-slate-900 border-r border-slate-200">
+      <img src="/asset/hero/bg_3.png" class="absolute inset-0 w-full h-full object-cover opacity-60 mix-blend-overlay" alt="Medical Team" />
+      <div class="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-900/80 to-slate-900/30"></div>
+      
+      <!-- Copy/Text -->
+      <div class="relative z-10 flex flex-col justify-end p-16 w-full h-full">
+        <router-link to="/">
+            <img src="/asset/logo.png" alt="Medicore" class="h-12 w-auto brightness-0 invert opacity-90 mb-12 hover:opacity-100 transition-opacity" />
         </router-link>
+        <div class="inline-flex w-fit items-center border border-teal-500/30 bg-teal-900/30 backdrop-blur-md px-4 py-2 text-xs text-teal-300 mb-6 font-bold shadow-sm uppercase tracking-widest rounded-none">
+          PENDAFTARAN MITRA FASKES
+        </div>
+        <h1 class="text-4xl text-white font-extrabold tracking-tight mb-4 uppercase italic">Bergabung Bersama <br/>Ekosistem Kami</h1>
+        <p class="text-slate-400 text-lg max-w-lg font-medium">Digitalisasi layanan kesehatan Anda dalam hitungan menit. Mulai perjalanan modernisasi rumah sakit Anda sekarang juga.</p>
       </div>
-      
-      <h2 v-if="currentStep === 1" class="mt-2 text-center text-3xl font-extrabold text-slate-900 tracking-tight">
-        Daftarkan Akun Baru
-      </h2>
-      <h2 v-else class="mt-2 text-center text-3xl font-extrabold text-slate-900 tracking-tight flex items-center justify-center gap-3">
-        Cek Email Anda 📬
-      </h2>
-      
-      <p v-if="currentStep === 1" class="mt-2 text-center text-sm text-slate-600">
-        Sudah memiliki akun?
-        <router-link to="/login" class="font-bold text-teal-600 hover:text-teal-500 transition-colors">
-          Masuk Sekarang
-        </router-link>
-      </p>
     </div>
 
-    <div class="mt-8 sm:mx-auto sm:w-full sm:max-w-md relative z-10">
-      <div class="bg-white py-8 px-4 shadow-xl shadow-slate-200/50 sm:rounded-2xl sm:px-10 border border-slate-100">
+    <!-- Right: Form Section -->
+    <div class="flex-1 flex flex-col justify-center py-12 px-6 sm:px-12 lg:px-24">
+      <div class="mx-auto w-full max-w-md relative z-10">
+        <!-- Logo for mobile -->
+        <div class="flex justify-center mb-10 lg:hidden">
+            <router-link to="/">
+                <img src="/asset/logo.png" alt="Medicore Logo" class="h-12 w-auto" />
+            </router-link>
+        </div>
+        
+        <h2 v-if="currentStep === 1" class="text-3xl font-extrabold text-slate-900 tracking-tight uppercase italic mb-2">
+          Buat Akun Baru
+        </h2>
+        <h2 v-else class="text-3xl font-extrabold text-slate-900 tracking-tight uppercase italic mb-2 flex items-center gap-3">
+          Verifikasi Email
+        </h2>
+        
+        <p v-if="currentStep === 1" class="text-sm text-slate-500 font-medium mb-10">
+          Sudah memiliki akses dasbord?
+          <router-link to="/login" class="font-bold text-teal-600 hover:text-teal-700 transition-colors uppercase tracking-wider relative after:absolute after:bottom-0 after:left-0 after:h-[2px] after:w-full after:bg-teal-600 after:scale-x-0 hover:after:scale-x-100 after:transition-transform after:origin-left inline-block">
+            MASUK SEKARANG
+          </router-link>
+        </p>
         
         <!-- Alerts -->
-        <div v-if="serverError" class="mb-6 p-4 rounded-xl bg-rose-50 border border-rose-100 flex items-start gap-3 text-rose-600">
-            <div class="text-sm font-semibold">{{ serverError }}</div>
+        <div v-if="serverError" class="mb-8 p-4 bg-rose-50 border-l-4 border-rose-600 flex items-start gap-3 text-rose-800 rounded-none shadow-sm">
+            <div class="text-sm font-bold">{{ serverError }}</div>
         </div>
-        <div v-if="serverMessage && currentStep === 2" class="mb-6 p-4 rounded-xl bg-teal-50 border border-teal-100 flex items-start gap-3 text-teal-700">
+        <div v-if="serverMessage && currentStep === 2" class="mb-8 p-4 bg-teal-50 border-l-4 border-teal-600 flex items-start gap-3 text-teal-800 rounded-none shadow-sm">
             <CheckCircle2 class="w-5 h-5 shrink-0" />
-            <div class="text-sm font-semibold">{{ serverMessage }}</div>
+            <div class="text-sm font-bold">{{ serverMessage }}</div>
         </div>
 
         <!-- STAGE 1: REGISTRATION FORM -->
-        <form v-if="currentStep === 1" @submit.prevent="handleRegister" class="space-y-4">
+        <form v-if="currentStep === 1" @submit.prevent="handleRegister" class="space-y-5">
           <div>
-            <label for="name" class="block text-sm font-semibold text-slate-700">Nama Lengkap PIC</label>
-            <div class="mt-1 relative">
-              <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+            <label for="name" class="block text-xs font-bold text-slate-800 uppercase tracking-widest mb-2">Nama Lengkap PIC</label>
+            <div class="relative">
+              <div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
                 <User class="h-5 w-5 text-slate-400" />
               </div>
               <Input 
@@ -131,17 +144,17 @@ const handleVerifyOtp = async () => {
                 v-model="form.name" 
                 type="text" 
                 required 
-                class="pl-10 block w-full bg-slate-50 border-slate-200 focus:bg-white focus:ring-teal-500 focus:border-teal-500 rounded-xl transition-all" 
+                class="pl-12 block w-full bg-slate-50 border-2 border-slate-200 focus:bg-white focus:ring-0 focus:border-teal-600 rounded-none transition-all h-14 text-base font-medium shadow-none" 
                 placeholder="Dr. John Doe" 
               />
             </div>
-            <p v-if="errors.name" class="mt-1 text-sm text-rose-500 font-medium">{{ errors.name[0] }}</p>
+            <p v-if="errors.name" class="mt-2 text-sm text-rose-600 font-bold">{{ errors.name[0] }}</p>
           </div>
 
           <div>
-            <label for="email" class="block text-sm font-semibold text-slate-700">Email Utama Aktif</label>
-            <div class="mt-1 relative">
-              <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+            <label for="email" class="block text-xs font-bold text-slate-800 uppercase tracking-widest mb-2">Email Utama Aktif</label>
+            <div class="relative">
+              <div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
                 <Mail class="h-5 w-5 text-slate-400" />
               </div>
               <Input 
@@ -149,17 +162,17 @@ const handleVerifyOtp = async () => {
                 v-model="form.email" 
                 type="email" 
                 required 
-                class="pl-10 block w-full bg-slate-50 border-slate-200 focus:bg-white focus:ring-teal-500 focus:border-teal-500 rounded-xl transition-all" 
+                class="pl-12 block w-full bg-slate-50 border-2 border-slate-200 focus:bg-white focus:ring-0 focus:border-teal-600 rounded-none transition-all h-14 text-base font-medium shadow-none" 
                 placeholder="admin@klinik.com" 
               />
             </div>
-            <p v-if="errors.email" class="mt-1 text-sm text-rose-500 font-medium">{{ errors.email[0] }}</p>
+            <p v-if="errors.email" class="mt-2 text-sm text-rose-600 font-bold">{{ errors.email[0] }}</p>
           </div>
 
           <div>
-            <label for="password" class="block text-sm font-semibold text-slate-700">Kata Sandi Baru</label>
-            <div class="mt-1 relative">
-              <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+            <label for="password" class="block text-xs font-bold text-slate-800 uppercase tracking-widest mb-2">Kata Sandi Baru</label>
+            <div class="relative">
+              <div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
                 <Lock class="h-5 w-5 text-slate-400" />
               </div>
               <Input 
@@ -167,26 +180,26 @@ const handleVerifyOtp = async () => {
                 v-model="form.password" 
                 :type="showPassword ? 'text' : 'password'" 
                 required 
-                class="pl-10 pr-10 block w-full bg-slate-50 border-slate-200 focus:bg-white focus:ring-teal-500 focus:border-teal-500 rounded-xl transition-all" 
+                class="pl-12 pr-12 block w-full bg-slate-50 border-2 border-slate-200 focus:bg-white focus:ring-0 focus:border-teal-600 rounded-none transition-all h-14 text-base font-medium shadow-none" 
                 placeholder="Minimal 8 Karakter" 
               />
               <button 
                 type="button" 
                 @click="showPassword = !showPassword" 
-                class="absolute inset-y-0 right-0 pr-3 flex items-center text-slate-400 hover:text-teal-600 focus:outline-none transition-colors"
+                class="absolute inset-y-0 right-0 pr-4 flex items-center text-slate-400 hover:text-teal-600 focus:outline-none transition-colors"
                 tabindex="-1"
               >
                 <Eye v-if="!showPassword" class="h-5 w-5" />
                 <EyeOff v-else class="h-5 w-5" />
               </button>
             </div>
-            <p v-if="errors.password" class="mt-1 text-sm text-rose-500 font-medium">{{ errors.password[0] }}</p>
+            <p v-if="errors.password" class="mt-2 text-sm text-rose-600 font-bold">{{ errors.password[0] }}</p>
           </div>
 
           <div>
-            <label for="password_confirmation" class="block text-sm font-semibold text-slate-700">Konfirmasi Kata Sandi</label>
-            <div class="mt-1 relative">
-              <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+            <label for="password_confirmation" class="block text-xs font-bold text-slate-800 uppercase tracking-widest mb-2">Konfirmasi Kata Sandi</label>
+            <div class="relative">
+              <div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
                 <Lock class="h-5 w-5 text-slate-400" />
               </div>
               <Input 
@@ -194,13 +207,13 @@ const handleVerifyOtp = async () => {
                 v-model="form.password_confirmation" 
                 :type="showPasswordConfirmation ? 'text' : 'password'" 
                 required 
-                class="pl-10 pr-10 block w-full bg-slate-50 border-slate-200 focus:bg-white focus:ring-teal-500 focus:border-teal-500 rounded-xl transition-all" 
+                class="pl-12 pr-12 block w-full bg-slate-50 border-2 border-slate-200 focus:bg-white focus:ring-0 focus:border-teal-600 rounded-none transition-all h-14 text-base font-medium shadow-none" 
                 placeholder="Ulangi Sandi Di Atas" 
               />
               <button 
                 type="button" 
                 @click="showPasswordConfirmation = !showPasswordConfirmation" 
-                class="absolute inset-y-0 right-0 pr-3 flex items-center text-slate-400 hover:text-teal-600 focus:outline-none transition-colors"
+                class="absolute inset-y-0 right-0 pr-4 flex items-center text-slate-400 hover:text-teal-600 focus:outline-none transition-colors"
                 tabindex="-1"
               >
                 <Eye v-if="!showPasswordConfirmation" class="h-5 w-5" />
@@ -209,30 +222,31 @@ const handleVerifyOtp = async () => {
             </div>
           </div>
 
-          <div class="pt-2">
+          <div class="pt-6">
             <Button 
                 type="submit" 
                 :disabled="isLoading"
-                class="w-full flex justify-center py-6 border border-transparent rounded-xl shadow-lg shadow-teal-500/20 text-base font-bold text-white bg-teal-600 hover:bg-teal-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-teal-500 transition-all"
+                class="w-full flex justify-center py-7 border border-transparent rounded-none shadow-lg text-base font-extrabold text-white bg-slate-900 hover:bg-teal-600 focus:outline-none transition-all tracking-wider uppercase h-14"
             >
-              <Loader2 v-if="isLoading" class="w-5 h-5 mr-2 animate-spin" />
-              <span v-else>Daftar Sekarang</span>
+              <Loader2 v-if="isLoading" class="w-6 h-6 mr-2 animate-spin" />
+              <span v-else>Daftarkan Akun</span>
+              <ArrowRight v-if="!isLoading" class="w-5 h-5 ml-2" />
             </Button>
           </div>
         </form>
 
         <!-- STAGE 2: OTP VERIFICATION -->
-        <form v-if="currentStep === 2" @submit.prevent="handleVerifyOtp" class="space-y-4">
+        <form v-if="currentStep === 2" @submit.prevent="handleVerifyOtp" class="space-y-6">
             
-          <div class="mb-4 text-center text-sm text-slate-600">
-              Silakan periksa kotak masuk email di <strong class="text-slate-800">{{ form.email }}</strong> dan masukkan 6 digit angka OTP yang kami kirim.
+          <div class="mb-8 text-slate-600 font-medium leading-relaxed">
+              Kami telah mengirimkan instruksi ke email <strong class="text-teal-700 font-bold">{{ form.email }}</strong>. Silakan masukkan 6 digit angka OTP (One-Time Password) untuk melanjutkan.
           </div>
 
           <div>
-            <label for="otp" class="block text-sm font-semibold text-slate-700 text-center">Kode OTP</label>
-            <div class="mt-2 relative max-w-[240px] mx-auto">
-              <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
-                <KeyRound class="h-5 w-5 text-teal-400" />
+            <label for="otp" class="block text-xs font-bold text-slate-800 uppercase tracking-widest mb-4">Kode Validasi OTP</label>
+            <div class="relative">
+              <div class="absolute inset-y-0 left-0 pl-5 flex items-center pointer-events-none">
+                <KeyRound class="h-6 w-6 text-teal-500" />
               </div>
               <Input 
                 id="otp" 
@@ -242,25 +256,26 @@ const handleVerifyOtp = async () => {
                 pattern="[0-9]*"
                 maxlength="6"
                 required 
-                class="pl-10 block w-full tracking-[0.3em] font-mono text-center text-lg bg-slate-50 border-slate-200 focus:bg-white focus:ring-teal-500 focus:border-teal-500 rounded-xl transition-all h-14" 
-                placeholder="• • • • • •" 
+                class="pl-14 block w-full tracking-[0.5em] font-mono text-2xl bg-slate-50 border-2 border-slate-200 focus:bg-white focus:ring-0 focus:border-teal-600 rounded-none transition-all h-20 text-slate-900 shadow-none font-bold placeholder:text-slate-300" 
+                placeholder="••••••" 
               />
             </div>
-            <p v-if="errors.otp_code" class="mt-2 text-center text-sm text-rose-500 font-medium">{{ errors.otp_code[0] }}</p>
+            <p v-if="errors.otp_code" class="mt-3 text-sm text-rose-600 font-bold">{{ errors.otp_code[0] }}</p>
           </div>
 
-          <div class="pt-4">
+          <div class="pt-6">
             <Button 
                 type="submit" 
                 :disabled="isLoading || otpCode.length !== 6"
-                class="w-full flex justify-center py-6 border border-transparent rounded-xl shadow-lg shadow-teal-500/20 text-base font-bold text-white bg-slate-900 hover:bg-slate-800 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-slate-900 transition-all disabled:opacity-50"
+                class="w-full flex justify-center py-7 border border-transparent rounded-none shadow-lg text-base font-extrabold text-white bg-teal-600 hover:bg-teal-700 focus:outline-none transition-all disabled:opacity-50 tracking-wider uppercase h-14"
             >
-              <Loader2 v-if="isLoading" class="w-5 h-5 mr-2 animate-spin" />
-              <span v-else>Validasi & Masuk Area Dashboard</span>
+              <Loader2 v-if="isLoading" class="w-6 h-6 mr-2 animate-spin" />
+              <span v-else>Otorisasi & Masuk</span>
+              <ArrowRight v-if="!isLoading && otpCode.length === 6" class="w-5 h-5 ml-2" />
             </Button>
             
-            <button type="button" @click="currentStep = 1" class="mt-4 w-full text-center text-sm font-semibold text-slate-500 hover:text-slate-700">
-                Salah memasukkan email? Kembali
+            <button type="button" @click="currentStep = 1" class="mt-8 w-full text-center text-xs font-bold text-slate-500 hover:text-teal-600 transition-colors uppercase tracking-widest relative after:absolute after:bottom-0 after:left-1/2 after:-translate-x-1/2 after:h-[2px] after:w-16 after:bg-teal-600 after:scale-x-0 hover:after:scale-x-100 after:transition-transform pb-1">
+                Ganti Email Tujuan
             </button>
           </div>
         </form>

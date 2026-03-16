@@ -51,7 +51,13 @@ router.beforeEach((to, from, next) => {
     next('/login')
   } else if (to.meta.guestOnly && token) {
     try {
-      const user = JSON.parse(localStorage.getItem('user'));
+      const userStr = localStorage.getItem('user');
+      if (!userStr) {
+        localStorage.removeItem('auth_token');
+        return next();
+      }
+      
+      const user = JSON.parse(userStr);
       const routeMaps = {
           'super_admin': '/superadmin/dashboard',
           'admin_rs': '/admin-hospital/dashboard',
@@ -59,9 +65,19 @@ router.beforeEach((to, from, next) => {
           'nurse': '/nurse/dashboard',
           'cashier': '/cashier/dashboard',
       };
-      next(routeMaps[user?.role] || '/');
+      
+      const destination = routeMaps[user?.role];
+      if (destination) {
+        next(destination);
+      } else {
+        localStorage.removeItem('auth_token');
+        localStorage.removeItem('user');
+        next();
+      }
     } catch {
-      next('/');
+      localStorage.removeItem('auth_token');
+      localStorage.removeItem('user');
+      next();
     }
   } else {
     next()
