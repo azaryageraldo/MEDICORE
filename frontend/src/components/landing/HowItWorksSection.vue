@@ -4,24 +4,24 @@ import { CheckCircle2, MonitorPlay, Users, ShieldCheck } from 'lucide-vue-next';
 // Data statis yang dirancang untuk terlihat profesional
 const steps = [
   {
-    title: 'Daftarkan Fasilitas Anda',
-    desc: 'Registrasi online dalam 5 menit. Akun langsung disetujui tanpa proses berbelit.',
-    icon: MonitorPlay,
+    title: 'Konsultasi & Perencanaan',
+    desc: 'Tim ahli kami akan menganalisis kebutuhan operasional dan infrastruktur Rumah Sakit/Klinik Anda secara mendetail.',
+    icon: Users,
     color: 'text-indigo-500',
     bg: 'bg-indigo-100',
     ring: 'ring-indigo-50'
   },
   {
-    title: 'Migrasi & Input Data Dasar',
-    desc: 'Bantu staf Anda mengunggah data dokter, poli, obat, dan data riwayat pasien dengan mudah.',
-    icon: Users,
+    title: 'Deployment & Migrasi Data',
+    desc: 'Kami akan melakukan instalasi sistem langsung ke server lokal (On-Premise) Anda atau via Cloud aman kami, termasuk migrasi data lama.',
+    icon: MonitorPlay,
     color: 'text-rose-500',
     bg: 'bg-rose-100',
     ring: 'ring-rose-50'
   },
   {
-    title: 'Siap Melayani Pasien',
-    desc: 'Sistem cloud aman siap digunakan. Rekam medis, tagihan, hingga resep obat bisa langsung beroperasi.',
+    title: 'Pelatihan & Go-Live',
+    desc: 'Seluruh tenaga medis akan dilatih menggunakan dasbor. Sistem terpadu siap melayani pasien Anda pada hari pertama.',
     icon: ShieldCheck,
     color: 'text-emerald-500',
     bg: 'bg-emerald-100',
@@ -44,7 +44,7 @@ const steps = [
           </h2>
           <div class="w-24 h-1.5 bg-teal-500 mx-auto mb-8"></div>
           <p class="text-teal-100/70 text-lg md:text-xl max-w-2xl mx-auto leading-relaxed font-medium">
-            Tidak butuh tim IT khusus. Operasional rumah sakit modern Anda dapat berjalan menggunakan sistem kami dalam tiga langkah praktis.
+            Tidak butuh tim IT khusus. Operasional rumah sakit modern Anda difasilitasi penuh oleh tim kami dari awal hingga sistem siap digunakan.
           </p>
         </div>
 

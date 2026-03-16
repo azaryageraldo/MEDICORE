@@ -1,7 +1,6 @@
 import { createRouter, createWebHistory } from 'vue-router'
 import LandingPage from '@/views/LandingPage.vue'
 import Login from '@/views/auth/Login.vue'
-import Register from '@/views/auth/Register.vue'
 import SuperAdminDashboard from '@/views/SuperAdmin/Dashboard.vue'
 import SuperAdminHospitals from '@/views/SuperAdmin/Hospitals.vue'
 
@@ -17,12 +16,6 @@ const router = createRouter({
       path: '/login',
       name: 'login',
       component: Login,
-      meta: { guestOnly: true }
-    },
-    {
-      path: '/register',
-      name: 'register',
-      component: Register,
       meta: { guestOnly: true }
     },
     {

@@ -58,15 +58,7 @@ onUnmounted(() => {
       
       <!-- CTA Buttons & Mobile Toggle -->
       <div class="flex items-center gap-4">
-        <router-link to="/login" :class="[
-          'hidden sm:inline-flex items-center justify-center whitespace-nowrap text-[14px] font-extrabold transition-all focus-visible:outline-none focus-visible:ring-2 disabled:pointer-events-none disabled:opacity-50 h-11 px-6 border-2 rounded-none uppercase tracking-wider',
-          isScrolled 
-            ? 'text-slate-700 border-slate-300 hover:border-teal-600 hover:text-teal-700 focus-visible:ring-teal-500 hover:bg-slate-50 shadow-sm' 
-            : 'text-white border-white/50 hover:border-white hover:bg-white/20 shadow-lg focus-visible:ring-white'
-        ]">
-          Masuk
-        </router-link>
-        <router-link to="/register" class="hidden md:inline-flex items-center justify-center bg-teal-600 hover:bg-teal-500 text-white rounded-none font-extrabold text-[14px] h-11 px-7 shadow-lg transition-all hover:-translate-y-0.5 border-2 border-teal-500 uppercase tracking-wider">Coba Gratis</router-link>
+        <router-link to="/login" class="hidden md:inline-flex items-center justify-center bg-teal-600 hover:bg-teal-500 text-white rounded-none font-extrabold text-[14px] h-11 px-7 shadow-lg transition-all hover:-translate-y-0.5 border-2 border-teal-500 uppercase tracking-wider">Coba Gratis</router-link>
         
         <!-- Hamburger Icon -->
         <button @click="isMobileMenuOpen = !isMobileMenuOpen" :class="[
@@ -89,10 +81,7 @@ onUnmounted(() => {
         <a href="#faq" @click="(e) => scrollTo('faq', e)" class="block text-left text-[16px] py-4 hover:text-teal-600 hover:pl-2 transition-all">FAQ</a>
         
         <div class="pt-6 flex flex-col gap-4 pb-2">
-          <router-link to="/login" class="flex items-center justify-center w-full border-2 border-slate-300 text-slate-700 hover:border-teal-600 hover:text-teal-600 hover:bg-slate-50 h-14 text-[15px] font-extrabold rounded-none transition-all">
-            Masuk Dashboard
-          </router-link>
-          <router-link to="/register" class="flex items-center justify-center w-full bg-teal-600 hover:bg-teal-500 text-white h-14 text-[15px] font-extrabold rounded-none shadow-lg border-2 border-teal-500 transition-all">Coba Gratis</router-link>
+          <router-link to="/login" class="flex items-center justify-center w-full bg-teal-600 hover:bg-teal-500 text-white h-14 text-[15px] font-extrabold rounded-none shadow-lg border-2 border-teal-500 transition-all">Coba Gratis</router-link>
         </div>
     </div>
   </nav>

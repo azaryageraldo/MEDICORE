@@ -19,7 +19,7 @@ import { ArrowRight, CalendarDays } from 'lucide-vue-next';
         </p>
         
         <div class="flex justify-center">
-          <router-link to="/register" class="group flex items-center justify-center gap-4 bg-teal-500 hover:bg-teal-400 text-slate-900 text-lg md:text-xl px-12 py-6 rounded-none font-extrabold uppercase tracking-[0.15em] shadow-[0_0_40px_rgba(20,184,166,0.3)] transition-all duration-300 hover:shadow-[0_0_60px_rgba(20,184,166,0.5)] border-4 border-teal-500 hover:border-teal-400 hover:-translate-y-2 w-full sm:w-auto">
+          <router-link to="/login" class="group flex items-center justify-center gap-4 bg-teal-500 hover:bg-teal-400 text-slate-900 text-lg md:text-xl px-12 py-6 rounded-none font-extrabold uppercase tracking-[0.15em] shadow-[0_0_40px_rgba(20,184,166,0.3)] transition-all duration-300 hover:shadow-[0_0_60px_rgba(20,184,166,0.5)] border-4 border-teal-500 hover:border-teal-400 hover:-translate-y-2 w-full sm:w-auto">
             <span>Mulai Coba Gratis</span>
             <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6 transition-transform duration-300 group-hover:translate-x-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
           </router-link>
