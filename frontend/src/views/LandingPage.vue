@@ -8,7 +8,6 @@ import DashboardPreview from '@/components/landing/DashboardPreview.vue';
 import TrustSection from '@/components/landing/TrustSection.vue';
 import FeaturesSection from '@/components/landing/FeaturesSection.vue';
 import HowItWorksSection from '@/components/landing/HowItWorksSection.vue';
-import PricingSection from '@/components/landing/PricingSection.vue';
 import TestimonialSection from '@/components/landing/TestimonialSection.vue';
 import FaqSection from '@/components/landing/FaqSection.vue';
 import CtaSection from '@/components/landing/CtaSection.vue';
@@ -16,7 +15,6 @@ import Footer from '@/components/landing/Footer.vue';
 
 // State for fetched data
 const stats = ref({ hospitals: 0, doctors: 0, patients: 0 });
-const pricing = ref({});
 const trustedClients = ref([]);
 const isLoading = ref(true);
 
@@ -27,7 +25,6 @@ const fetchLandingData = async () => {
     if (response.ok) {
       const result = await response.json();
       stats.value = result.data.stats;
-      pricing.value = result.data.pricing;
       trustedClients.value = result.data.clients;
     }
   } catch (error) {
@@ -73,10 +70,6 @@ onMounted(() => {
 
     <div data-aos="fade-right" data-aos-delay="100">
       <HowItWorksSection />
-    </div>
-
-    <div data-aos="fade-left" data-aos-delay="100">
-      <PricingSection :is-loading="isLoading" :pricing="pricing" />
     </div>
 
     <div data-aos="zoom-in" data-aos-delay="100">

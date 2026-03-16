@@ -48,37 +48,42 @@ const features = [
 </script>
 
 <template>
-  <section id="features" class="py-24 bg-white relative overflow-hidden">
+  <section id="features" class="py-24 bg-slate-50 relative overflow-hidden">
     <!-- Decorative background elements -->
-    <div class="absolute top-0 right-0 w-96 h-96 bg-teal-50 rounded-full blur-3xl opacity-50 -translate-y-1/2 translate-x-1/2"></div>
-    <div class="absolute bottom-0 left-0 w-96 h-96 bg-cyan-50 rounded-full blur-3xl opacity-50 translate-y-1/2 -translate-x-1/2"></div>
+    <div class="absolute top-0 right-0 w-[500px] h-[500px] bg-teal-100/50 rounded-full blur-3xl opacity-50 -translate-y-1/2 translate-x-1/4 pointer-events-none"></div>
+    <div class="absolute bottom-0 left-0 w-[500px] h-[500px] bg-cyan-100/50 rounded-full blur-3xl opacity-50 translate-y-1/2 -translate-x-1/4 pointer-events-none"></div>
     
     <div class="container mx-auto px-4 max-w-7xl relative z-10">
       <div class="text-center mb-20 max-w-3xl mx-auto">
-        <h2 class="text-3xl md:text-5xl font-extrabold text-slate-900 mb-6 tracking-tight">
+        <h2 class="text-3xl md:text-5xl lg:text-6xl font-extrabold text-slate-900 mb-8 tracking-tighter italic uppercase drop-shadow-sm">
           Satu Platform,<br/>
           <span class="text-transparent bg-clip-text bg-gradient-to-r from-teal-600 to-cyan-500">Solusi Menyeluruh</span>
         </h2>
-        <p class="text-lg md:text-xl text-slate-600">Sistem manajemen Rumah Sakit modern yang didesain memprioritaskan efisiensi operasional dan kualitas pelayanan perawat maupun dokter Anda.</p>
+        <div class="w-24 h-1.5 bg-teal-500 mx-auto mb-8"></div>
+        <p class="text-lg md:text-xl text-slate-600 font-medium">
+          Sistem manajemen Rumah Sakit modern yang didesain memprioritaskan efisiensi operasional dan kualitas pelayanan perawat maupun dokter Anda.
+        </p>
       </div>
       
-      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8 gap-y-12">
+      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8 md:gap-10">
         <div v-for="feat in features" :key="feat.title" 
-             class="group relative bg-white border border-slate-100 p-8 rounded-3xl hover:border-teal-100 hover:shadow-2xl hover:shadow-teal-900/5 transition-all duration-300 hover:-translate-y-1">
+             class="group relative bg-white border-2 border-slate-100 p-10 rounded-none hover:border-teal-500 hover:shadow-[0_20px_50px_-12px_rgba(0,0,0,0.1)] transition-all duration-300 hover:-translate-y-2 overflow-hidden flex flex-col h-full cursor-default">
             
-            <!-- Hover Gradient Background -->
-            <div class="absolute inset-0 bg-gradient-to-b from-white to-slate-50/50 rounded-3xl z-0 pointer-events-none group-hover:to-teal-50/20 transition-colors"></div>
+            <!-- Hover Top Accent Line -->
+            <div class="absolute top-0 left-0 w-full h-1.5 bg-gradient-to-r from-teal-500 to-cyan-400 transform scale-x-0 group-hover:scale-x-100 transition-transform duration-500 origin-left"></div>
             
-            <div class="relative z-10">
-              <div :class="['w-14 h-14 rounded-2xl flex items-center justify-center mb-6 shadow-sm transition-transform duration-300 group-hover:scale-110', feat.bg, feat.color]">
-                <component :is="feat.icon" class="w-7 h-7" />
+            <div class="relative z-10 flex-grow">
+              <div :class="['w-16 h-16 rounded-none flex items-center justify-center mb-8 shadow-sm transition-transform duration-300 group-hover:scale-110 border border-slate-100', feat.bg, feat.color]">
+                <component :is="feat.icon" class="w-8 h-8" />
               </div>
-              <h3 class="text-xl font-bold text-slate-900 mb-3 tracking-tight">{{ feat.title }}</h3>
-              <p class="text-slate-600 leading-relaxed font-medium text-[15px]">{{ feat.desc }}</p>
+              <h3 class="text-xl md:text-2xl font-bold text-slate-900 mb-4 tracking-tight group-hover:text-teal-700 transition-colors uppercase">{{ feat.title }}</h3>
+              <p class="text-slate-600 leading-relaxed font-medium text-base">{{ feat.desc }}</p>
             </div>
             
-            <!-- Decorative corner accent -->
-            <div class="absolute top-0 right-0 w-24 h-24 bg-gradient-to-br from-transparent to-black opacity-0 group-hover:opacity-[0.02] rounded-bl-full transition-opacity pointer-events-none"></div>
+            <!-- Restyled bottom accent link -->
+            <div class="mt-8 pt-6 border-t border-slate-100 text-teal-600 font-bold text-sm tracking-wider uppercase flex items-center gap-2 opacity-50 group-hover:opacity-100 transition-opacity duration-300">
+              Pelajari Modul <span class="group-hover:translate-x-2 transition-transform duration-300">→</span>
+            </div>
         </div>
       </div>
     </div>
