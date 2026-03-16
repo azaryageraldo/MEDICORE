@@ -5,24 +5,24 @@ import { ChevronDown } from 'lucide-vue-next';
 // Data FAQ
 const faqs = [
   {
+    q: 'Bagaimana cara mendaftar dan mencoba sistem Medicore?',
+    a: 'Medicore adalah solusi manajemen skala enterprise. Anda tidak perlu repot melakukan registrasi mandiri. Silakan hubungi tim kami untuk mengatur jadwal demo gratis, dan kami yang akan menangani seluruh proses pembuatan akun untuk fasilitas Anda.'
+  },
+  {
+    q: 'Apakah sistem ini diinstal di server sendiri (On-Premise) atau Cloud?',
+    a: 'Kami sangat fleksibel. Medicore dapat diinstal sepenuhnya pada server lokal (On-Premise) internal Rumah Sakit Anda demi privasi dan keamanan data maksimal, atau menggunakan infrastruktur Cloud terpusat yang dikelola penuh oleh tim ahli kami.'
+  },
+  {
     q: 'Berapa lama proses implementasi sistem di Rumah Sakit?',
-    a: 'Waktu implementasi bervariasi tergantung skala rumah sakit Anda. Secara rata-rata, instalasi standar membutuhkan waktu 2-4 minggu termasuk migrasi data, setup jaringan, dan pelatihan ke seluruh tenaga medis/operasional.'
+    a: 'Waktu implementasi bervariasi tergantung skala rumah sakit Anda. Secara rata-rata, instalasi standar membutuhkan waktu 2-4 minggu termasuk migrasi data rekam medis, pengaturan infrastruktur jaringan, dan pelatihan ke seluruh tenaga medis.'
   },
   {
-    q: 'Apakah modul bisa ditambahkan secara terpisah?',
-    a: 'Tidak, kami menyediakan solusi All-In-One di mana Anda mendapatkan akses penuh ke seluruh ekosistem modul (termasuk SIMRS, EMR, Farmasi, dan Kasir). Tidak ada biaya tambahan per modul layaknya sistem manajemen lawas.'
+    q: 'Apakah integrasi dengan BPJS Kesehatan dan Asuransi Swasta tersedia?',
+    a: 'Tentu saja! Keunggulan software kami adalah tersedianya API Bridging untuk sinkronisasi klaim tagihan terpusat dengan server V-Claim BPJS Kesehatan RI beserta berbagai mitra asuransi swasta atau penyedia laboratorium eksternal.'
   },
   {
-    q: 'Apakah data medis rekam pasien tersimpan dengan aman?',
-    a: 'Sangat aman. Sistem Medicore telah mematuhi protokol regulasi kesehatan dan enkripsi lapis ganda berlapis standar bank. Kami melakukan penyandian agar data riwayat tidak bisa diintip dan memberikan fasilitas pencadangan (backup) rutin di server.'
-  },
-  {
-    q: 'Bisakah sistem diintegrasikan dengan asuransi swasta atau BPJS?',
-    a: 'Tentu saja! Keunggulan dari software kami adalah kemampuannya menampung API Bridging untuk sinkronisasi klaim tagihan terpusat dengan server V-Claim BPJS Kesehatan RI dan berbagai mitra perusahaan asuransi lainnya di Indonesia.'
-  },
-  {
-    q: 'Bagaimana dukungan pemeliharaan dan IT Support setelah instalasi?',
-    a: 'Sistem langganan "All-in-One" sudah mencakup pendampingan teknis gratis jarak jauh tanpa batas dan juga update server maupun perbaikan software otomatis sehingga sistem Rumah Sakit Anda tidak pernah ketinggalan zaman.'
+    q: 'Bagaimana dukungan pemeliharaan (IT Support) setelah instalasi selesai?',
+    a: 'Sistem langganan "All-in-One" kami mencakup pendampingan teknis jarak jauh prioritas, pembaruan aplikasi rutin, perbaikan celah keamanan otomatis, serta garansi bantuan server lokal bagi pelanggan On-Premise.'
   }
 ];
 

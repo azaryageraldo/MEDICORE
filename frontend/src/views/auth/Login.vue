@@ -95,10 +95,7 @@ const handleLogin = async () => {
           Masuk Dasbord
         </h2>
         <p class="text-sm text-slate-500 font-medium mb-10">
-          Gunakan kredensial yang valid untuk masuk. Belum mempunyai akun?
-          <router-link to="/register" class="font-bold text-teal-600 hover:text-teal-700 transition-colors uppercase tracking-wider relative after:absolute after:bottom-0 after:left-0 after:h-[2px] after:w-full after:bg-teal-600 after:scale-x-0 hover:after:scale-x-100 after:transition-transform after:origin-left inline-block">
-            DAFTAR SEKARANG
-          </router-link>
+          Gunakan kredensial yang valid untuk mengakses sistem dan masuk ke dasbor operasional Anda.
         </p>
 
         <!-- Alerts -->
