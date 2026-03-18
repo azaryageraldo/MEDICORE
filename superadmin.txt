@@ -1,0 +1,237 @@
+========================================
+SUPER ADMIN PANEL
+MEDICORE SAAS PLATFORM
+======================
+
+========================================
+
+1. DASHBOARD
+   ========================================
+   Fungsi:
+
+* Melihat statistik seluruh platform
+* Total rumah sakit terdaftar
+* Total rumah sakit aktif / nonaktif
+* Total user sistem
+* Total dokter
+* Total pasien
+* Aktivitas sistem terbaru
+* Grafik penggunaan sistem
+* Notifikasi kontrak rumah sakit yang akan berakhir
+
+========================================
+2. MANAJEMEN RUMAH SAKIT
+========================
+
+Sub Menu:
+
+1. Daftar Rumah Sakit
+   Fungsi:
+
+   * Melihat seluruh rumah sakit
+   * Melihat status rumah sakit
+   * Melihat detail rumah sakit
+   * Filter rumah sakit aktif / nonaktif
+
+2. Tambah Rumah Sakit
+   Data yang diinput:
+
+   * Nama rumah sakit
+   * Email rumah sakit
+   * Nomor telepon
+   * Alamat rumah sakit
+   * Logo rumah sakit
+   * Domain / subdomain sistem
+   * Admin utama rumah sakit
+
+3. Edit Rumah Sakit
+   Fungsi:
+
+   * Mengubah data rumah sakit
+   * Mengubah admin rumah sakit
+
+4. Status Rumah Sakit
+   Fungsi:
+
+   * Mengaktifkan layanan
+   * Menonaktifkan layanan
+   * Suspend rumah sakit
+
+========================================
+3. KONTRAK LAYANAN RUMAH SAKIT
+==============================
+
+Sub Menu:
+
+1. Daftar Kontrak
+   Fungsi:
+
+   * Melihat seluruh kontrak rumah sakit
+   * Melihat status kontrak
+   * Melihat masa aktif kontrak
+
+2. Tambah Kontrak
+   Data yang diinput:
+
+   * Rumah sakit
+   * Jenis layanan
+   * Durasi kontrak
+   * Tanggal mulai kontrak
+   * Tanggal berakhir kontrak
+   * Catatan kontrak
+
+3. Perpanjang Kontrak
+   Fungsi:
+
+   * Memperpanjang masa kontrak rumah sakit
+
+4. Dokumen Kontrak
+   Fungsi:
+
+   * Upload file kontrak
+   * Download dokumen kontrak
+
+========================================
+4. MANAJEMEN INVOICE
+====================
+
+Sub Menu:
+
+1. Daftar Invoice
+   Fungsi:
+
+   * Melihat seluruh invoice
+   * Melihat status pembayaran
+
+2. Buat Invoice
+   Data yang diinput:
+
+   * Rumah sakit
+   * Nominal pembayaran
+   * Deskripsi invoice
+   * Tanggal jatuh tempo
+
+3. Verifikasi Pembayaran
+   Fungsi:
+
+   * Upload bukti pembayaran
+   * Update status invoice
+
+Status Invoice:
+
+* Unpaid
+* Pending Verification
+* Paid
+
+========================================
+5. MANAJEMEN USER PLATFORM
+==========================
+
+Sub Menu:
+
+1. Daftar User
+   Fungsi:
+
+   * Melihat seluruh user sistem
+   * Melihat role user
+   * Melihat rumah sakit user
+
+2. Reset Password
+   Fungsi:
+
+   * Reset password user
+
+3. Status User
+   Fungsi:
+
+   * Mengaktifkan akun
+   * Menonaktifkan akun
+
+========================================
+6. MONITORING AKTIVITAS SISTEM
+==============================
+
+Sub Menu:
+
+1. Activity Log
+   Fungsi:
+
+   * Melihat aktivitas seluruh user
+   * Monitoring perubahan data
+
+2. Login History
+   Fungsi:
+
+   * Melihat riwayat login user
+
+3. Error Log
+   Fungsi:
+
+   * Melihat error sistem
+   * Monitoring bug sistem
+
+========================================
+7. MONITORING PENGGUNAAN SISTEM
+===============================
+
+Sub Menu:
+
+1. Statistik Penggunaan
+   Fungsi:
+
+   * Melihat statistik penggunaan sistem
+   * Jumlah pasien
+   * Jumlah dokter
+   * Jumlah appointment
+
+2. Aktivitas Rumah Sakit
+   Fungsi:
+
+   * Monitoring aktivitas tiap rumah sakit
+
+========================================
+8. LAPORAN PLATFORM
+===================
+
+Sub Menu:
+
+1. Laporan Rumah Sakit
+
+   * Rumah sakit aktif
+   * Rumah sakit baru
+
+2. Laporan Pendapatan
+
+   * Pendapatan SaaS
+   * Invoice dibayar
+   * Invoice tertunggak
+
+3. Laporan Aktivitas Sistem
+
+   * Aktivitas user
+   * Penggunaan fitur
+
+========================================
+9. PENGATURAN PLATFORM
+======================
+
+Sub Menu:
+
+1. Pengaturan Sistem
+
+   * Nama platform
+   * Email sistem
+   * Logo platform
+
+2. Pengaturan Notifikasi
+
+   * Email notifikasi
+   * Reminder kontrak habis
+
+3. Role & Permission
+
+   * Mengatur hak akses sistem
+
+========================================
+END DOKUMEN
+===========

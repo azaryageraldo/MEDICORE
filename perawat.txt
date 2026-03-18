@@ -1,0 +1,29 @@
+========================================
+PERAWAT PANEL (ADVANCED)
+========================================
+
+1. DASHBOARD
+- Jadwal pasien
+- Notifikasi tugas
+
+2. MANAJEMEN PASIEN
+- Registrasi pasien
+- Update data
+
+3. TRIAGE / DATA AWAL
+- Tanda vital:
+  * Tekanan darah
+  * Suhu
+  * Nadi
+- Keluhan utama
+
+4. ANTRIAN
+- Kelola antrian pasien
+
+5. ASSIST DOKTER
+- Update status pasien
+- Input tindakan awal
+
+========================================
+END DOKUMEN
+========================================

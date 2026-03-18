@@ -6,29 +6,25 @@ use Illuminate\Support\Facades\Schema;
 
 return new class extends Migration
 {
-    /**
-     * Run the migrations.
-     */
     public function up(): void
     {
-        Schema::create('subscription_plans', function (Blueprint $table) {
+        Schema::create('contracts', function (Blueprint $table) {
             $table->id();
-            $table->string('name');
-            $table->text('description')->nullable();
-            $table->string('badge')->nullable();
-            $table->decimal('price', 15, 2);
-            $table->string('period')->default('bulan');
-            $table->json('features')->nullable();
-            $table->boolean('is_active')->default(true);
+            $table->foreignId('hospital_id')->constrained()->onDelete('cascade');
+            $table->string('service_type');              // Jenis layanan
+            $table->integer('duration_months');          // Durasi kontrak (bulan)
+            $table->date('start_date');                  // Tanggal mulai
+            $table->date('end_date');                    // Tanggal berakhir
+            $table->string('document_path')->nullable(); // Upload file kontrak
+            $table->text('notes')->nullable();           // Catatan kontrak
+            $table->enum('status', ['active', 'expired', 'terminated'])->default('active');
             $table->timestamps();
         });
     }
 
-    /**
-     * Reverse the migrations.
-     */
     public function down(): void
     {
-        Schema::dropIfExists('subscription_plans');
+        Schema::dropIfExists('contracts');
     }
 };
+

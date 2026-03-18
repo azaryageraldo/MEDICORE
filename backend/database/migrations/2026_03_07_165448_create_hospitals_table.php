@@ -6,29 +6,32 @@ use Illuminate\Support\Facades\Schema;
 
 return new class extends Migration
 {
-    /**
-     * Run the migrations.
-     */
     public function up(): void
     {
         Schema::create('hospitals', function (Blueprint $table) {
             $table->id();
-            $table->boolean('is_premium')->default(false);
             $table->string('name');
-            $table->text('address')->nullable();
-            $table->string('phone')->nullable();
             $table->string('email')->nullable();
-            $table->date('subscription_active_until')->nullable();
-            $table->enum('status', ['active', 'inactive'])->default('active');
+            $table->string('phone')->nullable();
+            $table->text('address')->nullable();
+            $table->string('logo')->nullable();         // Logo rumah sakit
+            $table->string('domain')->nullable();       // Domain / subdomain sistem
+            $table->enum('status', ['active', 'inactive', 'suspended'])->default('active');
             $table->timestamps();
+        });
+
+        // Add FK now that both tables exist
+        Schema::table('users', function (Blueprint $table) {
+            $table->foreign('hospital_id')->references('id')->on('hospitals')->onDelete('cascade');
         });
     }
 
-    /**
-     * Reverse the migrations.
-     */
     public function down(): void
     {
+        Schema::table('users', function (Blueprint $table) {
+            $table->dropForeign(['hospital_id']);
+        });
         Schema::dropIfExists('hospitals');
     }
 };
+

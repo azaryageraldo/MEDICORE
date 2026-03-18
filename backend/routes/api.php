@@ -9,8 +9,6 @@ use App\Http\Controllers\Auth\AuthController;
 Route::get('/landing', [LandingPageController::class, 'index']);
 
 // Authentication Routes
-Route::post('/auth/register', [AuthController::class, 'register']);
-Route::post('/auth/verify-otp', [AuthController::class, 'verifyOtp']);
 Route::post('/auth/login', [AuthController::class, 'login']);
 
 // Protected Routes
