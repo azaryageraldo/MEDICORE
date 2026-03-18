@@ -6,27 +6,24 @@ use Illuminate\Support\Facades\Schema;
 
 return new class extends Migration
 {
-    /**
-     * Run the migrations.
-     */
     public function up(): void
     {
-        Schema::create('payments', function (Blueprint $table) {
+        Schema::create('invoices', function (Blueprint $table) {
             $table->id();
             $table->foreignId('hospital_id')->constrained()->onDelete('cascade');
-            $table->decimal('amount', 15, 2);
-            $table->string('payment_method')->nullable();
-            $table->enum('status', ['pending', 'verified', 'failed'])->default('pending');
-            $table->dateTime('payment_date');
+            $table->decimal('amount', 15, 2);            // Nominal pembayaran
+            $table->text('description')->nullable();     // Deskripsi invoice
+            $table->date('due_date');                    // Tanggal jatuh tempo
+            $table->string('proof_path')->nullable();    // Bukti pembayaran
+            $table->enum('status', ['unpaid', 'pending_verification', 'paid'])->default('unpaid');
+            $table->timestamp('verified_at')->nullable();
             $table->timestamps();
         });
     }
 
-    /**
-     * Reverse the migrations.
-     */
     public function down(): void
     {
-        Schema::dropIfExists('payments');
+        Schema::dropIfExists('invoices');
     }
 };
+

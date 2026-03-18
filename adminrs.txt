@@ -1,0 +1,278 @@
+========================================
+ADMIN RUMAH SAKIT PANEL
+MEDICORE SAAS PLATFORM (ADVANCED)
+========================================
+
+1. DASHBOARD
+========================================
+Fungsi:
+
+- Statistik real-time rumah sakit
+- Total pasien (harian, bulanan, tahunan)
+- Total dokter aktif
+- Total appointment hari ini
+- Total pasien rawat jalan / rawat inap
+- Pendapatan hari ini / bulan ini
+- Grafik kunjungan pasien
+- Grafik pendapatan
+- Notifikasi:
+  * Stok obat menipis
+  * Jadwal dokter kosong
+  * Pembayaran pending
+- Aktivitas terakhir user
+
+========================================
+2. MANAJEMEN DOKTER
+========================================
+
+Sub Menu:
+
+1. Daftar Dokter
+   Fungsi:
+   - List dokter (pagination, filter)
+   - Filter spesialis
+   - Status aktif/nonaktif
+   - Detail profil dokter
+
+2. Tambah Dokter
+   Data:
+   - Nama lengkap
+   - Spesialis
+   - Sub-spesialis
+   - Nomor STR & SIP
+   - Email & password
+   - Nomor telepon
+   - Alamat
+   - Foto
+   - Status
+
+3. Edit Dokter
+   - Update seluruh data dokter
+
+4. Jadwal Praktek
+   - Hari & jam praktek
+   - Poliklinik
+   - Kuota pasien per hari
+   - Slot booking (time-based)
+
+5. Penugasan Poli
+   - Mapping dokter ke poliklinik
+
+6. Monitoring Kinerja Dokter
+   - Jumlah pasien ditangani
+   - Rating (opsional)
+   - Riwayat aktivitas
+
+========================================
+3. MANAJEMEN PERAWAT
+========================================
+
+Sub Menu:
+
+1. Daftar Perawat
+2. Tambah Perawat
+3. Edit Perawat
+4. Penugasan Ruangan / Poli
+5. Shift Kerja
+   - Pagi / Siang / Malam
+
+========================================
+4. MANAJEMEN KASIR & STAFF
+========================================
+
+Sub Menu:
+
+1. Daftar User
+2. Tambah User
+3. Role & Permission (RBAC)
+4. Reset Password
+5. Status Akun
+
+Role:
+- Kasir
+- Admin
+- Farmasi
+- Perawat
+
+========================================
+5. MANAJEMEN PASIEN
+========================================
+
+Sub Menu:
+
+1. Registrasi Pasien Baru
+   Data:
+   - No RM (auto generate)
+   - NIK
+   - Nama
+   - Tanggal lahir
+   - Jenis kelamin
+   - Alamat
+   - Kontak
+   - Penjamin (BPJS / Asuransi / Umum)
+
+2. Daftar Pasien
+   - Search (nama, NIK, RM)
+   - Filter
+
+3. Detail Pasien
+   - Biodata
+   - Riwayat kunjungan
+   - Riwayat penyakit
+
+4. Manajemen Penjamin
+   - BPJS
+   - Asuransi
+
+5. Status Pasien
+   - Aktif
+   - Nonaktif
+   - Meninggal
+
+========================================
+6. APPOINTMENT & ANTRIAN
+========================================
+
+Sub Menu:
+
+1. Booking Appointment
+   - Pilih dokter
+   - Pilih jadwal
+   - Pilih poli
+
+2. Manajemen Appointment
+   Status:
+   - Scheduled
+   - Confirmed
+   - Completed
+   - Cancelled
+   - No Show
+
+3. Sistem Antrian
+   - Nomor antrian otomatis
+   - Display antrian
+   - Panggil pasien
+
+4. Reschedule / Cancel
+
+========================================
+7. REKAM MEDIS (EMR)
+========================================
+
+Sub Menu:
+
+1. Data Rekam Medis
+   - SOAP (Subjective, Objective, Assessment, Plan)
+   - Diagnosa (ICD-10)
+   - Tindakan (ICD-9)
+
+2. Riwayat Pemeriksaan
+3. Lampiran:
+   - Hasil lab
+   - Foto / scan
+
+4. Audit Log
+   - Siapa yang input/edit
+
+========================================
+8. FARMASI & INVENTORY OBAT
+========================================
+
+Sub Menu:
+
+1. Master Obat
+   - Nama obat
+   - Kategori
+   - Satuan
+   - Harga
+
+2. Stok Obat
+   - Stok masuk / keluar
+   - Minimum stock alert
+   - Batch & expired date
+
+3. Supplier Obat
+4. Pembelian Obat
+5. Distribusi Obat
+
+========================================
+9. BILLING & KEUANGAN
+========================================
+
+Sub Menu:
+
+1. Tagihan Pasien
+   - Biaya konsultasi
+   - Biaya tindakan
+   - Biaya obat
+   - Biaya lab
+
+2. Pembayaran
+   Metode:
+   - Cash
+   - Transfer
+   - E-Wallet
+   - Asuransi
+
+3. Status Pembayaran
+   - Unpaid
+   - Pending
+   - Paid
+
+4. Refund / Pembatalan
+
+5. Integrasi Asuransi (opsional)
+
+========================================
+10. INVOICE & KWITANSI
+========================================
+
+Sub Menu:
+
+1. Generate Invoice
+2. Cetak Invoice (PDF)
+3. Kirim Email Invoice
+
+========================================
+11. LAPORAN
+========================================
+
+Sub Menu:
+
+1. Laporan Pasien
+2. Laporan Dokter
+3. Laporan Kunjungan
+4. Laporan Keuangan
+5. Laporan Obat
+6. Laporan Asuransi
+
+Export:
+- PDF
+- Excel
+
+========================================
+12. MONITORING & AUDIT
+========================================
+
+Sub Menu:
+
+1. Activity Log
+2. Login History
+3. Perubahan Data (audit trail)
+
+========================================
+13. PENGATURAN RUMAH SAKIT
+========================================
+
+Sub Menu:
+
+1. Profil RS
+2. Poli / Departemen
+3. Tarif Layanan
+4. Jam Operasional
+5. Notifikasi (Email / WA)
+6. Integrasi API
+
+========================================
+END DOKUMEN
+========================================

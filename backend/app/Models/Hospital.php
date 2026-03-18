@@ -11,8 +11,24 @@ class Hospital extends Model
         'email',
         'phone',
         'address',
-        'is_premium',
-        'subscription_active_until',
+        'logo',
+        'domain',
         'status',
     ];
+
+    public function users()
+    {
+        return $this->hasMany(User::class);
+    }
+
+    public function contracts()
+    {
+        return $this->hasMany(Contract::class);
+    }
+
+    public function invoices()
+    {
+        return $this->hasMany(Invoice::class);
+    }
 }
+

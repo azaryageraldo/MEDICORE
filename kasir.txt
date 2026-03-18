@@ -1,0 +1,26 @@
+========================================
+KASIR PANEL (ADVANCED)
+========================================
+
+1. DASHBOARD
+- Transaksi harian
+- Total pendapatan
+
+2. BILLING
+- Generate tagihan otomatis dari EMR
+
+3. PEMBAYARAN
+- Multi metode pembayaran
+
+4. INVOICE
+- Generate & cetak
+
+5. LAPORAN KEUANGAN
+- Harian / bulanan
+
+6. REKONSILIASI
+- Closing kas harian
+
+========================================
+END DOKUMEN
+========================================

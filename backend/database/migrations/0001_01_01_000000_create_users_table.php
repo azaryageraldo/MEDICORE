@@ -6,20 +6,18 @@ use Illuminate\Support\Facades\Schema;
 
 return new class extends Migration
 {
-    /**
-     * Run the migrations.
-     */
     public function up(): void
     {
         Schema::create('users', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('hospital_id')->nullable(); // Foreign key added later to avoid issues
+            $table->foreignId('hospital_id')->nullable(); // FK added after hospitals table is created
             $table->string('name');
             $table->string('email')->unique();
-            $table->timestamp('email_verified_at')->nullable();
             $table->string('password');
             $table->enum('role', ['super_admin', 'admin_rs', 'doctor', 'nurse', 'cashier'])->default('admin_rs');
-            $table->string('specialization')->nullable(); // Only for doctors
+            $table->string('specialization')->nullable(); // Dokter only
+            $table->string('phone')->nullable();
+            $table->boolean('is_active')->default(true);
             $table->rememberToken();
             $table->timestamps();
         });
@@ -40,9 +38,6 @@ return new class extends Migration
         });
     }
 
-    /**
-     * Reverse the migrations.
-     */
     public function down(): void
     {
         Schema::dropIfExists('users');
@@ -50,3 +45,4 @@ return new class extends Migration
         Schema::dropIfExists('sessions');
     }
 };
+

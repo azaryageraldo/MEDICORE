@@ -1,0 +1,44 @@
+========================================
+DOKTER PANEL (ADVANCED)
+========================================
+
+1. DASHBOARD
+- Jadwal hari ini
+- Jumlah pasien
+- Notifikasi pasien
+
+2. JADWAL SAYA
+- Kalender praktek
+- Appointment list
+
+3. ANTRIAN PASIEN
+- Daftar antrian real-time
+- Panggil pasien
+
+4. DATA PASIEN
+- Detail pasien
+- Riwayat medis lengkap
+
+5. REKAM MEDIS (EMR)
+- Input SOAP
+- Diagnosa ICD-10
+- Tindakan
+- Upload file
+
+6. E-PRESCRIPTION
+- Resep obat digital
+- Kirim ke farmasi
+
+7. ORDER PENUNJANG
+- Lab
+- Radiologi
+
+8. RIWAYAT KONSULTASI
+- Histori pasien
+
+9. TELEMEDICINE (opsional)
+- Konsultasi online
+
+========================================
+END DOKUMEN
+========================================

@@ -2,38 +2,55 @@
 
 namespace Database\Seeders;
 
-use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\DB;
 
 class AppointmentSeeder extends Seeder
 {
-    /**
-     * Run the database seeds.
-     */
     public function run(): void
     {
-        DB::table('appointments')->insert([
-            [
-                'hospital_id' => 1,
-                'patient_id' => 1,
-                'doctor_id' => 3, // Dr. Andi Budi
-                'appointment_date' => now()->addDays(1)->setTime(10, 0),
-                'queue_number' => 1,
-                'status' => 'scheduled',
-                'created_at' => now(),
-                'updated_at' => now(),
-            ],
-            [
-                'hospital_id' => 1,
-                'patient_id' => 2,
-                'doctor_id' => 4, // Dr. Siti Aminah
-                'appointment_date' => now()->subDays(1)->setTime(14, 30),
-                'queue_number' => 5,
-                'status' => 'completed',
-                'created_at' => now()->subDays(2),
-                'updated_at' => now()->subDays(1),
-            ],
-        ]);
+        $hospitals = DB::table('hospitals')->pluck('id')->toArray();
+        $statuses  = ['scheduled', 'in_progress', 'completed', 'cancelled'];
+
+        $rows = [];
+        $queueCounters = [];
+
+        foreach ($hospitals as $hid) {
+            $patients = DB::table('patients')->where('hospital_id', $hid)->pluck('id')->toArray();
+            $doctors  = DB::table('users')
+                ->where('hospital_id', $hid)
+                ->where('role', 'doctor')
+                ->pluck('id')
+                ->toArray();
+
+            if (empty($patients) || empty($doctors)) continue;
+
+            $count = rand(15, 20);
+            for ($i = 0; $i < $count; $i++) {
+                $daysOffset = rand(-60, 14);
+                $docId      = $doctors[array_rand($doctors)];
+                $qKey       = "{$hid}_{$docId}";
+                $queueCounters[$qKey] = ($queueCounters[$qKey] ?? 0) + 1;
+
+                $pastStatuses = ['completed', 'cancelled'];
+                $status = $daysOffset < -1
+                    ? $pastStatuses[array_rand($pastStatuses)]
+                    : ($daysOffset < 0 ? 'in_progress' : 'scheduled');
+
+
+                $rows[] = [
+                    'hospital_id'      => $hid,
+                    'patient_id'       => $patients[array_rand($patients)],
+                    'doctor_id'        => $docId,
+                    'appointment_date' => now()->addDays($daysOffset)->setTime(rand(8, 15), rand(0, 3) * 15),
+                    'queue_number'     => $queueCounters[$qKey],
+                    'status'           => $status,
+                    'created_at'       => now()->addDays($daysOffset - 2),
+                    'updated_at'       => now()->addDays($daysOffset),
+                ];
+            }
+        }
+
+        DB::table('appointments')->insert($rows);
     }
 }

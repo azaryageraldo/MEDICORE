@@ -45,32 +45,32 @@ const handleLogout = async () => {
 
 <template>
   <header
-    class="flex h-16 shrink-0 items-center gap-4 border-b bg-white px-4 md:px-6 shadow-sm z-10"
+    class="flex h-[80px] shrink-0 items-center gap-4 border-b border-slate-200 bg-white px-4 md:px-8 shadow-sm z-10"
   >
     <!-- Mobile Menu Toggle -->
-    <Button variant="ghost" size="icon" class="md:hidden">
-      <Menu class="h-5 w-5" />
+    <Button variant="outline" size="icon" class="md:hidden rounded-none border-2 border-slate-200">
+      <Menu class="h-5 w-5 text-slate-700" stroke-width="2.5" />
     </Button>
 
     <!-- Search Bar -->
-    <div class="flex items-center gap-2 flex-1 md:max-w-md">
+    <div class="flex items-center gap-2 flex-1 md:max-w-xl">
       <div class="relative w-full">
-        <Search class="absolute left-2.5 top-2.5 h-4 w-4 text-slate-500" />
+        <Search class="absolute left-4 top-3 h-5 w-5 text-slate-400" stroke-width="2.5" />
         <input
           type="search"
-          placeholder="Cari pasien, obat, atau rekam medis..."
-          class="flex h-9 w-full rounded-md border border-slate-200 bg-slate-50 px-3 py-1 text-sm shadow-sm transition-colors file:border-0 file:bg-transparent file:text-sm file:font-medium placeholder:text-slate-500 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-teal-500 disabled:cursor-not-allowed disabled:opacity-50 pl-9"
+          placeholder="Cari pasien, referensi, atau rekam medis..."
+          class="flex h-11 w-full rounded-none border-2 border-slate-200 bg-slate-50 px-4 py-2 text-[14px] font-bold shadow-none transition-all placeholder:text-slate-400 focus-visible:outline-none focus-visible:border-teal-600 focus-visible:bg-white disabled:cursor-not-allowed disabled:opacity-50 pl-12 uppercase tracking-wide"
         />
       </div>
     </div>
 
     <!-- Actions (Right aligned) -->
-    <div class="ml-auto flex items-center gap-4">
+    <div class="ml-auto flex items-center gap-5">
       <!-- Notifications -->
-      <Button variant="ghost" size="icon" class="relative">
-        <Bell class="h-5 w-5 text-slate-600" />
+      <Button variant="outline" size="icon" class="relative rounded-none border-2 border-slate-200 h-11 w-11 hover:border-teal-600 hover:bg-slate-50 transition-colors">
+        <Bell class="h-5 w-5 text-slate-700" stroke-width="2.5" />
         <span
-          class="absolute top-1.5 right-1.5 h-2 w-2 rounded-full bg-red-500 border border-white"
+          class="absolute top-2 right-2 h-2.5 w-2.5 rounded-none bg-rose-500 border-2 border-white"
         ></span>
       </Button>
 
@@ -78,35 +78,35 @@ const handleLogout = async () => {
       <DropdownMenu>
         <DropdownMenuTrigger as-child>
           <Button
-            variant="ghost"
-            class="relative h-8 w-8 rounded-full border border-slate-200 bg-slate-50"
+            variant="outline"
+            class="relative h-11 w-11 rounded-none border-2 border-slate-200 bg-slate-50 p-0 hover:border-teal-600 transition-colors"
           >
-            <Avatar class="h-8 w-8">
-              <AvatarImage src="" alt="User" />
+            <Avatar class="h-full w-full rounded-none">
+              <AvatarImage src="" alt="User" class="rounded-none" />
               <AvatarFallback
-                class="bg-teal-100 text-teal-700 font-semibold font-sans"
+                class="bg-slate-100 text-teal-700 font-extrabold font-sans rounded-none text-sm"
                 >{{ getInitials }}</AvatarFallback
               >
             </Avatar>
           </Button>
         </DropdownMenuTrigger>
-        <DropdownMenuContent align="end" class="w-56">
-          <DropdownMenuLabel>
-            <div class="flex flex-col space-y-1">
-              <p class="text-sm font-medium leading-none">
+        <DropdownMenuContent align="end" class="w-64 rounded-none border-2 border-slate-200 shadow-xl p-2 font-sans">
+          <DropdownMenuLabel class="pb-3 pt-2">
+            <div class="flex flex-col space-y-1.5 px-1">
+              <p class="text-[13px] font-extrabold uppercase tracking-wider text-slate-800">
                 {{ user.name }}
               </p>
-              <p class="text-xs leading-none text-slate-500">
+              <p class="text-xs font-bold leading-none text-slate-400 uppercase tracking-widest">
                 {{ user.email }}
               </p>
             </div>
           </DropdownMenuLabel>
-          <DropdownMenuSeparator />
-          <DropdownMenuItem> Profil Saya </DropdownMenuItem>
-          <DropdownMenuItem> Pengaturan Akun </DropdownMenuItem>
-          <DropdownMenuSeparator />
-          <DropdownMenuItem @click="handleLogout" class="text-red-600 cursor-pointer">
-            Keluar
+          <DropdownMenuSeparator class="bg-slate-100 h-0.5" />
+          <DropdownMenuItem class="rounded-none cursor-pointer font-bold text-slate-700 uppercase text-xs tracking-wider py-3 focus:bg-slate-50 focus:text-teal-600"> Profil Saya </DropdownMenuItem>
+          <DropdownMenuItem class="rounded-none cursor-pointer font-bold text-slate-700 uppercase text-xs tracking-wider py-3 focus:bg-slate-50 focus:text-teal-600"> Pengaturan Akun </DropdownMenuItem>
+          <DropdownMenuSeparator class="bg-slate-100 h-0.5" />
+          <DropdownMenuItem @click="handleLogout" class="rounded-none text-rose-600 cursor-pointer font-bold uppercase text-xs tracking-wider py-3 focus:bg-rose-50 focus:text-rose-700">
+            Keluar Sistem
           </DropdownMenuItem>
         </DropdownMenuContent>
       </DropdownMenu>
