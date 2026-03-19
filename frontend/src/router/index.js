@@ -5,6 +5,10 @@ import SuperAdminDashboard from '@/views/SuperAdmin/Dashboard.vue'
 import SuperAdminHospitals from '@/views/SuperAdmin/Hospitals.vue'
 import SuperAdminContracts from '@/views/SuperAdmin/ContractManagement.vue'
 import SuperAdminInvoices from '@/views/SuperAdmin/InvoiceManagement.vue'
+import SuperAdminUsers from '@/views/SuperAdmin/UserManagement.vue'
+import SuperAdminActivityLog from '@/views/SuperAdmin/ActivityLog.vue'
+import SuperAdminLoginHistory from '@/views/SuperAdmin/LoginHistory.vue'
+import SuperAdminErrorLog from '@/views/SuperAdmin/ErrorLog.vue'
 
 // Placeholder page factory for routes that are under development
 const ComingSoon = (title) => ({
@@ -58,13 +62,25 @@ const router = createRouter({
     {
       path: '/superadmin/users',
       name: 'superadmin.users',
-      component: ComingSoon('Manajemen User Platform'),
+      component: SuperAdminUsers,
       meta: { requiresAuth: true }
     },
     {
       path: '/superadmin/activity-log',
       name: 'superadmin.activity-log',
-      component: ComingSoon('Monitoring Aktivitas Platform'),
+      component: SuperAdminActivityLog,
+      meta: { requiresAuth: true }
+    },
+    {
+      path: '/superadmin/login-history',
+      name: 'superadmin.login-history',
+      component: SuperAdminLoginHistory,
+      meta: { requiresAuth: true }
+    },
+    {
+      path: '/superadmin/error-log',
+      name: 'superadmin.error-log',
+      component: SuperAdminErrorLog,
       meta: { requiresAuth: true }
     },
     {

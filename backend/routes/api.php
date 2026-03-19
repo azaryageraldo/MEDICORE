@@ -32,5 +32,20 @@ Route::middleware('auth:sanctum')->group(function () {
         Route::get('invoices', [\App\Http\Controllers\SuperAdmin\InvoiceController::class, 'index']);
         Route::post('invoices', [\App\Http\Controllers\SuperAdmin\InvoiceController::class, 'store']);
         Route::post('invoices/{invoice}/status', [\App\Http\Controllers\SuperAdmin\InvoiceController::class, 'updateStatus']);
+
+        // User Management
+        Route::get('users', [\App\Http\Controllers\SuperAdmin\UserController::class, 'index']);
+        Route::patch('users/{id}/status', [\App\Http\Controllers\SuperAdmin\UserController::class, 'updateStatus']);
+        Route::patch('users/{id}/reset-password', [\App\Http\Controllers\SuperAdmin\UserController::class, 'resetPassword']);
+        Route::delete('users/{id}', [\App\Http\Controllers\SuperAdmin\UserController::class, 'destroy']);
+
+        // Monitoring System
+        Route::prefix('monitoring')->group(function () {
+            Route::get('/activity-logs', [\App\Http\Controllers\SuperAdmin\MonitoringController::class, 'getActivityLogs']);
+            Route::get('/login-history', [\App\Http\Controllers\SuperAdmin\MonitoringController::class, 'getLoginHistory']);
+            Route::get('/error-logs', [\App\Http\Controllers\SuperAdmin\MonitoringController::class, 'getErrorLogs']);
+            Route::delete('/error-logs/{id}', [\App\Http\Controllers\SuperAdmin\MonitoringController::class, 'deleteErrorLog']);
+            Route::delete('/error-logs', [\App\Http\Controllers\SuperAdmin\MonitoringController::class, 'clearErrorLogs']);
+        });
     });
 });
