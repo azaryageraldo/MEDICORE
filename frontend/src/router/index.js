@@ -3,6 +3,8 @@ import LandingPage from '@/views/LandingPage.vue'
 import Login from '@/views/auth/Login.vue'
 import SuperAdminDashboard from '@/views/SuperAdmin/Dashboard.vue'
 import SuperAdminHospitals from '@/views/SuperAdmin/Hospitals.vue'
+import SuperAdminContracts from '@/views/SuperAdmin/ContractManagement.vue'
+import SuperAdminInvoices from '@/views/SuperAdmin/InvoiceManagement.vue'
 
 // Placeholder page factory for routes that are under development
 const ComingSoon = (title) => ({
@@ -44,13 +46,13 @@ const router = createRouter({
     {
       path: '/superadmin/contracts',
       name: 'superadmin.contracts',
-      component: ComingSoon('Manajemen Kontrak'),
+      component: SuperAdminContracts,
       meta: { requiresAuth: true }
     },
     {
       path: '/superadmin/invoices',
       name: 'superadmin.invoices',
-      component: ComingSoon('Manajemen Invoice'),
+      component: SuperAdminInvoices,
       meta: { requiresAuth: true }
     },
     {
@@ -62,7 +64,13 @@ const router = createRouter({
     {
       path: '/superadmin/activity-log',
       name: 'superadmin.activity-log',
-      component: ComingSoon('Monitoring Aktivitas Sistem'),
+      component: ComingSoon('Monitoring Aktivitas Platform'),
+      meta: { requiresAuth: true }
+    },
+    {
+      path: '/superadmin/system-usage',
+      name: 'superadmin.system-usage',
+      component: ComingSoon('Monitoring Penggunaan Sistem'),
       meta: { requiresAuth: true }
     },
     {

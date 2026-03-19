@@ -16,6 +16,7 @@ import {
   Settings,
   LogOut,
   HeartPulse,
+  Monitor,
 } from "lucide-vue-next";
 
 // Resolve current user and compute menu items
@@ -24,13 +25,15 @@ const role = user.role || 'guest';
 
 const menuMap = {
   super_admin: [
-    { name: "Dashboard",              icon: LayoutDashboard, path: "/superadmin/dashboard" },
-    { name: "Manajemen Rumah Sakit",  icon: Building2,       path: "/superadmin/hospitals" },
-    { name: "Kontrak Layanan",        icon: FileText,        path: "/superadmin/contracts" },
-    { name: "Manajemen Invoice",      icon: CreditCard,      path: "/superadmin/invoices" },
-    { name: "Manajemen User",         icon: Users,           path: "/superadmin/users" },
-    { name: "Aktivitas Sistem",       icon: Activity,        path: "/superadmin/activity-log" },
-    { name: "Laporan Platform",       icon: Package,         path: "/superadmin/reports" },
+    { name: "Dashboard",                     icon: LayoutDashboard, path: "/superadmin/dashboard" },
+    { name: "Manajemen Rumah Sakit",          icon: Building2,       path: "/superadmin/hospitals" },
+    { name: "Kontrak Layanan Rumah Sakit",   icon: FileText,        path: "/superadmin/contracts" },
+    { name: "Manajemen Invoice",             icon: CreditCard,      path: "/superadmin/invoices" },
+    { name: "Manajemen User Platform",       icon: Users,           path: "/superadmin/users" },
+    { name: "Monitoring Aktivitas Platform", icon: Activity,        path: "/superadmin/activity-log" },
+    { name: "Monitoring Penggunaan Sistem",  icon: Monitor,         path: "/superadmin/system-usage" },
+    { name: "Laporan Platform",              icon: Package,         path: "/superadmin/reports" },
+    { name: "Pengaturan Platform",           icon: Settings,        path: "/superadmin/settings" },
   ],
   admin_rs: [
     { name: "Dashboard",         icon: LayoutDashboard, path: "/admin-hospital/dashboard" },
