@@ -21,6 +21,11 @@ class Hospital extends Model
         return $this->hasMany(User::class);
     }
 
+    public function admin()
+    {
+        return $this->hasOne(User::class)->where('role', 'admin_rs');
+    }
+
     public function contracts()
     {
         return $this->hasMany(Contract::class);

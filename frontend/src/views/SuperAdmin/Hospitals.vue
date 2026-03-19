@@ -1,24 +1,27 @@
 <script setup>
-import { ref, onMounted, h } from 'vue';
+import { ref, onMounted, h, computed } from 'vue';
 import DashboardLayout from "@/layouts/DashboardLayout.vue";
 import DataTable from "@/components/data-display/DataTable.vue";
-import AlertMessage from "@/components/notification/AlertMessage.vue";
 import { Button } from "@/components/ui/button";
-import { Badge } from "@/components/ui/badge";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog";
-import { Plus, Edit, Trash2, Eye, Building2, Phone, Mail, Calendar as CalendarIcon, Loader2 } from "lucide-vue-next";
+import { Plus, Edit, Trash2, Eye, Building2, Phone, Mail, Globe, CheckCircle2, XCircle, Loader2, ShieldCheck, Play, Pause, Ban } from "lucide-vue-next";
 import api from '@/services/api';
 
 const hospitals = ref([]);
 const isLoading = ref(true);
 const isSubmitting = ref(false);
 
-const alert = ref({ show: false, type: 'success', title: '', message: '' });
-const showAlert = (type, title, message) => {
-    alert.value = { show: true, type, title, message };
-    setTimeout(() => { alert.value.show = false; }, 5000);
+// Notification Modal State
+const notification = ref({ show: false, type: 'success', title: '', message: '' });
+const showNotification = (type, title, message) => {
+    notification.value = { show: true, type, title, message };
+    if(type === 'success') {
+        setTimeout(() => {
+            notification.value.show = false;
+        }, 3000);
+    }
 };
 
 // Modals State
@@ -26,6 +29,7 @@ const showCreateModal = ref(false);
 const showEditModal = ref(false);
 const showDeleteModal = ref(false);
 const showDetailModal = ref(false);
+const showStatusModal = ref(false);
 
 const currentHospital = ref(null);
 
@@ -34,9 +38,11 @@ const form = ref({
     email: '',
     phone: '',
     address: '',
-    is_premium: false,
+    domain: '',
     status: 'active',
-    subscription_active_until: ''
+    admin_name: '',
+    admin_email: '',
+    admin_password: '',
 });
 
 const resetForm = () => {
@@ -45,9 +51,11 @@ const resetForm = () => {
         email: '',
         phone: '',
         address: '',
-        is_premium: false,
+        domain: '',
         status: 'active',
-        subscription_active_until: ''
+        admin_name: '',
+        admin_email: '',
+        admin_password: '',
     };
 };
 
@@ -59,7 +67,7 @@ const fetchHospitals = async () => {
         hospitals.value = response.data.data;
     } catch (error) {
         console.error("Gagal memuat data rumah sakit:", error);
-        showAlert('error', 'Gagal', 'Gagal memuat daftar rumah sakit dari server.');
+        showNotification('error', 'Gagal', 'Gagal memuat daftar rumah sakit dari server.');
     } finally {
         isLoading.value = false;
     }
@@ -75,7 +83,17 @@ const openCreateModal = () => {
 
 const openEditModal = (hospital) => {
     currentHospital.value = hospital;
-    form.value = { ...hospital, is_premium: !!hospital.is_premium };
+    form.value = { 
+        name: hospital.name || '',
+        email: hospital.email || '',
+        phone: hospital.phone || '',
+        address: hospital.address || '',
+        domain: hospital.domain || '',
+        status: hospital.status || 'active',
+        admin_name: hospital.admin?.name || '',
+        admin_email: hospital.admin?.email || '',
+        admin_password: '',
+    };
     showEditModal.value = true;
 };
 
@@ -89,15 +107,21 @@ const openDetailModal = (hospital) => {
     showDetailModal.value = true;
 };
 
+const openStatusModal = (hospital) => {
+    currentHospital.value = hospital;
+    form.value.status = hospital.status;
+    showStatusModal.value = true;
+};
+
 const submitCreate = async () => {
     isSubmitting.value = true;
     try {
         await api.post('/superadmin/hospitals', form.value);
         showCreateModal.value = false;
-        showAlert('success', 'Berhasil', 'Rumah sakit berhasil ditambahkan.');
+        showNotification('success', 'Berhasil', 'Rumah sakit dan Admin berhasil ditambahkan.');
         fetchHospitals();
     } catch (error) {
-        showAlert('error', 'Gagal Tambah', 'Mohon periksa kembali isian formulir.');
+        showNotification('error', 'Gagal Tambah', error.response?.data?.message || 'Mohon periksa kembali isian formulir.');
     } finally {
         isSubmitting.value = false;
     }
@@ -108,10 +132,10 @@ const submitEdit = async () => {
     try {
         await api.put(`/superadmin/hospitals/${currentHospital.value.id}`, form.value);
         showEditModal.value = false;
-        showAlert('success', 'Berhasil', 'Data rumah sakit berhasil diperbarui.');
+        showNotification('success', 'Berhasil', 'Data rumah sakit berhasil diperbarui.');
         fetchHospitals();
     } catch (error) {
-        showAlert('error', 'Gagal Edit', 'Ada masalah saat menghubungi server.');
+        showNotification('error', 'Gagal Edit', error.response?.data?.message || 'Ada masalah saat menghubungi server.');
     } finally {
         isSubmitting.value = false;
     }
@@ -122,13 +146,44 @@ const submitDelete = async () => {
     try {
         await api.delete(`/superadmin/hospitals/${currentHospital.value.id}`);
         showDeleteModal.value = false;
-        showAlert('success', 'Berhasil', 'Rumah sakit telah dihapus dari sistem.');
+        showNotification('success', 'Berhasil', 'Rumah sakit telah dihapus dari sistem.');
         fetchHospitals();
     } catch (error) {
-        showAlert('error', 'Gagal Hapus', 'Data tidak dapat dihapus saat ini.');
+        showNotification('error', 'Gagal Hapus', 'Data tidak dapat dihapus saat ini.');
     } finally {
         isSubmitting.value = false;
     }
+};
+
+const submitStatus = async () => {
+    isSubmitting.value = true;
+    try {
+        await api.put(`/superadmin/hospitals/${currentHospital.value.id}`, {
+            ...currentHospital.value,
+            status: form.value.status,
+            admin_name: currentHospital.value.admin?.name || '',
+            admin_email: currentHospital.value.admin?.email || '',
+        });
+        showStatusModal.value = false;
+        showNotification('success', 'Berhasil', 'Status rumah sakit berhasil diubah.');
+        fetchHospitals();
+    } catch (error) {
+        showNotification('error', 'Gagal Status', error.response?.data?.message || 'Ada masalah saat mengubah status.');
+    } finally {
+        isSubmitting.value = false;
+    }
+};
+
+const statusClasses = {
+    active: 'text-teal-700 bg-teal-50 border-teal-200',
+    inactive: 'text-slate-700 bg-slate-100 border-slate-300',
+    suspended: 'text-rose-700 bg-rose-50 border-rose-200',
+};
+
+const statusLabels = {
+    active: 'AKTIF',
+    inactive: 'NON-AKTIF',
+    suspended: 'DITANGGUHKAN',
 };
 
 const columns = [
@@ -142,141 +197,196 @@ const columns = [
     id: 'kontak',
     header: 'Informasi Kontak',
     cell: ({ row }) => h('div', { class: 'flex flex-col gap-1 text-sm' }, [
-        h('span', { class: 'text-slate-600 font-medium' }, row.original.email || 'Belum ada email'),
-        h('span', { class: 'text-slate-400' }, row.original.phone || '-'),
+        h('span', { class: 'text-slate-600 font-medium flex items-center gap-1' }, [h(Mail, {class: 'w-3 h-3'}), row.original.email || '-']),
+        h('span', { class: 'text-slate-400 flex items-center gap-1' }, [h(Phone, {class: 'w-3 h-3'}), row.original.phone || '-']),
+    ]),
+  },
+  {
+    id: 'admin',
+    header: 'Admin Utama',
+    cell: ({ row }) => h('div', { class: 'flex flex-col gap-1 text-sm' }, [
+        h('span', { class: 'text-slate-700 font-semibold' }, row.original.admin?.name || 'Belum diatur'),
+        h('span', { class: 'text-slate-500 text-xs' }, row.original.admin?.email || '-'),
     ]),
   },
   {
     accessorKey: 'status',
-    header: 'Status & Lisensi',
-    cell: ({ row }) => h('div', { class: 'flex flex-wrap gap-2 items-center' }, [
+    header: 'Status Layanan',
+    cell: ({ row }) => h('div', { class: 'flex items-center' }, [
       h('span', { 
-        class: row.original.status === 'active' 
-          ? 'text-teal-700 bg-teal-50 px-2.5 py-1 rounded-full text-xs font-bold border border-teal-100' 
-          : 'text-rose-700 bg-rose-50 px-2.5 py-1 rounded-full text-xs font-bold border border-rose-100' 
-      }, row.original.status === 'active' ? 'AKTIF' : 'NON-AKTIF'),
-      row.original.is_premium ? h('span', { class: 'text-amber-700 bg-amber-50 px-2.5 py-1 rounded-full text-xs font-extrabold border border-amber-200/60 shadow-sm shadow-amber-100 uppercase tracking-wider' }, '⭐ Premium') : null
+        class: `px-3 py-1 rounded-sm text-xs font-bold border ${statusClasses[row.original.status] || statusClasses.inactive}` 
+      }, statusLabels[row.original.status] || 'UNKNOWN'),
     ]),
-  },
-  {
-    accessorKey: 'subscription_active_until',
-    header: 'Masa Aktif',
-    cell: ({ row }) => h('div', { class: 'text-slate-500 font-medium text-sm' }, row.original.subscription_active_until || 'Selamanya'),
   },
   {
     id: 'actions',
     header: 'Aksi',
-    cell: ({ row }) => h('div', { class: 'flex items-center gap-2' }, [
-       h(Button, { variant: 'ghost', size: 'icon', class: 'h-8 w-8 text-teal-600 hover:bg-teal-50', onClick: () => openDetailModal(row.original) }, () => h(Eye, { class: 'h-4 w-4' })),
-       h(Button, { variant: 'ghost', size: 'icon', class: 'h-8 w-8 text-slate-600 hover:bg-slate-100', onClick: () => openEditModal(row.original) }, () => h(Edit, { class: 'h-4 w-4' })),
-       h(Button, { variant: 'ghost', size: 'icon', class: 'h-8 w-8 text-rose-600 hover:bg-rose-50', onClick: () => openDeleteModal(row.original) }, () => h(Trash2, { class: 'h-4 w-4' })),
+    cell: ({ row }) => h('div', { class: 'flex items-center gap-1' }, [
+       h(Button, { variant: 'ghost', size: 'icon', class: 'h-8 w-8 rounded-sm text-blue-600 hover:bg-blue-50', onClick: () => openDetailModal(row.original), title: 'Detail' }, () => h(Eye, { class: 'h-4 w-4' })),
+       h(Button, { variant: 'ghost', size: 'icon', class: 'h-8 w-8 rounded-sm text-teal-600 hover:bg-teal-50', onClick: () => openEditModal(row.original), title: 'Edit' }, () => h(Edit, { class: 'h-4 w-4' })),
+       h(Button, { variant: 'ghost', size: 'icon', class: 'h-8 w-8 rounded-sm text-amber-600 hover:bg-amber-50', onClick: () => openStatusModal(row.original), title: 'Ubah Status' }, () => h(ShieldCheck, { class: 'h-4 w-4' })),
+       h(Button, { variant: 'ghost', size: 'icon', class: 'h-8 w-8 rounded-sm text-rose-600 hover:bg-rose-50', onClick: () => openDeleteModal(row.original), title: 'Hapus' }, () => h(Trash2, { class: 'h-4 w-4' })),
     ])
   }
 ];
+
+// Optional: Filter by Status feature
+const statusFilter = ref('all');
+const filteredHospitals = computed(() => {
+    if (statusFilter.value === 'all') return hospitals.value;
+    return hospitals.value.filter(h => h.status === statusFilter.value);
+});
 
 </script>
 
 <template>
   <DashboardLayout>
-    <div class="flex flex-col gap-8 w-full px-2">
+    <div class="flex flex-col gap-6 w-full p-2">
       
-      <!-- Notifications -->
-      <AlertMessage 
-        v-if="alert.show"
-        :type="alert.type"
-        :title="alert.title"
-        :message="alert.message"
-        @close="alert.show = false"
-      />
-
-      <!-- Header -->
-      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
-        <div>
-          <!-- Breadcrumb placeholder -->
-          <div class="flex items-center gap-2 text-sm text-slate-500 mb-2 font-medium">
-             <span class="hover:text-teal-600 transition-colors cursor-pointer">Super Admin</span>
-             <span>/</span>
-             <span class="text-slate-800 font-bold">Manajemen Rumah Sakit</span>
+      <!-- Notification Modal -->
+      <Dialog :open="notification.show" @update:open="notification.show = $event">
+        <DialogContent class="sm:max-w-[400px] p-6 rounded-none border-0 shadow-2xl items-center text-center bg-white">
+          <div :class="`mx-auto flex items-center justify-center h-16 w-16 mb-4 ${notification.type === 'success' ? 'text-teal-600' : 'text-rose-600'}`">
+              <CheckCircle2 v-if="notification.type === 'success'" class="h-16 w-16" stroke-width="1.5" />
+              <XCircle v-else class="h-16 w-16" stroke-width="1.5" />
           </div>
-          <h1 class="text-3xl font-extrabold tracking-tight text-slate-900 flex items-center gap-3">
-            <Building2 class="h-8 w-8 text-teal-600" />
-            Manajemen Rumah Sakit
+          <DialogTitle class="text-xl font-bold text-slate-800 uppercase tracking-wide">{{ notification.title }}</DialogTitle>
+          <DialogDescription class="text-sm text-slate-500 mt-2 font-medium">
+            {{ notification.message }}
+          </DialogDescription>
+          <div class="mt-6 flex w-full justify-center">
+               <Button type="button" @click="notification.show = false" :class="`w-full rounded-sm h-10 font-bold uppercase tracking-wider ${notification.type === 'success' ? 'bg-teal-600 hover:bg-teal-700 text-white' : 'bg-rose-600 hover:bg-rose-700 text-white'}`">
+                 Tutup
+               </Button>
+          </div>
+        </DialogContent>
+      </Dialog>
+
+      <!-- Header Section -->
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 bg-white p-6 rounded-sm border border-slate-200 shadow-sm">
+        <div>
+          <div class="flex items-center gap-2 text-xs text-slate-500 mb-2 font-bold uppercase tracking-widest">
+             <span class="text-teal-600">Super Admin</span>
+             <span>/</span>
+             <span class="text-slate-800">Manajemen Rumah Sakit</span>
+          </div>
+          <h1 class="text-2xl font-black tracking-tight text-slate-900 flex items-center gap-3 uppercase">
+            <Building2 class="h-7 w-7 text-teal-600" />
+            MANAJEMEN RUMAH SAKIT
           </h1>
-          <p class="text-slate-500 mt-2 text-[15px]">
-            Kelola data dan status lisensi untuk semua rumah sakit atau klinik yang menggunakan layanan sistem Medicore.
+          <p class="text-slate-500 mt-1 text-sm font-medium">
+            Kelola data institusi, admin utama, dan status operasional sistem rumah sakit.
           </p>
         </div>
         <div class="flex items-center shrink-0">
-          <Button @click="openCreateModal" class="bg-teal-600 hover:bg-teal-700 text-white shadow-md shadow-teal-500/20 font-bold h-11 px-6 rounded-xl">
-            <Plus class="mr-2 h-5 w-5" /> Daftarkan Rumah Sakit
+          <Button @click="openCreateModal" class="bg-teal-600 hover:bg-teal-700 text-white font-bold h-10 px-6 rounded-sm uppercase tracking-wider text-xs">
+            <Plus class="mr-2 h-4 w-4" /> Tambah Rumah Sakit
           </Button>
         </div>
       </div>
 
-      <!-- Data Table -->
-      <div v-if="isLoading" class="flex flex-col items-center justify-center py-20 bg-white border border-slate-200 rounded-2xl shadow-sm">
-         <Loader2 class="h-10 w-10 text-teal-600 animate-spin mb-4" />
-         <p class="text-slate-500 font-medium">Memuat data rumah sakit...</p>
-      </div>
-      
-      <div v-else class="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm">
-         <DataTable :data="hospitals" :columns="columns" searchPlaceholder="Cari nama atau email RS..." />
+      <!-- Filters & Data Table -->
+      <div class="bg-white border border-slate-200 rounded-sm shadow-sm flex flex-col">
+        <div class="p-4 border-b border-slate-100 flex items-center justify-between bg-slate-50/50">
+            <div class="flex items-center gap-2">
+                <span class="text-xs font-bold text-slate-500 uppercase tracking-wider">Filter Status:</span>
+                <select v-model="statusFilter" class="text-sm font-semibold text-slate-700 bg-white border border-slate-200 rounded-sm h-8 px-3 focus:ring-teal-500 focus:border-teal-500 outline-none">
+                    <option value="all">Semua Status</option>
+                    <option value="active">Aktif</option>
+                    <option value="inactive">Non-Aktif</option>
+                    <option value="suspended">Ditangguhkan</option>
+                </select>
+            </div>
+            <div class="text-xs font-bold text-slate-400">Total: {{ filteredHospitals.length }} Data</div>
+        </div>
+
+        <div v-if="isLoading" class="flex flex-col items-center justify-center py-20">
+            <Loader2 class="h-10 w-10 text-teal-600 animate-spin mb-4" />
+            <p class="text-slate-500 font-medium text-sm uppercase tracking-widest">Memuat Data...</p>
+        </div>
+        
+        <div v-else class="p-4">
+            <DataTable :data="filteredHospitals" :columns="columns" searchPlaceholder="Cari nama atau email RS..." />
+        </div>
       </div>
 
     </div>
 
     <!-- CREATE MODAL -->
     <Dialog :open="showCreateModal" @update:open="showCreateModal = $event">
-      <DialogContent class="sm:max-w-[550px] p-0 overflow-hidden rounded-2xl border-0 shadow-2xl">
-        <DialogHeader class="p-6 bg-slate-50 border-b border-slate-100">
-          <DialogTitle class="text-xl font-bold flex items-center gap-2 text-slate-800">
-            <Building2 class="h-5 w-5 text-teal-600" /> Tambah Rumah Sakit Baru
+      <DialogContent class="sm:max-w-[700px] p-0 overflow-hidden rounded-sm border border-slate-200 shadow-xl">
+        <DialogHeader class="p-6 bg-white border-b border-slate-100">
+          <DialogTitle class="text-lg font-black flex items-center gap-2 text-slate-800 uppercase tracking-wide">
+            <Building2 class="h-5 w-5 text-teal-600" /> Registrasi Rumah Sakit Baru
           </DialogTitle>
-          <DialogDescription>
-            Masukkan rincian identitas dan preferensi lisensi rumah sakit.
+          <DialogDescription class="text-xs font-medium text-slate-500 uppercase tracking-wider mt-1">
+            Lengkapi data institusi dan akun admin utama.
           </DialogDescription>
         </DialogHeader>
-        <form @submit.prevent="submitCreate" class="p-6 space-y-5">
-           <div class="space-y-2">
-             <Label for="name" class="font-bold text-slate-700">Nama Rumah Sakit <span class="text-rose-500">*</span></Label>
-             <Input id="name" v-model="form.name" required class="h-11 rounded-xl bg-slate-50 border-slate-200 focus:bg-white focus:border-teal-500 focus:ring-teal-500" placeholder="Contoh: RS. Citra Medika Utama" />
-           </div>
-           
-           <div class="grid grid-cols-2 gap-4">
-             <div class="space-y-2">
-               <Label for="email" class="font-bold text-slate-700">Alamat Email</Label>
-               <Input id="email" type="email" v-model="form.email" class="h-11 rounded-xl bg-slate-50 border-slate-200 focus:bg-white focus:border-teal-500 focus:ring-teal-500" placeholder="rs@klinik.com" />
-             </div>
-             <div class="space-y-2">
-               <Label for="phone" class="font-bold text-slate-700">Nomor Telepon / HP</Label>
-               <Input id="phone" v-model="form.phone" class="h-11 rounded-xl bg-slate-50 border-slate-200 focus:bg-white focus:border-teal-500 focus:ring-teal-500" placeholder="0812..." />
-             </div>
-           </div>
+        <form @submit.prevent="submitCreate" class="p-6 bg-slate-50/50">
+           <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+               <!-- Kolom Kiri: Data RS -->
+               <div class="space-y-4">
+                   <h3 class="text-xs font-bold text-teal-700 uppercase tracking-widest border-b border-teal-100 pb-2 mb-4">Data Institusi</h3>
+                   
+                   <div class="space-y-1.5">
+                     <Label class="text-xs font-bold text-slate-700 uppercase">Nama Rumah Sakit <span class="text-rose-500">*</span></Label>
+                     <Input v-model="form.name" required class="h-9 rounded-sm bg-white border-slate-200 focus:border-teal-500 text-sm" placeholder="RS. Contoh Medika" />
+                   </div>
+                   
+                   <div class="space-y-1.5">
+                     <Label class="text-xs font-bold text-slate-700 uppercase">Email Institusi</Label>
+                     <Input type="email" v-model="form.email" class="h-9 rounded-sm bg-white border-slate-200 focus:border-teal-500 text-sm" placeholder="info@rscontoh.com" />
+                   </div>
+                   
+                   <div class="space-y-1.5">
+                     <Label class="text-xs font-bold text-slate-700 uppercase">Nomor Telepon</Label>
+                     <Input v-model="form.phone" class="h-9 rounded-sm bg-white border-slate-200 focus:border-teal-500 text-sm" placeholder="021-1234567" />
+                   </div>
 
-           <div class="space-y-2">
-             <Label for="address" class="font-bold text-slate-700">Alamat Lengkap</Label>
-             <textarea id="address" v-model="form.address" rows="3" class="w-full rounded-xl bg-slate-50 border border-slate-200 px-3 py-2 text-sm focus:bg-white focus:border-teal-500 focus:outline-none focus:ring-2 focus:ring-teal-500 placeholder:text-slate-400" placeholder="Jl. Raya Kemerdekaan No. 45..."></textarea>
-           </div>
+                   <div class="space-y-1.5">
+                     <Label class="text-xs font-bold text-slate-700 uppercase">Domain / Subdomain</Label>
+                     <Input v-model="form.domain" class="h-9 rounded-sm bg-white border-slate-200 focus:border-teal-500 text-sm" placeholder="rscontoh.medicore.id" />
+                   </div>
 
-           <div class="grid grid-cols-2 gap-4 p-4 bg-slate-50 rounded-xl border border-slate-100">
-             <div class="space-y-1 relative flex items-start gap-3">
-               <div class="flex h-5 items-center mt-1">
-                 <input id="is_premium" type="checkbox" v-model="form.is_premium" class="h-4 w-4 rounded border-slate-300 text-teal-600 focus:ring-teal-600" />
+                   <div class="space-y-1.5">
+                     <Label class="text-xs font-bold text-slate-700 uppercase">Alamat Lengkap</Label>
+                     <textarea v-model="form.address" rows="2" class="w-full rounded-sm bg-white border border-slate-200 px-3 py-2 text-sm focus:border-teal-500 outline-none focus:ring-1 focus:ring-teal-500"></textarea>
+                   </div>
                </div>
-               <div>
-                  <Label for="is_premium" class="font-bold cursor-pointer text-slate-800">Lisensi Premium</Label>
-                  <p class="text-xs text-slate-500 font-medium">Berikan akses fitur tanpa batas</p>
+
+               <!-- Kolom Kanan: Data Admin -->
+               <div class="space-y-4">
+                   <h3 class="text-xs font-bold text-teal-700 uppercase tracking-widest border-b border-teal-100 pb-2 mb-4">Admin Utama</h3>
+                   
+                   <div class="space-y-1.5">
+                     <Label class="text-xs font-bold text-slate-700 uppercase">Nama Admin <span class="text-rose-500">*</span></Label>
+                     <Input v-model="form.admin_name" required class="h-9 rounded-sm bg-white border-slate-200 focus:border-teal-500 text-sm" placeholder="Nama Lengkap Admin" />
+                   </div>
+                   
+                   <div class="space-y-1.5">
+                     <Label class="text-xs font-bold text-slate-700 uppercase">Email Login <span class="text-rose-500">*</span></Label>
+                     <Input type="email" v-model="form.admin_email" required class="h-9 rounded-sm bg-white border-slate-200 focus:border-teal-500 text-sm" placeholder="admin@rscontoh.com" />
+                   </div>
+
+                   <div class="space-y-1.5">
+                     <Label class="text-xs font-bold text-slate-700 uppercase">Kata Sandi <span class="text-rose-500">*</span></Label>
+                     <Input type="password" v-model="form.admin_password" required minlength="8" class="h-9 rounded-sm bg-white border-slate-200 focus:border-teal-500 text-sm" placeholder="Minimal 8 karakter" />
+                   </div>
+
+                   <div class="space-y-1.5 mt-6">
+                     <Label class="text-xs font-bold text-slate-700 uppercase">Status Awal</Label>
+                     <select v-model="form.status" class="w-full h-9 rounded-sm bg-white border border-slate-200 px-3 text-sm focus:border-teal-500 outline-none">
+                         <option value="active">Aktif Beroperasi</option>
+                         <option value="inactive">Non-Aktif</option>
+                     </select>
+                   </div>
                </div>
-             </div>
-             <div class="space-y-2">
-               <Label class="font-bold text-slate-700 text-xs">Masa Aktif Sampai (Opsional)</Label>
-               <Input type="date" v-model="form.subscription_active_until" class="h-9 rounded-lg" />
-             </div>
            </div>
 
-           <DialogFooter class="pt-4 border-t border-slate-100 mt-2 gap-2 sm:gap-0">
-             <Button type="button" variant="outline" @click="showCreateModal = false" class="rounded-xl h-11 font-bold">Batal</Button>
-             <Button type="submit" class="bg-teal-600 hover:bg-teal-700 text-white rounded-xl h-11 font-bold px-8 shadow-md shadow-teal-500/20" :disabled="isSubmitting">
+           <DialogFooter class="pt-6 mt-6 border-t border-slate-200 flex justify-end gap-3">
+             <Button type="button" variant="outline" @click="showCreateModal = false" class="rounded-sm h-10 font-bold uppercase tracking-wider text-xs">Batal</Button>
+             <Button type="submit" class="bg-teal-600 hover:bg-teal-700 text-white rounded-sm h-10 font-bold uppercase tracking-wider text-xs px-8" :disabled="isSubmitting">
                <Loader2 v-if="isSubmitting" class="w-4 h-4 mr-2 animate-spin" />
                Simpan Data
              </Button>
@@ -287,59 +397,60 @@ const columns = [
 
     <!-- EDIT MODAL -->
     <Dialog :open="showEditModal" @update:open="showEditModal = $event">
-      <DialogContent class="sm:max-w-[550px] p-0 overflow-hidden rounded-2xl border-0 shadow-2xl">
-        <DialogHeader class="p-6 bg-slate-50 border-b border-slate-100">
-          <DialogTitle class="text-xl font-bold flex items-center gap-2 text-slate-800">
+      <DialogContent class="sm:max-w-[700px] p-0 overflow-hidden rounded-sm border border-slate-200 shadow-xl">
+        <DialogHeader class="p-6 bg-white border-b border-slate-100">
+          <DialogTitle class="text-lg font-black flex items-center gap-2 text-slate-800 uppercase tracking-wide">
             <Edit class="h-5 w-5 text-teal-600" /> Perbarui Data Rumah Sakit
           </DialogTitle>
-          <DialogDescription>
-            Ubah informasi, status operasional, atau masa aktif lisensi.
-          </DialogDescription>
         </DialogHeader>
-        <form @submit.prevent="submitEdit" class="p-6 space-y-5">
-           <div class="space-y-2">
-             <Label for="edit-name" class="font-bold text-slate-700">Nama Rumah Sakit <span class="text-rose-500">*</span></Label>
-             <Input id="edit-name" v-model="form.name" required class="h-11 rounded-xl bg-slate-50 border-slate-200 focus:bg-white focus:border-teal-500 focus:ring-teal-500" />
-           </div>
-           
-           <div class="grid grid-cols-2 gap-4">
-             <div class="space-y-2">
-               <Label for="edit-email" class="font-bold text-slate-700">Alamat Email</Label>
-               <Input id="edit-email" type="email" v-model="form.email" class="h-11 rounded-xl bg-slate-50 border-slate-200 focus:bg-white focus:border-teal-500 focus:ring-teal-500" />
-             </div>
-             <div class="space-y-2">
-               <Label for="edit-phone" class="font-bold text-slate-700">Nomor Telepon / HP</Label>
-               <Input id="edit-phone" v-model="form.phone" class="h-11 rounded-xl bg-slate-50 border-slate-200 focus:bg-white focus:border-teal-500 focus:ring-teal-500" />
-             </div>
-           </div>
-
-           <div class="space-y-2">
-             <Label for="edit-address" class="font-bold text-slate-700">Alamat Lengkap</Label>
-             <textarea id="edit-address" v-model="form.address" rows="3" class="w-full rounded-xl bg-slate-50 border border-slate-200 px-3 py-2 text-sm focus:bg-white focus:border-teal-500 focus:outline-none focus:ring-2 focus:ring-teal-500"></textarea>
-           </div>
-
-           <div class="grid grid-cols-2 gap-4 p-4 bg-slate-50 rounded-xl border border-slate-100">
-             <div class="space-y-1 relative flex items-start gap-3">
-               <div class="flex h-5 items-center mt-1">
-                 <input id="edit-is_premium" type="checkbox" v-model="form.is_premium" class="h-4 w-4 rounded border-slate-300 text-teal-600 focus:ring-teal-600" />
+        <form @submit.prevent="submitEdit" class="p-6 bg-slate-50/50">
+           <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+               <!-- Kolom Kiri: Data RS -->
+               <div class="space-y-4">
+                   <h3 class="text-xs font-bold text-teal-700 uppercase tracking-widest border-b border-teal-100 pb-2 mb-4">Data Institusi</h3>
+                   <div class="space-y-1.5">
+                     <Label class="text-xs font-bold text-slate-700 uppercase">Nama Rumah Sakit <span class="text-rose-500">*</span></Label>
+                     <Input v-model="form.name" required class="h-9 rounded-sm bg-white text-sm" />
+                   </div>
+                   <div class="space-y-1.5">
+                     <Label class="text-xs font-bold text-slate-700 uppercase">Email Institusi</Label>
+                     <Input type="email" v-model="form.email" class="h-9 rounded-sm bg-white text-sm" />
+                   </div>
+                   <div class="space-y-1.5">
+                     <Label class="text-xs font-bold text-slate-700 uppercase">Nomor Telepon</Label>
+                     <Input v-model="form.phone" class="h-9 rounded-sm bg-white text-sm" />
+                   </div>
+                   <div class="space-y-1.5">
+                     <Label class="text-xs font-bold text-slate-700 uppercase">Domain / Subdomain</Label>
+                     <Input v-model="form.domain" class="h-9 rounded-sm bg-white text-sm" />
+                   </div>
+                   <div class="space-y-1.5">
+                     <Label class="text-xs font-bold text-slate-700 uppercase">Alamat Lengkap</Label>
+                     <textarea v-model="form.address" rows="2" class="w-full rounded-sm bg-white border border-slate-200 px-3 py-2 text-sm outline-none focus:border-teal-500"></textarea>
+                   </div>
                </div>
-               <div>
-                  <Label for="edit-is_premium" class="font-bold cursor-pointer text-slate-800">Lisensi Premium</Label>
-                  <p class="text-xs text-slate-500 font-medium">Berikan akses fitur tanpa batas</p>
+
+               <!-- Kolom Kanan: Data Admin -->
+               <div class="space-y-4">
+                   <h3 class="text-xs font-bold text-teal-700 uppercase tracking-widest border-b border-teal-100 pb-2 mb-4">Admin Utama</h3>
+                   <div class="space-y-1.5">
+                     <Label class="text-xs font-bold text-slate-700 uppercase">Nama Admin <span class="text-rose-500">*</span></Label>
+                     <Input v-model="form.admin_name" required class="h-9 rounded-sm bg-white text-sm" />
+                   </div>
+                   <div class="space-y-1.5">
+                     <Label class="text-xs font-bold text-slate-700 uppercase">Email Login <span class="text-rose-500">*</span></Label>
+                     <Input type="email" v-model="form.admin_email" required class="h-9 rounded-sm bg-white text-sm" />
+                   </div>
+                   <div class="space-y-1.5">
+                     <Label class="text-xs font-bold text-slate-700 uppercase">Kata Sandi Baru</Label>
+                     <Input type="password" v-model="form.admin_password" minlength="8" class="h-9 rounded-sm bg-white text-sm" placeholder="Kosongkan jika tidak ingin diubah" />
+                   </div>
                </div>
-             </div>
-             <div class="space-y-2">
-               <Label class="font-bold text-slate-700 text-xs">Status Sistem</Label>
-               <select v-model="form.status" class="w-full rounded-lg border-slate-200 bg-white h-9 text-sm font-medium focus:ring-teal-500 focus:border-teal-500">
-                  <option value="active">Aktif beroperasi</option>
-                  <option value="inactive">Non-Aktif (Diblokir)</option>
-               </select>
-             </div>
            </div>
 
-           <DialogFooter class="pt-4 border-t border-slate-100 mt-2 gap-2 sm:gap-0">
-             <Button type="button" variant="outline" @click="showEditModal = false" class="rounded-xl h-11 font-bold">Batal</Button>
-             <Button type="submit" class="bg-teal-600 hover:bg-teal-700 text-white rounded-xl h-11 font-bold px-8 shadow-md shadow-teal-500/20" :disabled="isSubmitting">
+           <DialogFooter class="pt-6 mt-6 border-t border-slate-200 flex justify-end gap-3">
+             <Button type="button" variant="outline" @click="showEditModal = false" class="rounded-sm h-10 font-bold uppercase tracking-wider text-xs">Batal</Button>
+             <Button type="submit" class="bg-teal-600 hover:bg-teal-700 text-white rounded-sm h-10 font-bold uppercase tracking-wider text-xs px-8" :disabled="isSubmitting">
                <Loader2 v-if="isSubmitting" class="w-4 h-4 mr-2 animate-spin" />
                Simpan Perubahan
              </Button>
@@ -348,65 +459,134 @@ const columns = [
       </DialogContent>
     </Dialog>
 
+    <!-- STATUS MODAL -->
+    <Dialog :open="showStatusModal" @update:open="showStatusModal = $event">
+      <DialogContent class="sm:max-w-[450px] p-0 overflow-hidden rounded-sm border border-slate-200 shadow-xl">
+        <DialogHeader class="p-6 bg-slate-50 border-b border-slate-100 text-center flex flex-col items-center">
+          <div class="h-12 w-12 rounded-full bg-amber-100 text-amber-600 flex items-center justify-center mb-2">
+              <ShieldCheck class="h-6 w-6" />
+          </div>
+          <DialogTitle class="text-lg font-black text-slate-800 uppercase tracking-wide">Ubah Status Layanan</DialogTitle>
+          <DialogDescription class="text-sm font-medium text-slate-500 mt-2">
+            Pilih status layanan untuk <span class="font-bold text-slate-800">{{ currentHospital?.name }}</span>
+          </DialogDescription>
+        </DialogHeader>
+        <form @submit.prevent="submitStatus" class="p-6">
+           <div class="space-y-4">
+              <!-- Active -->
+              <label class="flex items-center gap-4 p-4 border rounded-sm cursor-pointer transition-colors" :class="form.status === 'active' ? 'border-teal-500 bg-teal-50/50' : 'border-slate-200 hover:bg-slate-50'">
+                 <input type="radio" v-model="form.status" value="active" class="text-teal-600 focus:ring-teal-500 h-4 w-4" />
+                 <div class="flex flex-col">
+                    <span class="font-bold text-slate-800 flex items-center gap-2"><Play class="h-4 w-4 text-teal-600"/> Aktifkan Layanan</span>
+                    <span class="text-xs text-slate-500">Akses penuh ke seluruh sistem akan dibuka.</span>
+                 </div>
+              </label>
+
+              <!-- Inactive -->
+              <label class="flex items-center gap-4 p-4 border rounded-sm cursor-pointer transition-colors" :class="form.status === 'inactive' ? 'border-slate-500 bg-slate-100' : 'border-slate-200 hover:bg-slate-50'">
+                 <input type="radio" v-model="form.status" value="inactive" class="text-slate-600 focus:ring-slate-500 h-4 w-4" />
+                 <div class="flex flex-col">
+                    <span class="font-bold text-slate-800 flex items-center gap-2"><Pause class="h-4 w-4 text-slate-600"/> Nonaktifkan Layanan</span>
+                    <span class="text-xs text-slate-500">Layanan dihentikan sementara waktu.</span>
+                 </div>
+              </label>
+
+              <!-- Suspended -->
+              <label class="flex items-center gap-4 p-4 border rounded-sm cursor-pointer transition-colors" :class="form.status === 'suspended' ? 'border-rose-500 bg-rose-50/50' : 'border-slate-200 hover:bg-slate-50'">
+                 <input type="radio" v-model="form.status" value="suspended" class="text-rose-600 focus:ring-rose-500 h-4 w-4" />
+                 <div class="flex flex-col">
+                    <span class="font-bold text-slate-800 flex items-center gap-2"><Ban class="h-4 w-4 text-rose-600"/> Suspend Rumah Sakit</span>
+                    <span class="text-xs text-slate-500">Blokir seluruh akses karena pelanggaran atau lainnya.</span>
+                 </div>
+              </label>
+           </div>
+           <DialogFooter class="mt-8 flex gap-3 sm:justify-end">
+             <Button type="button" variant="outline" @click="showStatusModal = false" class="rounded-sm h-10 font-bold uppercase tracking-wider text-xs">Batal</Button>
+             <Button type="submit" class="bg-amber-500 hover:bg-amber-600 text-white rounded-sm h-10 font-bold uppercase tracking-wider text-xs px-6" :disabled="isSubmitting">
+               <Loader2 v-if="isSubmitting" class="w-4 h-4 mr-2 animate-spin" />
+               Terapkan Status
+             </Button>
+           </DialogFooter>
+        </form>
+      </DialogContent>
+    </Dialog>
+
     <!-- DELETE CONFIRMATION MODAL -->
     <Dialog :open="showDeleteModal" @update:open="showDeleteModal = $event">
-      <DialogContent class="sm:max-w-[425px] p-6 rounded-2xl overflow-hidden border-0 shadow-2xl items-center text-center">
-        <div class="mx-auto flex items-center justify-center h-16 w-16 rounded-full bg-rose-100 mb-2">
+      <DialogContent class="sm:max-w-[400px] p-6 rounded-sm border border-slate-200 shadow-xl items-center text-center">
+        <div class="mx-auto flex items-center justify-center h-16 w-16 rounded-full bg-rose-100 mb-4">
             <Trash2 class="h-8 w-8 text-rose-600" />
         </div>
-        <DialogTitle class="text-2xl font-bold text-slate-800">Peringatan Penghapusan!</DialogTitle>
-        <DialogDescription class="text-base text-slate-600 mt-2">
-          Anda sangat yakin ingin menghapus data rumah sakit <span class="font-bold text-rose-600 decoration-rose-300 underline underline-offset-4">{{ currentHospital?.name }}</span>? Tindakan ini tidak dapat dibatalkan!
+        <DialogTitle class="text-xl font-black text-slate-800 uppercase tracking-wide">Peringatan Penghapusan!</DialogTitle>
+        <DialogDescription class="text-sm text-slate-600 mt-2 font-medium">
+          Menghapus rumah sakit <span class="font-bold text-rose-600 uppercase">{{ currentHospital?.name }}</span> akan menghapus seluruh data yang terkait secara permanen.
         </DialogDescription>
-        <DialogFooter class="mt-8 flex gap-3 sm:justify-center">
-             <Button type="button" variant="outline" @click="showDeleteModal = false" class="rounded-xl h-11 w-full font-bold">Batal</Button>
-             <Button type="button" @click="submitDelete" class="w-full bg-rose-600 hover:bg-rose-700 text-white rounded-xl h-11 font-bold shadow-md shadow-rose-500/20" :disabled="isSubmitting">
+        <div class="mt-8 flex gap-3 w-full">
+             <Button type="button" variant="outline" @click="showDeleteModal = false" class="flex-1 rounded-sm h-10 font-bold uppercase tracking-wider text-xs">Batal</Button>
+             <Button type="button" @click="submitDelete" class="flex-1 bg-rose-600 hover:bg-rose-700 text-white rounded-sm h-10 font-bold uppercase tracking-wider text-xs" :disabled="isSubmitting">
                <Loader2 v-if="isSubmitting" class="w-4 h-4 mr-2 animate-spin" />
-               Ya, Hapus Data!
+               Hapus Permanen
              </Button>
-        </DialogFooter>
+        </div>
       </DialogContent>
     </Dialog>
     
     <!-- DETAIL/VIEW MODAL -->
     <Dialog :open="showDetailModal" @update:open="showDetailModal = $event">
-      <DialogContent class="sm:max-w-[500px] p-0 overflow-hidden rounded-2xl border-0 shadow-2xl">
-        <DialogHeader class="p-6 bg-teal-600 border-b border-teal-700 text-left relative">
-           <div class="absolute top-0 right-0 w-32 h-32 bg-white/10 rounded-bl-[100px] pointer-events-none"></div>
-           <Badge v-if="currentHospital?.is_premium" class="absolute top-6 right-6 bg-amber-400 text-amber-900 border-0 font-extrabold hover:bg-amber-400 shadow-md">⭐ PREMIUM</Badge>
-           <DialogTitle class="text-2xl font-bold text-white pr-20">{{ currentHospital?.name }}</DialogTitle>
-           <DialogDescription class="text-teal-100 font-medium">
-             Informasi detail mengenai rumah sakit ini.
+      <DialogContent class="sm:max-w-[500px] p-0 overflow-hidden rounded-sm border border-slate-200 shadow-xl">
+        <DialogHeader class="p-6 bg-slate-900 border-b border-slate-800 text-left">
+           <DialogTitle class="text-xl font-black text-white uppercase tracking-wider">{{ currentHospital?.name }}</DialogTitle>
+           <DialogDescription class="text-slate-400 font-medium mt-1">
+             Rincian lengkap data institusi rumah sakit.
            </DialogDescription>
         </DialogHeader>
-        <div class="p-6 space-y-6">
+        <div class="p-6 space-y-6 bg-white">
            <div class="grid grid-cols-2 gap-6">
               <div>
-                 <p class="text-xs font-bold text-slate-400 uppercase tracking-widest mb-1 flex items-center gap-2"><Mail class="w-3.5 h-3.5"/> Alamat Surel</p>
-                 <p class="text-[15px] font-semibold text-slate-800">{{ currentHospital?.email || 'N/A' }}</p>
+                 <p class="text-[10px] font-bold text-slate-400 uppercase tracking-widest mb-1 flex items-center gap-1.5"><Mail class="w-3 h-3"/> Email Institusi</p>
+                 <p class="text-sm font-bold text-slate-800">{{ currentHospital?.email || '-' }}</p>
               </div>
               <div>
-                 <p class="text-xs font-bold text-slate-400 uppercase tracking-widest mb-1 flex items-center gap-2"><Phone class="w-3.5 h-3.5"/> Telepon</p>
-                 <p class="text-[15px] font-semibold text-slate-800">{{ currentHospital?.phone || 'N/A' }}</p>
+                 <p class="text-[10px] font-bold text-slate-400 uppercase tracking-widest mb-1 flex items-center gap-1.5"><Phone class="w-3 h-3"/> Telepon</p>
+                 <p class="text-sm font-bold text-slate-800">{{ currentHospital?.phone || '-' }}</p>
+              </div>
+              <div>
+                 <p class="text-[10px] font-bold text-slate-400 uppercase tracking-widest mb-1 flex items-center gap-1.5"><Globe class="w-3 h-3"/> Domain Sistem</p>
+                 <p class="text-sm font-bold text-teal-600">{{ currentHospital?.domain || 'Belum diatur' }}</p>
+              </div>
+              <div>
+                 <p class="text-[10px] font-bold text-slate-400 uppercase tracking-widest mb-1">Status Operasional</p>
+                 <span :class="`px-2.5 py-0.5 rounded-sm text-[10px] font-black border uppercase ${statusClasses[currentHospital?.status] || statusClasses.inactive}`">
+                    {{ statusLabels[currentHospital?.status] || 'UNKNOWN' }}
+                 </span>
               </div>
            </div>
+
            <div>
-              <p class="text-xs font-bold text-slate-400 uppercase tracking-widest mb-1">Alamat Terdaftar</p>
-              <p class="text-[15px] font-semibold text-slate-800 leading-relaxed">{{ currentHospital?.address || 'Alamat belum diatur dalam sistem logistik.' }}</p>
+              <p class="text-[10px] font-bold text-slate-400 uppercase tracking-widest mb-1">Alamat Terdaftar</p>
+              <p class="text-sm font-semibold text-slate-700 leading-relaxed p-3 bg-slate-50 border border-slate-100 rounded-sm">
+                  {{ currentHospital?.address || 'Alamat belum diatur dalam sistem.' }}
+              </p>
            </div>
-           <div class="grid grid-cols-2 gap-6 p-4 bg-slate-50 rounded-xl border border-slate-100">
-              <div>
-                 <p class="text-xs font-bold text-slate-400 uppercase tracking-widest mb-1 flex items-center gap-2"><CalendarIcon class="w-3.5 h-3.5"/> Dibuat Pada</p>
-                 <p class="text-sm font-semibold text-slate-700">{{ new Date(currentHospital?.created_at).toLocaleDateString('id-ID', { day:'numeric', month:'long', year:'numeric' }) }}</p>
-              </div>
-              <div>
-                 <p class="text-xs font-bold text-slate-400 uppercase tracking-widest mb-1">Berlaku Sampai</p>
-                 <p class="text-sm font-semibold text-slate-700">{{ currentHospital?.subscription_active_until ? new Date(currentHospital?.subscription_active_until).toLocaleDateString('id-ID') : 'Lisensi Abadi (Selamanya)' }}</p>
+
+           <div class="border-t border-slate-100 pt-4">
+              <h4 class="text-xs font-black text-slate-800 uppercase tracking-widest mb-3 flex items-center gap-2">
+                 <ShieldCheck class="w-4 h-4 text-teal-600"/> Informasi Admin Utama
+              </h4>
+              <div class="grid grid-cols-2 gap-4">
+                 <div>
+                    <p class="text-[10px] font-bold text-slate-400 uppercase tracking-widest mb-1">Nama Lengkap</p>
+                    <p class="text-sm font-bold text-slate-800">{{ currentHospital?.admin?.name || '-' }}</p>
+                 </div>
+                 <div>
+                    <p class="text-[10px] font-bold text-slate-400 uppercase tracking-widest mb-1">Email Akses</p>
+                    <p class="text-sm font-bold text-slate-800">{{ currentHospital?.admin?.email || '-' }}</p>
+                 </div>
               </div>
            </div>
         </div>
-        <DialogFooter class="p-4 bg-slate-50 border-t border-slate-100 sm:justify-start">
-             <Button type="button" variant="outline" @click="showDetailModal = false" class="rounded-xl font-bold bg-white">Tutup</Button>
+        <DialogFooter class="p-4 bg-slate-50 border-t border-slate-100 flex justify-end">
+             <Button type="button" variant="outline" @click="showDetailModal = false" class="rounded-sm font-bold uppercase tracking-wider text-xs px-6">Tutup Profil</Button>
         </DialogFooter>
       </DialogContent>
     </Dialog>
