@@ -18,7 +18,13 @@ class User extends Authenticatable
         'password',
         'role',
         'specialization',
+        'sub_specialization',
+        'poly_assigned',
+        'str_number',
+        'sip_number',
         'phone',
+        'address',
+        'photo',
         'is_active',
     ];
 

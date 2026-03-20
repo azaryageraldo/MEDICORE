@@ -9,6 +9,13 @@ import SuperAdminUsers from '@/views/SuperAdmin/UserManagement.vue'
 import SuperAdminActivityLog from '@/views/SuperAdmin/ActivityLog.vue'
 import SuperAdminLoginHistory from '@/views/SuperAdmin/LoginHistory.vue'
 import SuperAdminErrorLog from '@/views/SuperAdmin/ErrorLog.vue'
+import SuperAdminSystemStatistics from '@/views/SuperAdmin/SystemStatistics.vue'
+import SuperAdminHospitalActivity from '@/views/SuperAdmin/HospitalActivity.vue'
+import SuperAdminHospitalReports from '@/views/SuperAdmin/Reports/HospitalReports.vue'
+import SuperAdminRevenueReports from '@/views/SuperAdmin/Reports/RevenueReports.vue'
+import SuperAdminActivityReports from '@/views/SuperAdmin/Reports/SystemActivityReports.vue'
+import AdminHospitalDashboard from '@/views/AdminHospital/Dashboard.vue'
+import AdminHospitalDoctors from '@/views/AdminHospital/Doctors.vue'
 
 // Placeholder page factory for routes that are under development
 const ComingSoon = (title) => ({
@@ -84,21 +91,112 @@ const router = createRouter({
       meta: { requiresAuth: true }
     },
     {
-      path: '/superadmin/system-usage',
-      name: 'superadmin.system-usage',
-      component: ComingSoon('Monitoring Penggunaan Sistem'),
+      path: '/superadmin/system-statistics',
+      name: 'superadmin.system-statistics',
+      component: SuperAdminSystemStatistics,
       meta: { requiresAuth: true }
     },
     {
-      path: '/superadmin/reports',
-      name: 'superadmin.reports',
-      component: ComingSoon('Laporan Platform'),
+      path: '/superadmin/hospital-activity',
+      name: 'superadmin.hospital-activity',
+      component: SuperAdminHospitalActivity,
+      meta: { requiresAuth: true }
+    },
+    {
+      path: '/superadmin/reports/hospitals',
+      name: 'superadmin.reports.hospitals',
+      component: SuperAdminHospitalReports,
+      meta: { requiresAuth: true }
+    },
+    {
+      path: '/superadmin/reports/revenue',
+      name: 'superadmin.reports.revenue',
+      component: SuperAdminRevenueReports,
+      meta: { requiresAuth: true }
+    },
+    {
+      path: '/superadmin/reports/activity',
+      name: 'superadmin.reports.activity',
+      component: SuperAdminActivityReports,
       meta: { requiresAuth: true }
     },
     {
       path: '/superadmin/settings',
       name: 'superadmin.settings',
       component: ComingSoon('Pengaturan Platform'),
+      meta: { requiresAuth: true }
+    },
+    // ─── Admin Hospital ─────────────────────────────────────────────────────
+    {
+      path: '/admin-hospital/dashboard',
+      name: 'admin-hospital.dashboard',
+      component: AdminHospitalDashboard,
+      meta: { requiresAuth: true }
+    },
+    {
+      path: '/admin-hospital/doctors',
+      name: 'admin-hospital.doctors',
+      component: AdminHospitalDoctors,
+      meta: { requiresAuth: true }
+    },
+    {
+      path: '/admin-hospital/nurses',
+      name: 'admin-hospital.nurses',
+      component: ComingSoon('Manajemen Perawat'),
+      meta: { requiresAuth: true }
+    },
+    {
+      path: '/admin-hospital/staff',
+      name: 'admin-hospital.staff',
+      component: ComingSoon('Manajemen Kasir & Staff'),
+      meta: { requiresAuth: true }
+    },
+    {
+      path: '/admin-hospital/patients',
+      name: 'admin-hospital.patients',
+      component: ComingSoon('Manajemen Pasien'),
+      meta: { requiresAuth: true }
+    },
+    {
+      path: '/admin-hospital/appointments',
+      name: 'admin-hospital.appointments',
+      component: ComingSoon('Appointment & Antrian'),
+      meta: { requiresAuth: true }
+    },
+    {
+      path: '/admin-hospital/medical-records',
+      name: 'admin-hospital.medical-records',
+      component: ComingSoon('Rekam Medis (EMR)'),
+      meta: { requiresAuth: true }
+    },
+    {
+      path: '/admin-hospital/pharmacy',
+      name: 'admin-hospital.pharmacy',
+      component: ComingSoon('Farmasi & Inventory Obat'),
+      meta: { requiresAuth: true }
+    },
+    {
+      path: '/admin-hospital/billing',
+      name: 'admin-hospital.billing',
+      component: ComingSoon('Billing & Keuangan'),
+      meta: { requiresAuth: true }
+    },
+    {
+      path: '/admin-hospital/invoices',
+      name: 'admin-hospital.invoices',
+      component: ComingSoon('Invoice & Kwitansi'),
+      meta: { requiresAuth: true }
+    },
+    {
+      path: '/admin-hospital/audit',
+      name: 'admin-hospital.audit',
+      component: ComingSoon('Monitoring & Audit'),
+      meta: { requiresAuth: true }
+    },
+    {
+      path: '/admin-hospital/access-control',
+      name: 'admin-hospital.access-control',
+      component: ComingSoon('Pengaturan Hak Akses'),
       meta: { requiresAuth: true }
     },
   ],

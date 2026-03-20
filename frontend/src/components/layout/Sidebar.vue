@@ -46,24 +46,45 @@ const menuMap = {
         { name: "Error Log",     icon: AlertOctagon, path: "/superadmin/error-log" },
       ]
     },
-    { name: "Monitoring Penggunaan Sistem",  icon: Monitor,         path: "/superadmin/system-usage" },
-    { name: "Laporan Platform",              icon: Package,         path: "/superadmin/reports" },
-    { name: "Pengaturan Platform",           icon: Settings,        path: "/superadmin/settings" },
+    { 
+      name: "Monitoring Penggunaan Sistem",  
+      icon: Monitor,         
+      path: "#",
+      children: [
+        { name: "Statistik Penggunaan",  icon: Activity,     path: "/superadmin/system-statistics" },
+        { name: "Aktivitas Rumah Sakit", icon: Building2,    path: "/superadmin/hospital-activity" },
+      ]
+    },
+    { 
+      name: "Laporan Platform",              
+      icon: Package,         
+      path: "#",
+      children: [
+        { name: "Laporan Rumah Sakit",   icon: Building2,    path: "/superadmin/reports/hospitals" },
+        { name: "Laporan Pendapatan",    icon: DollarSign,   path: "/superadmin/reports/revenue" },
+        { name: "Laporan Aktivitas",     icon: Activity,     path: "/superadmin/reports/activity" },
+      ]
+    },
+  
   ],
   admin_rs: [
-    { name: "Dashboard",         icon: LayoutDashboard, path: "/admin-hospital/dashboard" },
-    { name: "Manajemen Pasien",  icon: Users,           path: "/patients" },
-    { name: "Janji Temu",        icon: Calendar,        path: "/appointments" },
-    { name: "Rekam Medis",       icon: Activity,        path: "/medical-records" },
-    { name: "Manajemen Farmasi", icon: Pill,            path: "/pharmacy" },
-    { name: "Tagihan & Billing", icon: DollarSign,      path: "/billing" },
+    { name: "Dashboard",                icon: LayoutDashboard, path: "/admin-hospital/dashboard" },
+    { name: "Manajemen Dokter",         icon: Users,           path: "/admin-hospital/doctors" },
+    { name: "Manajemen Perawat",        icon: Users,           path: "/admin-hospital/nurses" },
+    { name: "Manajemen Kasir & Staff",  icon: Users,           path: "/admin-hospital/staff" },
+    { name: "Manajemen Pasien",         icon: Users,           path: "/admin-hospital/patients" },
+    { name: "Appointment & Antrian",    icon: Calendar,        path: "/admin-hospital/appointments" },
+    { name: "Rekam Medis (EMR)",        icon: Activity,        path: "/admin-hospital/medical-records" },
+    { name: "Farmasi & Inventory Obat", icon: Pill,            path: "/admin-hospital/pharmacy" },
+    { name: "Billing & Keuangan",       icon: DollarSign,      path: "/admin-hospital/billing" },
+    { name: "Invoice & Kwitansi",       icon: CreditCard,      path: "/admin-hospital/invoices" },
+    { name: "Monitoring & Audit",       icon: ShieldAlert,     path: "/admin-hospital/audit" },
+    { name: "Pengaturan Hak Akses",     icon: Settings,        path: "/admin-hospital/access-control" },
   ]
 };
 
 // State for open submenus
-const openSubmenus = ref({
-    "Monitoring Aktivitas Sistem": true // Default open or based on current route
-});
+const openSubmenus = ref({});
 
 const toggleSubmenu = (name) => {
     openSubmenus.value[name] = !openSubmenus.value[name];
@@ -163,13 +184,7 @@ const handleLogout = async () => {
     <div class="border-t border-white/10 p-4 bg-slate-950/50">
       <ul class="space-y-1">
         <li>
-          <a
-            href="/settings"
-            class="group flex items-center gap-4 rounded-none px-4 py-3.5 text-[13px] font-extrabold tracking-wider uppercase transition-colors hover:bg-white/5 text-slate-400 hover:text-white"
-          >
-            <Settings class="h-5 w-5 text-slate-500 group-hover:text-slate-300" stroke-width="2.5" />
-            Pengaturan Akun
-          </a>
+          <!--  -->
         </li>
         <li>
           <button
