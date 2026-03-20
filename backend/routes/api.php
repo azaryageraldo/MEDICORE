@@ -47,5 +47,26 @@ Route::middleware('auth:sanctum')->group(function () {
             Route::delete('/error-logs/{id}', [\App\Http\Controllers\SuperAdmin\MonitoringController::class, 'deleteErrorLog']);
             Route::delete('/error-logs', [\App\Http\Controllers\SuperAdmin\MonitoringController::class, 'clearErrorLogs']);
         });
+
+        // Usage System
+        Route::prefix('usage')->group(function () {
+            Route::get('/statistics', [\App\Http\Controllers\SuperAdmin\SystemUsageController::class, 'getStatistics']);
+            Route::get('/hospital-activity', [\App\Http\Controllers\SuperAdmin\SystemUsageController::class, 'getHospitalActivity']);
+        });
+
+        // Reports System
+        Route::prefix('reports')->group(function () {
+            Route::get('/hospitals', [\App\Http\Controllers\SuperAdmin\ReportController::class, 'getHospitalReport']);
+            Route::get('/revenue', [\App\Http\Controllers\SuperAdmin\ReportController::class, 'getRevenueReport']);
+            Route::get('/activity', [\App\Http\Controllers\SuperAdmin\ReportController::class, 'getActivityReport']);
+        });
+    });
+
+    // Admin Hospital Routes
+    Route::prefix('admin-hospital')->group(function () {
+        Route::get('/dashboard', [\App\Http\Controllers\AdminHospital\DashboardController::class, 'index']);
+        
+        // Dokter Management
+        Route::apiResource('doctors', \App\Http\Controllers\AdminHospital\DoctorController::class);
     });
 });

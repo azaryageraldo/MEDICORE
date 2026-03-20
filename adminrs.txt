@@ -266,12 +266,8 @@ Sub Menu:
 
 Sub Menu:
 
-1. Profil RS
-2. Poli / Departemen
-3. Tarif Layanan
-4. Jam Operasional
-5. Notifikasi (Email / WA)
-6. Integrasi API
+1. atur Permission untuk pembagian tugas.
+
 
 ========================================
 END DOKUMEN
