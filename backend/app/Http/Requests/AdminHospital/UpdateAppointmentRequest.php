@@ -20,6 +20,7 @@ class UpdateAppointmentRequest extends FormRequest
             'appointment_date' => 'sometimes|required|date',
             'poly_assigned' => 'nullable|string|max:255',
             'status' => 'sometimes|required|string|in:scheduled,confirmed,completed,cancelled,no_show',
+            'complaint' => 'nullable|string|max:1000',
         ];
     }
 }

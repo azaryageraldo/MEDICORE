@@ -20,6 +20,7 @@ class Appointment extends Model
         'appointment_date',
         'queue_number',
         'status',
+        'complaint',
     ];
 
     public function hospital()

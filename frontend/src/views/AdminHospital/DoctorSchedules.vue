@@ -37,7 +37,7 @@ const currentSchedule = ref(null);
 
 const form = ref({
     doctor_id: '',
-    day: 'Senin',
+    day: 'monday',
     start_time: '08:00',
     end_time: '12:00',
     max_patients: 20,
@@ -47,7 +47,7 @@ const form = ref({
 const resetForm = () => {
     form.value = {
         doctor_id: '',
-        day: 'Senin',
+        day: 'monday',
         start_time: '08:00',
         end_time: '12:00',
         max_patients: 20,
@@ -157,6 +157,16 @@ const formatTime = (time) => {
     return time ? time.substring(0, 5) : '-';
 };
 
+const dayMap = {
+    monday: 'Senin',
+    tuesday: 'Selasa',
+    wednesday: 'Rabu',
+    thursday: 'Kamis',
+    friday: 'Jumat',
+    saturday: 'Sabtu',
+    sunday: 'Minggu'
+};
+
 // DataTable Columns
 const columns = [
     {
@@ -175,7 +185,7 @@ const columns = [
     {
         accessorKey: 'day',
         header: 'Hari Praktek',
-        cell: ({ row }) => h('span', { class: 'text-sm font-bold text-slate-800 uppercase tracking-widest' }, row.original.day)
+        cell: ({ row }) => h('span', { class: 'text-sm font-bold text-slate-800 uppercase tracking-widest' }, dayMap[row.original.day] || row.original.day)
     },
     {
         id: 'time',
@@ -275,13 +285,13 @@ const columns = [
                 <div class="space-y-2">
                     <Label class="text-xs font-bold text-slate-700 uppercase tracking-wide">Hari Praktek</Label>
                     <select v-model="form.day" class="flex h-10 w-full border border-slate-300 bg-white px-3 py-2 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500 rounded-none">
-                        <option value="Senin">Senin</option>
-                        <option value="Selasa">Selasa</option>
-                        <option value="Rabu">Rabu</option>
-                        <option value="Kamis">Kamis</option>
-                        <option value="Jumat">Jumat</option>
-                        <option value="Sabtu">Sabtu</option>
-                        <option value="Minggu">Minggu</option>
+                        <option value="monday">Senin</option>
+                        <option value="tuesday">Selasa</option>
+                        <option value="wednesday">Rabu</option>
+                        <option value="thursday">Kamis</option>
+                        <option value="friday">Jumat</option>
+                        <option value="saturday">Sabtu</option>
+                        <option value="sunday">Minggu</option>
                     </select>
                 </div>
                 <div class="space-y-2">
@@ -351,13 +361,13 @@ const columns = [
                 <div class="space-y-2">
                     <Label class="text-xs font-bold text-slate-700 uppercase tracking-wide">Hari Praktek</Label>
                     <select v-model="form.day" class="flex h-10 w-full border border-slate-300 bg-white px-3 py-2 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-500 rounded-none">
-                        <option value="Senin">Senin</option>
-                        <option value="Selasa">Selasa</option>
-                        <option value="Rabu">Rabu</option>
-                        <option value="Kamis">Kamis</option>
-                        <option value="Jumat">Jumat</option>
-                        <option value="Sabtu">Sabtu</option>
-                        <option value="Minggu">Minggu</option>
+                        <option value="monday">Senin</option>
+                        <option value="tuesday">Selasa</option>
+                        <option value="wednesday">Rabu</option>
+                        <option value="thursday">Kamis</option>
+                        <option value="friday">Jumat</option>
+                        <option value="saturday">Sabtu</option>
+                        <option value="sunday">Minggu</option>
                     </select>
                 </div>
                 <div class="space-y-2">
