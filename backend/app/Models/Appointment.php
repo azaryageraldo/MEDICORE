@@ -2,9 +2,41 @@
 
 namespace App\Models;
 
+use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
 class Appointment extends Model
 {
-    //
+    use HasFactory;
+
+    protected $fillable = [
+        'hospital_id',
+        'patient_id',
+        'doctor_id',
+        'doctor_schedule_id',
+        'poly_assigned',
+        'appointment_date',
+        'queue_number',
+        'status',
+    ];
+
+    public function hospital()
+    {
+        return $this->belongsTo(Hospital::class);
+    }
+
+    public function patient()
+    {
+        return $this->belongsTo(Patient::class);
+    }
+
+    public function doctor()
+    {
+        return $this->belongsTo(User::class, 'doctor_id');
+    }
+
+    public function schedule()
+    {
+        return $this->belongsTo(DoctorSchedule::class, 'doctor_schedule_id');
+    }
 }

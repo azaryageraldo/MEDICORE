@@ -16,6 +16,11 @@ import SuperAdminRevenueReports from '@/views/SuperAdmin/Reports/RevenueReports.
 import SuperAdminActivityReports from '@/views/SuperAdmin/Reports/SystemActivityReports.vue'
 import AdminHospitalDashboard from '@/views/AdminHospital/Dashboard.vue'
 import AdminHospitalDoctors from '@/views/AdminHospital/Doctors.vue'
+import AdminHospitalDoctorSchedules from '@/views/AdminHospital/DoctorSchedules.vue'
+import AdminHospitalNurses from '@/views/AdminHospital/Nurses.vue'
+import AdminHospitalStaffs from '@/views/AdminHospital/Staffs.vue'
+import AdminHospitalPatients from '@/views/AdminHospital/Patients.vue'
+import AdminHospitalAppointments from '@/views/AdminHospital/Appointments.vue'
 
 // Placeholder page factory for routes that are under development
 const ComingSoon = (title) => ({
@@ -140,27 +145,33 @@ const router = createRouter({
       meta: { requiresAuth: true }
     },
     {
+      path: '/admin-hospital/doctor-schedules',
+      name: 'admin-hospital.doctor-schedules',
+      component: AdminHospitalDoctorSchedules,
+      meta: { requiresAuth: true }
+    },
+    {
       path: '/admin-hospital/nurses',
       name: 'admin-hospital.nurses',
-      component: ComingSoon('Manajemen Perawat'),
+      component: AdminHospitalNurses,
       meta: { requiresAuth: true }
     },
     {
       path: '/admin-hospital/staff',
       name: 'admin-hospital.staff',
-      component: ComingSoon('Manajemen Kasir & Staff'),
+      component: AdminHospitalStaffs,
       meta: { requiresAuth: true }
     },
     {
       path: '/admin-hospital/patients',
       name: 'admin-hospital.patients',
-      component: ComingSoon('Manajemen Pasien'),
+      component: AdminHospitalPatients,
       meta: { requiresAuth: true }
     },
     {
       path: '/admin-hospital/appointments',
       name: 'admin-hospital.appointments',
-      component: ComingSoon('Appointment & Antrian'),
+      component: AdminHospitalAppointments,
       meta: { requiresAuth: true }
     },
     {

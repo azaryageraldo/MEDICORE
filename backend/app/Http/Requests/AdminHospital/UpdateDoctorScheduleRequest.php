@@ -1,0 +1,24 @@
+<?php
+
+namespace App\Http\Requests\AdminHospital;
+
+use Illuminate\Foundation\Http\FormRequest;
+
+class UpdateDoctorScheduleRequest extends FormRequest
+{
+    public function authorize(): bool
+    {
+        return true;
+    }
+
+    public function rules(): array
+    {
+        return [
+            'day' => 'required|string|in:Senin,Selasa,Rabu,Kamis,Jumat,Sabtu,Minggu',
+            'start_time' => 'required|date_format:H:i',
+            'end_time' => 'required|date_format:H:i|after:start_time',
+            'max_patients' => 'required|integer|min:1',
+            'is_active' => 'boolean',
+        ];
+    }
+}

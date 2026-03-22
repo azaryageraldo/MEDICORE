@@ -94,7 +94,7 @@ Role:
 - Farmasi
 - Perawat
 
-========================================
+========================================z
 5. MANAJEMEN PASIEN
 ========================================
 
@@ -150,8 +150,7 @@ Sub Menu:
 
 3. Sistem Antrian
    - Nomor antrian otomatis
-   - Display antrian
-   - Panggil pasien
+   - Panggil pasien (manual)
 
 4. Reschedule / Cancel
 

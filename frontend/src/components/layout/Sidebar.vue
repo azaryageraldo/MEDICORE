@@ -21,7 +21,8 @@ import {
   AlertOctagon,
   ChevronDown,
   ChevronRight,
-  ShieldAlert
+  ShieldAlert,
+  Stethoscope
 } from "lucide-vue-next";
 
 // Resolve current user and compute menu items
@@ -69,7 +70,15 @@ const menuMap = {
   ],
   admin_rs: [
     { name: "Dashboard",                icon: LayoutDashboard, path: "/admin-hospital/dashboard" },
-    { name: "Manajemen Dokter",         icon: Users,           path: "/admin-hospital/doctors" },
+    { 
+      name: "Manajemen Dokter",         
+      icon: Stethoscope,     
+      path: "#",
+      children: [
+        { name: "Daftar Dokter",  icon: Users,    path: "/admin-hospital/doctors" },
+        { name: "Jadwal Praktek", icon: Calendar, path: "/admin-hospital/doctor-schedules" },
+      ]
+    },
     { name: "Manajemen Perawat",        icon: Users,           path: "/admin-hospital/nurses" },
     { name: "Manajemen Kasir & Staff",  icon: Users,           path: "/admin-hospital/staff" },
     { name: "Manajemen Pasien",         icon: Users,           path: "/admin-hospital/patients" },
@@ -95,7 +104,40 @@ const isChildActive = (children) => {
 };
 
 const menuItems = computed(() => {
-    return menuMap[role] || menuMap['admin_rs']; // fallback
+    if (role === 'super_admin') return menuMap['super_admin'];
+    
+    const baseMenus = menuMap['admin_rs'];
+    if (role === 'admin_rs') return baseMenus;
+
+    // Filter based on user's menus relation (RBAC)
+    const allowedPaths = user.menus ? user.menus.map(m => m.menu_path) : [];
+    
+    // Mapping internal menu paths to Sidebar names
+    const pathNameMap = {
+        'doctors': 'Manajemen Dokter',
+        'doctor-schedules': 'Manajemen Dokter',
+        'nurses': 'Manajemen Perawat',
+        'staff': 'Manajemen Kasir & Staff',
+        'patients': 'Manajemen Pasien',
+        'appointments': 'Appointment & Antrian',
+        'medical-records': 'Rekam Medis (EMR)',
+        'pharmacy': 'Farmasi & Inventory Obat',
+        'billing': 'Billing & Keuangan',
+        'invoices': 'Invoice & Kwitansi', // Note: billing & invoices mapped differently in earlier files but it matches Sidebar name here.
+        'audit': 'Monitoring & Audit',
+        'access-control': 'Pengaturan Hak Akses'
+    };
+
+    const allowedNames = new Set();
+    allowedNames.add('Dashboard'); // Everyone gets Dashboard
+    
+    allowedPaths.forEach(path => {
+        if (pathNameMap[path]) {
+            allowedNames.add(pathNameMap[path]);
+        }
+    });
+
+    return baseMenus.filter(menu => allowedNames.has(menu.name));
 });
 
 const router = useRouter();

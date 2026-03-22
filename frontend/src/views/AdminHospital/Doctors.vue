@@ -1,6 +1,7 @@
 <script setup>
-import { ref, onMounted, computed } from 'vue';
+import { ref, onMounted, computed, h } from 'vue';
 import DashboardLayout from "@/layouts/DashboardLayout.vue";
+import Breadcrumb from "@/components/layout/Breadcrumb.vue";
 import DataTable from "@/components/data-display/DataTable.vue";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -25,11 +26,6 @@ const searchQuery = ref('');
 const notification = ref({ show: false, type: 'success', title: '', message: '' });
 const showNotification = (type, title, message) => {
     notification.value = { show: true, type, title, message };
-    if(type === 'success') {
-        setTimeout(() => {
-            notification.value.show = false;
-        }, 3000);
-    }
 };
 
 // Modals State
@@ -172,23 +168,80 @@ const submitDelete = async () => {
 
 // DataTable Columns
 const columns = [
-    { key: 'name', label: 'Nama Dokter', sortable: true },
-    { key: 'specialization', label: 'Spesialisasi', sortable: true },
-    { key: 'poly_assigned', label: 'Poliklinik' },
-    { key: 'phone', label: 'Kontak' },
-    { key: 'is_active', label: 'Status' },
-    { key: 'actions', label: 'Aksi', align: 'right' }
+    {
+        accessorKey: 'name',
+        header: 'Nama Dokter',
+        cell: ({ row }) => h('div', { class: 'flex items-center gap-3' }, [
+            h('div', { class: 'h-10 w-10 bg-teal-50 border border-teal-100 flex items-center justify-center shrink-0' }, [
+                h(User, { class: 'h-5 w-5 text-teal-600' })
+            ]),
+            h('div', {}, [
+                h('p', { class: 'text-sm font-black text-slate-800' }, row.original.name),
+                h('p', { class: 'text-xs text-slate-500' }, row.original.email)
+            ])
+        ])
+    },
+    {
+        accessorKey: 'specialization',
+        header: 'Spesialisasi',
+        cell: ({ row }) => h('div', {}, [
+            h('p', { class: 'text-sm font-bold text-slate-800' }, row.original.specialization),
+            row.original.sub_specialization ? h('p', { class: 'text-xs text-slate-500' }, row.original.sub_specialization) : null
+        ])
+    },
+    {
+        accessorKey: 'poly_assigned',
+        header: 'Poliklinik',
+        cell: ({ row }) => h('span', { class: 'inline-flex items-center gap-1.5 px-2.5 py-1 text-[11px] font-black uppercase tracking-widest bg-slate-100 text-slate-700 border border-slate-200' }, [
+            h(BriefcaseMedical, { class: 'h-3 w-3' }),
+            ` ${row.original.poly_assigned || '-'}`
+        ])
+    },
+    {
+        accessorKey: 'phone',
+        header: 'Kontak',
+        cell: ({ row }) => h('div', { class: 'flex items-center gap-1.5 text-sm text-slate-600' }, [
+            h(Phone, { class: 'h-3.5 w-3.5' }),
+            ` ${row.original.phone}`
+        ])
+    },
+    {
+        accessorKey: 'is_active',
+        header: 'Status',
+        cell: ({ row }) => row.original.is_active
+            ? h('span', { class: 'inline-flex items-center gap-1.5 px-2.5 py-1 text-[11px] font-black uppercase tracking-widest bg-teal-50 text-teal-700 border border-teal-200' }, [
+                h(CheckCircle2, { class: 'h-3.5 w-3.5' }), ' Aktif'
+            ])
+            : h('span', { class: 'inline-flex items-center gap-1.5 px-2.5 py-1 text-[11px] font-black uppercase tracking-widest bg-red-50 text-red-700 border border-red-200' }, [
+                h(XCircle, { class: 'h-3.5 w-3.5' }), ' Nonaktif'
+            ])
+    },
+    {
+        id: 'actions',
+        header: () => h('div', { class: 'text-right' }, 'Aksi'),
+        cell: ({ row }) => h('div', { class: 'flex items-center justify-end gap-2' }, [
+            h(Button, { variant: 'outline', size: 'sm', onClick: () => openDetailModal(row.original), class: 'rounded-none border-slate-200 text-slate-600 hover:text-blue-600 hover:bg-blue-50 h-8 px-2' }, () => h(Eye, { class: 'h-4 w-4' })),
+            h(Button, { variant: 'outline', size: 'sm', onClick: () => openEditModal(row.original), class: 'rounded-none border-slate-200 text-slate-600 hover:text-amber-600 hover:bg-amber-50 h-8 px-2' }, () => h(Edit, { class: 'h-4 w-4' })),
+            h(Button, { variant: 'outline', size: 'sm', onClick: () => openDeleteModal(row.original), class: 'rounded-none border-slate-200 text-slate-600 hover:text-red-600 hover:bg-red-50 h-8 px-2' }, () => h(Trash2, { class: 'h-4 w-4' }))
+        ])
+    }
 ];
 </script>
 
 <template>
   <DashboardLayout>
     <div class="space-y-6 pb-12 bg-slate-50 p-6 rounded-none min-h-screen">
+      <!-- Breadcrumb -->
+      <Breadcrumb :items="[
+        { label: 'Manajemen Dokter' },
+        { label: 'Daftar Dokter' }
+      ]" />
+
       <!-- Header -->
       <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-slate-200 pb-4">
         <div>
-          <h1 class="text-3xl font-black text-slate-800 uppercase tracking-tight">Manajemen Dokter</h1>
-          <p class="text-slate-500 font-medium mt-1">Kelola data, jadwal, dan informasi dokter.</p>
+          <h1 class="text-3xl font-black text-slate-800 uppercase tracking-tight">Daftar Dokter</h1>
+          <p class="text-slate-500 font-medium mt-1">Kelola data, spesialisasi, dan informasi kontak dokter.</p>
         </div>
         <div class="flex gap-3">
           <div class="relative">
@@ -216,61 +269,7 @@ const columns = [
             totalPages: pagination.lastPage
           }"
           @page-change="fetchDoctors"
-        >
-            <template #cell-name="{ row }">
-                <div class="flex items-center gap-3">
-                    <div class="h-10 w-10 bg-teal-50 border border-teal-100 flex items-center justify-center shrink-0">
-                        <User class="h-5 w-5 text-teal-600" />
-                    </div>
-                    <div>
-                        <p class="text-sm font-black text-slate-800">{{ row.name }}</p>
-                        <p class="text-xs text-slate-500">{{ row.email }}</p>
-                    </div>
-                </div>
-            </template>
-
-            <template #cell-specialization="{ row }">
-                <div>
-                    <p class="text-sm font-bold text-slate-800">{{ row.specialization }}</p>
-                    <p v-if="row.sub_specialization" class="text-xs text-slate-500">{{ row.sub_specialization }}</p>
-                </div>
-            </template>
-
-            <template #cell-poly_assigned="{ row }">
-                <span class="inline-flex items-center gap-1.5 px-2.5 py-1 text-[11px] font-black uppercase tracking-widest bg-slate-100 text-slate-700 border border-slate-200">
-                    <BriefcaseMedical class="h-3 w-3" /> {{ row.poly_assigned || '-' }}
-                </span>
-            </template>
-
-            <template #cell-phone="{ row }">
-                <div class="flex items-center gap-1.5 text-sm text-slate-600">
-                    <Phone class="h-3.5 w-3.5" /> {{ row.phone }}
-                </div>
-            </template>
-
-            <template #cell-is_active="{ row }">
-                <span v-if="row.is_active" class="inline-flex items-center gap-1.5 px-2.5 py-1 text-[11px] font-black uppercase tracking-widest bg-teal-50 text-teal-700 border border-teal-200">
-                    <CheckCircle2 class="h-3.5 w-3.5" /> Aktif
-                </span>
-                <span v-else class="inline-flex items-center gap-1.5 px-2.5 py-1 text-[11px] font-black uppercase tracking-widest bg-red-50 text-red-700 border border-red-200">
-                    <XCircle class="h-3.5 w-3.5" /> Nonaktif
-                </span>
-            </template>
-
-            <template #cell-actions="{ row }">
-                <div class="flex items-center justify-end gap-2">
-                    <Button variant="outline" size="sm" @click="openDetailModal(row)" class="rounded-none border-slate-200 text-slate-600 hover:text-blue-600 hover:bg-blue-50 h-8 px-2">
-                        <Eye class="h-4 w-4" />
-                    </Button>
-                    <Button variant="outline" size="sm" @click="openEditModal(row)" class="rounded-none border-slate-200 text-slate-600 hover:text-amber-600 hover:bg-amber-50 h-8 px-2">
-                        <Edit class="h-4 w-4" />
-                    </Button>
-                    <Button variant="outline" size="sm" @click="openDeleteModal(row)" class="rounded-none border-slate-200 text-slate-600 hover:text-red-600 hover:bg-red-50 h-8 px-2">
-                        <Trash2 class="h-4 w-4" />
-                    </Button>
-                </div>
-            </template>
-        </DataTable>
+        />
       </div>
     </div>
 
@@ -513,17 +512,25 @@ const columns = [
       </DialogContent>
     </Dialog>
 
-    <!-- Notification Toast (Custom simple implementation) -->
-    <div v-if="notification.show" class="fixed bottom-4 right-4 z-50 flex items-center gap-3 px-4 py-3 shadow-lg border max-w-sm w-full animate-in slide-in-from-bottom-5" :class="notification.type === 'success' ? 'bg-white border-l-4 border-l-teal-500 border-y-slate-200 border-r-slate-200' : 'bg-white border-l-4 border-l-red-500 border-y-slate-200 border-r-slate-200'">
-        <CheckCircle2 v-if="notification.type === 'success'" class="h-5 w-5 text-teal-500 shrink-0" />
-        <XCircle v-else class="h-5 w-5 text-red-500 shrink-0" />
-        <div class="flex-1">
-            <h4 class="text-sm font-black text-slate-800 uppercase tracking-tight">{{ notification.title }}</h4>
-            <p class="text-xs font-medium text-slate-600">{{ notification.message }}</p>
+    <!-- Notification Modal -->
+    <Dialog :open="notification.show" @update:open="notification.show = $event">
+      <DialogContent class="sm:max-w-[400px] rounded-none p-0 overflow-hidden" :class="notification.type === 'success' ? 'border-t-4 border-t-teal-500' : 'border-t-4 border-t-red-500'">
+        <div class="p-6 text-center space-y-4">
+            <div class="h-16 w-16 rounded-full flex items-center justify-center mx-auto border" :class="notification.type === 'success' ? 'bg-teal-50 text-teal-500 border-teal-100' : 'bg-red-50 text-red-500 border-red-100'">
+                <CheckCircle2 v-if="notification.type === 'success'" class="h-8 w-8" />
+                <XCircle v-else class="h-8 w-8" />
+            </div>
+            <DialogTitle class="text-xl font-black uppercase tracking-tight text-slate-800">{{ notification.title }}</DialogTitle>
+            <DialogDescription class="text-slate-600 font-medium">
+                {{ notification.message }}
+            </DialogDescription>
         </div>
-        <button @click="notification.show = false" class="text-slate-400 hover:text-slate-600">
-            <XCircle class="h-4 w-4" />
-        </button>
-    </div>
+        <DialogFooter class="p-4 bg-slate-50 border-t border-slate-200">
+            <Button @click="notification.show = false" class="w-full rounded-none font-bold uppercase tracking-widest text-xs" :class="notification.type === 'success' ? 'bg-teal-600 hover:bg-teal-700 text-white' : 'bg-red-600 hover:bg-red-700 text-white'">
+                Tutup
+            </Button>
+        </DialogFooter>
+      </DialogContent>
+    </Dialog>
   </DashboardLayout>
 </template>
