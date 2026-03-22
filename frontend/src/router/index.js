@@ -21,6 +21,9 @@ import AdminHospitalNurses from '@/views/AdminHospital/Nurses.vue'
 import AdminHospitalStaffs from '@/views/AdminHospital/Staffs.vue'
 import AdminHospitalPatients from '@/views/AdminHospital/Patients.vue'
 import AdminHospitalAppointments from '@/views/AdminHospital/Appointments.vue'
+import AdminHospitalMedicalRecords from '@/views/AdminHospital/MedicalRecords.vue'
+import AdminHospitalPharmacy from '@/views/AdminHospital/Pharmacy.vue'
+import AdminHospitalBilling from '@/views/AdminHospital/Billing.vue'
 
 // Placeholder page factory for routes that are under development
 const ComingSoon = (title) => ({
@@ -177,19 +180,19 @@ const router = createRouter({
     {
       path: '/admin-hospital/medical-records',
       name: 'admin-hospital.medical-records',
-      component: ComingSoon('Rekam Medis (EMR)'),
+      component: AdminHospitalMedicalRecords,
       meta: { requiresAuth: true }
     },
     {
       path: '/admin-hospital/pharmacy',
       name: 'admin-hospital.pharmacy',
-      component: ComingSoon('Farmasi & Inventory Obat'),
+      component: AdminHospitalPharmacy,
       meta: { requiresAuth: true }
     },
     {
       path: '/admin-hospital/billing',
       name: 'admin-hospital.billing',
-      component: ComingSoon('Billing & Keuangan'),
+      component: AdminHospitalBilling,
       meta: { requiresAuth: true }
     },
     {
