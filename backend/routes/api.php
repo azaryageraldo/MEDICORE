@@ -102,6 +102,9 @@ Route::middleware('auth:sanctum')->group(function () {
     // Doctor Routes
     Route::prefix('doctor')->group(function () {
         Route::get('/dashboard', [\App\Http\Controllers\Doctor\DashboardController::class, 'index']);
-        // The remaining 7 routes will be iteratively added here when their backend is developed
+        Route::get('/schedule', [\App\Http\Controllers\Doctor\ScheduleController::class, 'getSchedule']);
+        Route::get('/appointments', [\App\Http\Controllers\Doctor\ScheduleController::class, 'getAppointments']);
+        Route::patch('/appointments/{id}/status', [\App\Http\Controllers\Doctor\ScheduleController::class, 'updateAppointmentStatus']);
+        // The remaining 6 routes will be iteratively added here when their backend is developed
     });
 });

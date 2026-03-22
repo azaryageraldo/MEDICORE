@@ -14,7 +14,7 @@ class UpdateDoctorScheduleRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'day' => 'required|string|in:Senin,Selasa,Rabu,Kamis,Jumat,Sabtu,Minggu',
+            'day' => 'required|string|in:monday,tuesday,wednesday,thursday,friday,saturday,sunday',
             'start_time' => 'required|date_format:H:i',
             'end_time' => 'required|date_format:H:i|after:start_time',
             'max_patients' => 'required|integer|min:1',

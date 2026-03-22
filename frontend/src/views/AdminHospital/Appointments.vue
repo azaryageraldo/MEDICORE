@@ -8,7 +8,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog";
-import { Plus, Edit, Trash2, Eye, User, CalendarDays, CheckCircle2, XCircle, Loader2, Stethoscope, Megaphone, Clock, CalendarCheck } from "lucide-vue-next";
+import { Plus, Edit, Trash2, Eye, User, CalendarDays, CheckCircle2, XCircle, Loader2, Stethoscope, Megaphone, Clock, CalendarCheck, Activity } from "lucide-vue-next";
 import api from '@/services/api';
 
 const appointments = ref([]);
@@ -46,7 +46,8 @@ const form = ref({
     doctor_id: '',
     appointment_date: '',
     poly_assigned: '',
-    status: 'scheduled'
+    status: 'scheduled',
+    complaint: ''
 });
 
 const resetForm = () => {
@@ -55,13 +56,13 @@ const resetForm = () => {
         doctor_id: '',
         appointment_date: '',
         poly_assigned: '',
-        status: 'scheduled'
+        status: 'scheduled',
+        complaint: ''
     };
 };
 
 const fetchDependencies = async () => {
     try {
-        // Fetch all patients and doctors for selection (in real app, use async search for patients)
         const [patientsRes, doctorsRes] = await Promise.all([
             api.get('/admin-hospital/patients?per_page=100'),
             api.get('/admin-hospital/doctors?per_page=100')
@@ -69,7 +70,8 @@ const fetchDependencies = async () => {
         patients.value = patientsRes.data.data;
         doctors.value = doctorsRes.data.data;
     } catch (error) {
-        console.error("Gagal memuat data referensi:", error);
+        console.error('Gagal memuat data referensi:', error.response?.data || error.message);
+        showNotification('error', 'Peringatan', 'Gagal memuat data pasien/dokter. Refresh halaman untuk mencoba ulang.');
     }
 };
 
@@ -125,7 +127,8 @@ const openEditModal = (appointment) => {
         doctor_id: appointment.doctor_id.toString(),
         appointment_date: appointment.appointment_date ? appointment.appointment_date.substring(0, 10) : '',
         poly_assigned: appointment.poly_assigned || '',
-        status: appointment.status || 'scheduled'
+        status: appointment.status || 'scheduled',
+        complaint: appointment.complaint || ''
     };
     showEditModal.value = true;
 };
@@ -151,6 +154,11 @@ watch(() => form.value.doctor_id, (newDoctorId) => {
 });
 
 const submitCreate = async () => {
+    // Validate required fields before submitting
+    if (!form.value.patient_id || !form.value.doctor_id || !form.value.appointment_date) {
+        showNotification('error', 'Validasi Gagal', 'Pasien, Dokter, dan Tanggal wajib diisi.');
+        return;
+    }
     isSubmitting.value = true;
     try {
         await api.post('/admin-hospital/appointments', form.value);
@@ -158,7 +166,16 @@ const submitCreate = async () => {
         showNotification('success', 'Berhasil', 'Appointment & Antrian berhasil ditambahkan.');
         fetchAppointments(1);
     } catch (error) {
-        showNotification('error', 'Gagal Booking', error.response?.data?.message || 'Mohon periksa kembali isian formulir.');
+        console.error('Appointment create error:', error.response?.data);
+        const errData = error.response?.data;
+        let errMsg = 'Mohon periksa kembali isian formulir.';
+        if (errData?.errors) {
+            const firstField = Object.keys(errData.errors)[0];
+            errMsg = errData.errors[firstField][0];
+        } else if (errData?.message) {
+            errMsg = errData.message;
+        }
+        showNotification('error', 'Gagal Booking', errMsg);
     } finally {
         isSubmitting.value = false;
     }
@@ -172,7 +189,16 @@ const submitEdit = async () => {
         showNotification('success', 'Berhasil', 'Data appointment berhasil diperbarui.');
         fetchAppointments(pagination.value.currentPage);
     } catch (error) {
-        showNotification('error', 'Gagal Edit', error.response?.data?.message || 'Ada masalah saat menghubungi server.');
+        console.error('Appointment update error:', error.response?.data);
+        const errData = error.response?.data;
+        let errMsg = 'Ada masalah saat menghubungi server.';
+        if (errData?.errors) {
+            const firstField = Object.keys(errData.errors)[0];
+            errMsg = errData.errors[firstField][0];
+        } else if (errData?.message) {
+            errMsg = errData.message;
+        }
+        showNotification('error', 'Gagal Edit', errMsg);
     } finally {
         isSubmitting.value = false;
     }
@@ -241,7 +267,8 @@ const columns = [
             ]),
             h('div', {}, [
                 h('p', { class: 'text-sm font-black text-slate-800 uppercase' }, row.original.patient?.name || 'Unknown'),
-                h('p', { class: 'text-[11px] font-bold text-slate-500 tracking-wider' }, `RM: ${row.original.patient?.medical_record_number || '-'}`)
+                h('p', { class: 'text-[11px] font-bold text-slate-500 tracking-wider' }, `RM: ${row.original.patient?.medical_record_number || '-'}`),
+                row.original.complaint ? h('p', { class: 'text-[11px] text-slate-400 italic mt-0.5 max-w-[180px] line-clamp-1' }, `"${row.original.complaint}"`) : null
             ])
         ])
     },
@@ -346,16 +373,104 @@ const columns = [
 
       <!-- Main Content -->
       <div class="bg-white border border-slate-200 shadow-sm rounded-none">
-        <DataTable 
-          :data="appointments"
-          :columns="columns"
-          :loading="isLoading"
-          :pagination="{
-            currentPage: pagination.currentPage,
-            totalPages: pagination.lastPage
-          }"
-          @page-change="fetchAppointments"
-        />
+        <!-- Loading State -->
+        <div v-if="isLoading" class="flex flex-col items-center justify-center py-20">
+          <Loader2 class="h-8 w-8 animate-spin text-emerald-600 mb-4" />
+          <p class="text-sm font-bold text-slate-500 uppercase tracking-widest">Memuat data antrian...</p>
+        </div>
+
+        <!-- Empty State -->
+        <div v-else-if="appointments.length === 0" class="flex flex-col items-center justify-center py-20 text-center">
+          <CalendarCheck class="h-12 w-12 text-slate-300 mb-3" />
+          <h3 class="text-lg font-black text-slate-700 uppercase tracking-tight">Tidak ada data antrian</h3>
+          <p class="text-sm text-slate-500 mt-1">{{ dateFilter || statusFilter ? 'Tidak ada data sesuai filter.' : 'Belum ada data appointment yang tercatat.' }}</p>
+        </div>
+
+        <!-- Table -->
+        <div v-else class="overflow-x-auto">
+          <table class="w-full text-sm">
+            <thead>
+              <tr class="bg-slate-50 border-b border-slate-200">
+                <th class="text-left px-4 py-3 text-[11px] font-black uppercase tracking-widest text-slate-600">No. Antrian</th>
+                <th class="text-left px-4 py-3 text-[11px] font-black uppercase tracking-widest text-slate-600">Pasien</th>
+                <th class="text-left px-4 py-3 text-[11px] font-black uppercase tracking-widest text-slate-600">Dokter & Poli</th>
+                <th class="text-left px-4 py-3 text-[11px] font-black uppercase tracking-widest text-slate-600">Jadwal</th>
+                <th class="text-left px-4 py-3 text-[11px] font-black uppercase tracking-widest text-slate-600">Status</th>
+                <th class="text-right px-4 py-3 text-[11px] font-black uppercase tracking-widest text-slate-600">Aksi</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-100">
+              <tr v-for="appt in appointments" :key="appt.id" class="hover:bg-slate-50 transition-colors">
+                <!-- Queue Number -->
+                <td class="px-4 py-3">
+                  <span class="inline-flex items-center justify-center h-9 w-9 bg-emerald-50 border border-emerald-100 text-emerald-700 font-black text-sm">
+                    {{ appt.queue_number }}
+                  </span>
+                </td>
+
+                <!-- Patient -->
+                <td class="px-4 py-3">
+                  <div class="flex items-center gap-2">
+                    <div class="h-8 w-8 bg-emerald-50 border border-emerald-100 flex items-center justify-center shrink-0">
+                      <User class="h-4 w-4 text-emerald-600" />
+                    </div>
+                    <div>
+                      <p class="font-black text-slate-800 uppercase text-xs">{{ appt.patient?.name || '-' }}</p>
+                      <p class="text-[11px] text-slate-500 font-bold">RM: {{ appt.patient?.medical_record_number || '-' }}</p>
+                      <p v-if="appt.complaint" class="text-[11px] italic text-slate-400 max-w-[160px] truncate">"{{ appt.complaint }}"</p>
+                    </div>
+                  </div>
+                </td>
+
+                <!-- Doctor & Poly -->
+                <td class="px-4 py-3">
+                  <p class="font-bold text-slate-800 text-xs">{{ appt.doctor?.name || '-' }}</p>
+                  <p class="text-[11px] font-black uppercase tracking-widest text-slate-500 mt-0.5">{{ appt.poly_assigned || '-' }}</p>
+                </td>
+
+                <!-- Schedule Date -->
+                <td class="px-4 py-3">
+                  <span class="inline-flex items-center gap-1.5 px-2 py-1 text-[11px] font-black uppercase tracking-widest bg-blue-50 text-blue-700 border border-blue-200">
+                    <CalendarDays class="h-3 w-3" />
+                    {{ appt.appointment_date ? new Date(appt.appointment_date).toLocaleDateString('id-ID', { year: 'numeric', month: 'short', day: 'numeric' }) : '-' }}
+                  </span>
+                </td>
+
+                <!-- Status -->
+                <td class="px-4 py-3">
+                  <span :class="`inline-flex items-center gap-1.5 px-2 py-1 text-[11px] font-black uppercase tracking-widest border ${getStatusBadge(appt.status)}`">
+                    <Clock class="h-3 w-3" />
+                    {{ getStatusLabel(appt.status) }}
+                  </span>
+                </td>
+
+                <!-- Actions -->
+                <td class="px-4 py-3">
+                  <div class="flex items-center justify-end gap-1">
+                    <Button variant="outline" size="sm" @click="callPatient(appt)" class="rounded-none border-emerald-200 bg-emerald-50 text-emerald-700 hover:bg-emerald-100 h-7 px-2 font-bold text-xs uppercase tracking-widest">
+                      <Megaphone class="h-3.5 w-3.5 mr-1" /> Panggil
+                    </Button>
+                    <Button variant="outline" size="sm" @click="openDetailModal(appt)" class="rounded-none border-slate-200 text-slate-600 hover:text-blue-600 hover:bg-blue-50 h-7 w-7 p-0"><Eye class="h-4 w-4" /></Button>
+                    <Button variant="outline" size="sm" @click="openEditModal(appt)" class="rounded-none border-slate-200 text-slate-600 hover:text-amber-600 hover:bg-amber-50 h-7 w-7 p-0"><Edit class="h-4 w-4" /></Button>
+                    <Button variant="outline" size="sm" @click="openDeleteModal(appt)" class="rounded-none border-slate-200 text-slate-600 hover:text-red-600 hover:bg-red-50 h-7 w-7 p-0"><Trash2 class="h-4 w-4" /></Button>
+                  </div>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+
+          <!-- Pagination -->
+          <div class="flex items-center justify-between px-4 py-3 border-t border-slate-100">
+            <p class="text-xs text-slate-500 font-medium">
+              Menampilkan {{ ((pagination.currentPage - 1) * pagination.perPage) + 1 }}–{{ Math.min(pagination.currentPage * pagination.perPage, pagination.total) }} dari {{ pagination.total }} data
+            </p>
+            <div class="flex items-center gap-2">
+              <Button variant="outline" size="sm" :disabled="pagination.currentPage <= 1" @click="fetchAppointments(pagination.currentPage - 1)" class="rounded-none h-8 text-xs font-bold uppercase tracking-widest">Sebelumnya</Button>
+              <span class="text-xs font-bold text-slate-600 px-2">{{ pagination.currentPage }} / {{ pagination.lastPage }}</span>
+              <Button variant="outline" size="sm" :disabled="pagination.currentPage >= pagination.lastPage" @click="fetchAppointments(pagination.currentPage + 1)" class="rounded-none h-8 text-xs font-bold uppercase tracking-widest">Selanjutnya</Button>
+            </div>
+          </div>
+        </div>
       </div>
     </div>
 
@@ -405,7 +520,7 @@ const columns = [
                     <!-- Poli -->
                     <div class="space-y-2">
                         <Label class="text-xs font-bold text-slate-700 uppercase tracking-wide">Poliklinik</Label>
-                        <Input v-model="form.poly_assigned" readonly class="rounded-none border-slate-300 bg-slate-100 text-slate-500" placeholder="Otomatis terisi..." />
+                        <Input v-model="form.poly_assigned" class="rounded-none border-slate-300 focus-visible:ring-emerald-500" placeholder="Masukkan nama poliklinik..." />
                     </div>
                 </div>
 
@@ -427,6 +542,11 @@ const columns = [
                             </SelectContent>
                         </Select>
                     </div>
+                </div>
+
+                <div class="space-y-2">
+                    <Label class="text-xs font-bold text-slate-700 uppercase tracking-wide">Catatan / Keluhan Awal (Opsional)</Label>
+                    <textarea v-model="form.complaint" placeholder="Misal: Sakit kepala, pusing sejak 3 hari yang lalu..." rows="3" class="w-full flex min-h-[80px] w-full rounded-none border border-slate-300 bg-transparent px-3 py-2 text-sm placeholder:text-slate-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500"></textarea>
                 </div>
             </div>
         </div>
@@ -513,6 +633,11 @@ const columns = [
                         </Select>
                     </div>
                 </div>
+
+                <div class="space-y-2">
+                    <Label class="text-xs font-bold text-slate-700 uppercase tracking-wide">Catatan / Keluhan Awal (Opsional)</Label>
+                    <textarea v-model="form.complaint" placeholder="Misal: Sakit kepala, pusing sejak 3 hari yang lalu..." rows="3" class="w-full flex min-h-[80px] w-full rounded-none border border-slate-300 bg-transparent px-3 py-2 text-sm placeholder:text-slate-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-500"></textarea>
+                </div>
             </div>
         </div>
 
@@ -578,6 +703,13 @@ const columns = [
                 <div class="space-y-1">
                     <p class="text-xs font-black text-slate-400 uppercase tracking-widest flex items-center gap-1"><Stethoscope class="h-3 w-3" /> Poliklinik</p>
                     <p class="text-sm font-bold text-slate-800">{{ currentAppointment?.poly_assigned || '-' }}</p>
+                </div>
+            </div>
+
+            <div class="mt-6 pt-6 border-t border-slate-100">
+                <p class="text-xs font-black text-slate-400 uppercase tracking-widest flex items-center gap-1 mb-2"><Activity class="h-3 w-3" /> Catatan / Keluhan Awal</p>
+                <div class="bg-slate-50 p-4 border border-slate-200 text-sm text-slate-700 leading-relaxed font-medium">
+                    {{ currentAppointment?.complaint || 'Tidak ada catatan atau keluhan awal yang dilampirkan pasien ini.' }}
                 </div>
             </div>
 

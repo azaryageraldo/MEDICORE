@@ -22,7 +22,7 @@ class AppointmentService
                     $q2->where('name', 'like', '%' . $search . '%');
                 })->orWhereHas('doctor', function ($q2) use ($search) {
                     $q2->where('name', 'like', '%' . $search . '%');
-                });
+                })->orWhere('complaint', 'like', '%' . $search . '%');
             });
         }
 

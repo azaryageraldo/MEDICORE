@@ -27,6 +27,7 @@ import AdminHospitalBilling from '@/views/AdminHospital/Billing.vue'
 import AdminHospitalReports from '@/views/AdminHospital/Reports.vue'
 import AdminHospitalAudit from '@/views/AdminHospital/Audit.vue'
 import DoctorDashboard from '@/views/Doctor/Dashboard.vue'
+import DoctorSchedule from '@/views/Doctor/Schedule.vue'
 
 // Placeholder page factory for routes that are under development
 const ComingSoon = (title) => ({
@@ -218,7 +219,7 @@ const router = createRouter({
     },
     // DOCTOR ROUTES
     { path: '/doctor/dashboard', name: 'doctor.dashboard', component: DoctorDashboard, meta: { requiresAuth: true } },
-    { path: '/doctor/schedules', name: 'doctor.schedules', component: ComingSoon('Jadwal Saya'), meta: { requiresAuth: true } },
+    { path: '/doctor/schedules', name: 'doctor.schedules', component: DoctorSchedule, meta: { requiresAuth: true } },
     { path: '/doctor/queue', name: 'doctor.queue', component: ComingSoon('Antrian Pasien'), meta: { requiresAuth: true } },
     { path: '/doctor/patients', name: 'doctor.patients', component: ComingSoon('Data Pasien'), meta: { requiresAuth: true } },
     { path: '/doctor/emr', name: 'doctor.emr', component: ComingSoon('Rekam Medis (EMR)'), meta: { requiresAuth: true } },
