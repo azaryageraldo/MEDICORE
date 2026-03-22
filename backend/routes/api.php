@@ -68,5 +68,19 @@ Route::middleware('auth:sanctum')->group(function () {
         
         // Dokter Management
         Route::apiResource('doctors', \App\Http\Controllers\AdminHospital\DoctorController::class);
+        Route::apiResource('doctor-schedules', \App\Http\Controllers\AdminHospital\DoctorScheduleController::class);
+
+        // Perawat Management
+        Route::apiResource('nurses', \App\Http\Controllers\AdminHospital\NurseController::class);
+
+        // Kasir & Staff Management
+        Route::apiResource('staff', \App\Http\Controllers\AdminHospital\StaffController::class);
+
+        // Manajemen Pasien
+        Route::apiResource('patients', \App\Http\Controllers\AdminHospital\PatientController::class);
+
+        // Appointment & Antrian
+        Route::post('appointments/{appointment}/call', [\App\Http\Controllers\AdminHospital\AppointmentController::class, 'callPatient']);
+        Route::apiResource('appointments', \App\Http\Controllers\AdminHospital\AppointmentController::class);
     });
 });

@@ -20,6 +20,7 @@ class User extends Authenticatable
         'specialization',
         'sub_specialization',
         'poly_assigned',
+        'shift',
         'str_number',
         'sip_number',
         'phone',
@@ -44,6 +45,11 @@ class User extends Authenticatable
     public function hospital()
     {
         return $this->belongsTo(Hospital::class);
+    }
+
+    public function menus()
+    {
+        return $this->hasMany(UserMenu::class);
     }
 }
 

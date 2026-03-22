@@ -16,15 +16,13 @@ class AuthController extends Controller
 
     public function login(LoginRequest $request): JsonResponse
     {
-        $user = User::where('email', $request->email)->first();
+        $user = User::with('menus')->where('email', $request->email)->first();
 
         if (! $user || ! Hash::check($request->password, $user->password)) {
             throw ValidationException::withMessages([
                 'email' => ['Alamat email atau kata sandi yang Anda masukkan salah.'],
             ]);
         }
-
-
 
         $token = $user->createToken('auth_token')->plainTextToken;
 
@@ -48,7 +46,7 @@ class AuthController extends Controller
     public function me(Request $request): JsonResponse
     {
         return response()->json([
-            'user' => $request->user()
+            'user' => $request->user()->load('menus')
         ]);
     }
 }

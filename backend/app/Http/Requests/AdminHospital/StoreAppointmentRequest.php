@@ -1,0 +1,25 @@
+<?php
+
+namespace App\Http\Requests\AdminHospital;
+
+use Illuminate\Foundation\Http\FormRequest;
+
+class StoreAppointmentRequest extends FormRequest
+{
+    public function authorize(): bool
+    {
+        return auth()->check() && auth()->user()->role === 'admin_rs';
+    }
+
+    public function rules(): array
+    {
+        return [
+            'patient_id' => 'required|exists:patients,id',
+            'doctor_id' => 'required|exists:users,id',
+            'doctor_schedule_id' => 'nullable|exists:doctor_schedules,id',
+            'appointment_date' => 'required|date',
+            'poly_assigned' => 'nullable|string|max:255',
+            'status' => 'nullable|string|in:scheduled,confirmed,completed,cancelled,no_show',
+        ];
+    }
+}
