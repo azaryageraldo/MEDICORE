@@ -5,43 +5,31 @@ namespace App\Http\Controllers\AdminHospital;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\AdminHospital\StoreMedicineRequest;
 use App\Http\Requests\AdminHospital\UpdateMedicineRequest;
-use App\Models\Medicine;
+use App\Services\AdminHospital\PharmacyService;
 use Illuminate\Http\Request;
+use Illuminate\Validation\ValidationException;
 
 class PharmacyController extends Controller
 {
+    protected $pharmacyService;
+
+    public function __construct(PharmacyService $pharmacyService)
+    {
+        $this->pharmacyService = $pharmacyService;
+    }
+
     public function index(Request $request)
     {
         $hospitalId = auth()->user()->hospital_id;
-
-        $query = Medicine::where('hospital_id', $hospitalId);
-
-        // Search by name, category, or batch
-        if ($request->filled('search')) {
-            $search = $request->search;
-            $query->where(function ($q) use ($search) {
-                $q->where('name', 'like', '%' . $search . '%')
-                  ->orWhere('category', 'like', '%' . $search . '%')
-                  ->orWhere('batch_number', 'like', '%' . $search . '%');
-            });
-        }
-
-        // Filter by category
-        if ($request->filled('category')) {
-            $query->where('category', $request->category);
-        }
-
-        $medicines = $query->latest()->paginate($request->per_page ?? 10);
+        $medicines = $this->pharmacyService->getMedicines($hospitalId, $request->all(), $request->per_page ?? 10);
 
         return response()->json($medicines);
     }
 
     public function store(StoreMedicineRequest $request)
     {
-        $data = $request->validated();
-        $data['hospital_id'] = auth()->user()->hospital_id;
-
-        $medicine = Medicine::create($data);
+        $hospitalId = auth()->user()->hospital_id;
+        $medicine = $this->pharmacyService->createMedicine($request->validated(), $hospitalId);
 
         return response()->json([
             'message' => 'Obat berhasil ditambahkan ke inventory',
@@ -51,43 +39,41 @@ class PharmacyController extends Controller
 
     public function show($id)
     {
-        $medicine = Medicine::findOrFail($id);
-
-        if ($medicine->hospital_id !== auth()->user()->hospital_id) {
-            return response()->json(['message' => 'Unauthorized'], 403);
+        try {
+            $hospitalId = auth()->user()->hospital_id;
+            $medicine = $this->pharmacyService->getMedicineById($id, $hospitalId);
+            return response()->json($medicine);
+        } catch (ValidationException $e) {
+            return response()->json(['message' => collect($e->errors())->first()[0]], 403);
         }
-
-        return response()->json($medicine);
     }
 
     public function update(UpdateMedicineRequest $request, $id)
     {
-        $medicine = Medicine::findOrFail($id);
+        try {
+            $hospitalId = auth()->user()->hospital_id;
+            $medicine = $this->pharmacyService->updateMedicine($id, $request->validated(), $hospitalId);
 
-        if ($medicine->hospital_id !== auth()->user()->hospital_id) {
-            return response()->json(['message' => 'Unauthorized'], 403);
+            return response()->json([
+                'message' => 'Data inventory obat berhasil diperbarui',
+                'data' => $medicine
+            ]);
+        } catch (ValidationException $e) {
+            return response()->json(['message' => collect($e->errors())->first()[0]], 403);
         }
-
-        $medicine->update($request->validated());
-
-        return response()->json([
-            'message' => 'Data inventory obat berhasil diperbarui',
-            'data' => $medicine
-        ]);
     }
 
     public function destroy($id)
     {
-        $medicine = Medicine::findOrFail($id);
+        try {
+            $hospitalId = auth()->user()->hospital_id;
+            $this->pharmacyService->deleteMedicine($id, $hospitalId);
 
-        if ($medicine->hospital_id !== auth()->user()->hospital_id) {
-            return response()->json(['message' => 'Unauthorized'], 403);
+            return response()->json([
+                'message' => 'Obat berhasil dihapus dari inventory'
+            ]);
+        } catch (ValidationException $e) {
+            return response()->json(['message' => collect($e->errors())->first()[0]], 403);
         }
-
-        $medicine->delete();
-
-        return response()->json([
-            'message' => 'Obat berhasil dihapus dari inventory'
-        ]);
     }
 }

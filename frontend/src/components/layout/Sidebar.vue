@@ -86,9 +86,39 @@ const menuMap = {
     { name: "Rekam Medis (EMR)",        icon: Activity,        path: "/admin-hospital/medical-records" },
     { name: "Farmasi & Inventory Obat", icon: Pill,            path: "/admin-hospital/pharmacy" },
     { name: "Billing & Keuangan",       icon: DollarSign,      path: "/admin-hospital/billing" },
-    { name: "Invoice & Kwitansi",       icon: CreditCard,      path: "/admin-hospital/invoices" },
-    { name: "Monitoring & Audit",       icon: ShieldAlert,     path: "/admin-hospital/audit" },
-    { name: "Pengaturan Hak Akses",     icon: Settings,        path: "/admin-hospital/access-control" },
+    { 
+      name: "Laporan & Analitik",         
+      icon: FileText,     
+      path: "#",
+      children: [
+        { name: "Laporan Pasien",  icon: Users,    path: "/admin-hospital/reports?type=pasien" },
+        { name: "Laporan Dokter", icon: Stethoscope, path: "/admin-hospital/reports?type=dokter" },
+        { name: "Laporan Kunjungan", icon: Calendar, path: "/admin-hospital/reports?type=kunjungan" },
+        { name: "Laporan Keuangan", icon: DollarSign, path: "/admin-hospital/reports?type=keuangan" },
+        { name: "Laporan Obat", icon: Pill, path: "/admin-hospital/reports?type=obat" },
+        { name: "Laporan Asuransi", icon: ShieldAlert, path: "/admin-hospital/reports?type=asuransi" },
+      ]
+    },
+    { 
+      name: "Monitoring & Audit",         
+      icon: ShieldAlert,     
+      path: "#",
+      children: [
+        { name: "Activity Log",  icon: Activity,    path: "/admin-hospital/audit?type=activity" },
+        { name: "Login History", icon: LogIn, path: "/admin-hospital/audit?type=login" },
+        { name: "Perubahan Data", icon: FileText, path: "/admin-hospital/audit?type=audit" }
+      ]
+    }
+  ],
+  doctor: [
+    { name: "Dashboard",          icon: LayoutDashboard, path: "/doctor/dashboard" },
+    { name: "Jadwal Saya",        icon: Calendar,        path: "/doctor/schedules" },
+    { name: "Antrian Pasien",     icon: Users,           path: "/doctor/queue" },
+    { name: "Data Pasien",        icon: HeartPulse,      path: "/doctor/patients" },
+    { name: "Rekam Medis (EMR)",  icon: Activity,        path: "/doctor/emr" },
+    { name: "E-Prescription",     icon: Pill,            path: "/doctor/prescriptions" },
+    { name: "Order Penunjang",    icon: Stethoscope,     path: "/doctor/orders" },
+    { name: "Riwayat Konsultasi", icon: FileText,        path: "/doctor/consultations" },
   ]
 };
 
@@ -99,12 +129,27 @@ const toggleSubmenu = (name) => {
     openSubmenus.value[name] = !openSubmenus.value[name];
 };
 
+const isActiveRoute = (pathWithQuery) => {
+    if (!pathWithQuery) return false;
+    const [pathBase, queryStr] = pathWithQuery.split('?');
+    if (route.path !== pathBase) return false;
+    
+    if (queryStr) {
+        const searchParams = new URLSearchParams(queryStr);
+        for (const [key, value] of searchParams.entries()) {
+            if (route.query[key] !== value) return false;
+        }
+    }
+    return true;
+};
+
 const isChildActive = (children) => {
-    return children.some(child => route.path === child.path);
+    return children.some(child => isActiveRoute(child.path));
 };
 
 const menuItems = computed(() => {
     if (role === 'super_admin') return menuMap['super_admin'];
+    if (role === 'doctor') return menuMap['doctor'];
     
     const baseMenus = menuMap['admin_rs'];
     if (role === 'admin_rs') return baseMenus;
@@ -123,9 +168,9 @@ const menuItems = computed(() => {
         'medical-records': 'Rekam Medis (EMR)',
         'pharmacy': 'Farmasi & Inventory Obat',
         'billing': 'Billing & Keuangan',
+        'reports': 'Laporan & Analitik',
         'invoices': 'Invoice & Kwitansi', // Note: billing & invoices mapped differently in earlier files but it matches Sidebar name here.
-        'audit': 'Monitoring & Audit',
-        'access-control': 'Pengaturan Hak Akses'
+        'audit': 'Monitoring & Audit'
     };
 
     const allowedNames = new Set();
@@ -195,8 +240,12 @@ const handleLogout = async () => {
                 <li v-for="child in item.children" :key="child.name">
                   <router-link
                     :to="child.path"
-                    class="group flex items-center gap-4 pl-12 pr-4 py-2.5 text-[12px] font-bold tracking-wide uppercase transition-all text-slate-500 hover:text-teal-400 border-l-4 border-transparent"
-                    active-class="text-teal-400 bg-teal-400/5 border-teal-500 shadow-sm"
+                    :class="[
+                      'group flex items-center gap-4 pl-12 pr-4 py-2.5 text-[12px] font-bold tracking-wide uppercase transition-all border-l-4',
+                      isActiveRoute(child.path)
+                        ? 'text-teal-400 bg-teal-400/5 border-teal-500 shadow-sm'
+                        : 'text-slate-500 hover:text-teal-400 border-transparent'
+                    ]"
                   >
                     <component :is="child.icon" class="h-4 w-4" stroke-width="2.5" />
                     {{ child.name }}

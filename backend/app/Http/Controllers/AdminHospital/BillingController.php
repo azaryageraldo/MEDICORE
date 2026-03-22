@@ -5,158 +5,81 @@ namespace App\Http\Controllers\AdminHospital;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\AdminHospital\StoreBillingRequest;
 use App\Http\Requests\AdminHospital\UpdateBillingRequest;
-use App\Models\Billing;
-use App\Models\BillingItem;
+use App\Services\AdminHospital\BillingService;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\DB;
+use Illuminate\Validation\ValidationException;
 
 class BillingController extends Controller
 {
+    protected $billingService;
+
+    public function __construct(BillingService $billingService)
+    {
+        $this->billingService = $billingService;
+    }
+
     public function index(Request $request)
     {
         $hospitalId = auth()->user()->hospital_id;
-
-        $query = Billing::with(['patient', 'appointment', 'items'])
-            ->where('hospital_id', $hospitalId);
-
-        // Search by patient name or Medical Record Number
-        if ($request->filled('search')) {
-            $search = $request->search;
-            $query->whereHas('patient', function ($q) use ($search) {
-                $q->where('name', 'like', '%' . $search . '%')
-                  ->orWhere('medical_record_number', 'like', '%' . $search . '%');
-            });
-        }
-
-        // Filter by status
-        if ($request->filled('status')) {
-            $query->where('status', $request->status);
-        }
-
-        $billings = $query->latest()->paginate($request->per_page ?? 10);
+        $billings = $this->billingService->getBillings($hospitalId, $request->all(), $request->per_page ?? 10);
 
         return response()->json($billings);
     }
 
     public function store(StoreBillingRequest $request)
     {
-        $hospitalId = auth()->user()->hospital_id;
-        $data = $request->validated();
-        
-        DB::beginTransaction();
         try {
-            $totalAmount = array_sum(array_column($data['items'], 'amount'));
-            
-            $billing = Billing::create([
-                'hospital_id' => $hospitalId,
-                'patient_id' => $data['patient_id'],
-                'appointment_id' => $data['appointment_id'] ?? null,
-                'total_amount' => $totalAmount,
-                'status' => $data['status'],
-                'payment_method' => $data['payment_method'] ?? null,
-                'paid_at' => $data['status'] === 'paid' ? now() : null,
-            ]);
-
-            foreach ($data['items'] as $item) {
-                BillingItem::create([
-                    'billing_id' => $billing->id,
-                    'description' => $item['description'],
-                    'amount' => $item['amount']
-                ]);
-            }
-
-            DB::commit();
+            $hospitalId = auth()->user()->hospital_id;
+            $billing = $this->billingService->createBilling($request->validated(), $hospitalId);
 
             return response()->json([
                 'message' => 'Tagihan berhasil dibuat',
-                'data' => $billing->load('items', 'patient')
+                'data' => $billing
             ], 201);
         } catch (\Exception $e) {
-            DB::rollBack();
             return response()->json(['message' => 'Gagal membuat tagihan', 'error' => $e->getMessage()], 500);
         }
     }
 
     public function show($id)
     {
-        $billing = Billing::with(['patient', 'appointment', 'items'])->findOrFail($id);
-
-        if ($billing->hospital_id !== auth()->user()->hospital_id) {
-            return response()->json(['message' => 'Unauthorized'], 403);
+        try {
+            $hospitalId = auth()->user()->hospital_id;
+            $billing = $this->billingService->getBillingById($id, $hospitalId);
+            return response()->json($billing);
+        } catch (ValidationException $e) {
+            return response()->json(['message' => collect($e->errors())->first()[0]], 403);
         }
-
-        return response()->json($billing);
     }
 
     public function update(UpdateBillingRequest $request, $id)
     {
-        $billing = Billing::findOrFail($id);
-
-        if ($billing->hospital_id !== auth()->user()->hospital_id) {
-            return response()->json(['message' => 'Unauthorized'], 403);
-        }
-
-        $data = $request->validated();
-        
-        DB::beginTransaction();
         try {
-            if (isset($data['items'])) {
-                // Delete old items
-                $billing->items()->delete();
-
-                // Re-add items
-                $totalAmount = 0;
-                foreach ($data['items'] as $item) {
-                    BillingItem::create([
-                        'billing_id' => $billing->id,
-                        'description' => $item['description'],
-                        'amount' => $item['amount']
-                    ]);
-                    $totalAmount += $item['amount'];
-                }
-                $billing->total_amount = $totalAmount;
-            }
-
-            if (isset($data['status'])) {
-                $billing->status = $data['status'];
-                // Update paid_at if status becomes paid
-                if ($data['status'] === 'paid' && !$billing->paid_at) {
-                    $billing->paid_at = now();
-                } elseif ($data['status'] === 'unpaid' || $data['status'] === 'refunded') {
-                    $billing->paid_at = null;
-                }
-            }
-            
-            if (isset($data['payment_method'])) {
-                $billing->payment_method = $data['payment_method'];
-            }
-
-            $billing->save();
-
-            DB::commit();
+            $hospitalId = auth()->user()->hospital_id;
+            $billing = $this->billingService->updateBilling($id, $request->validated(), $hospitalId);
 
             return response()->json([
                 'message' => 'Status/Data tagihan berhasil diperbarui',
-                'data' => $billing->fresh(['items', 'patient'])
+                'data' => $billing
             ]);
+        } catch (ValidationException $e) {
+            return response()->json(['message' => collect($e->errors())->first()[0]], 403);
         } catch (\Exception $e) {
-            DB::rollBack();
             return response()->json(['message' => 'Gagal memperbarui tagihan', 'error' => $e->getMessage()], 500);
         }
     }
 
     public function destroy($id)
     {
-        $billing = Billing::findOrFail($id);
+        try {
+            $hospitalId = auth()->user()->hospital_id;
+            $this->billingService->deleteBilling($id, $hospitalId);
 
-        if ($billing->hospital_id !== auth()->user()->hospital_id) {
-            return response()->json(['message' => 'Unauthorized'], 403);
+            return response()->json([
+                'message' => 'Tagihan berhasil dihapus'
+            ]);
+        } catch (ValidationException $e) {
+            return response()->json(['message' => collect($e->errors())->first()[0]], 403);
         }
-
-        $billing->delete();
-
-        return response()->json([
-            'message' => 'Tagihan berhasil dihapus'
-        ]);
     }
 }

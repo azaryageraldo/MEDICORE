@@ -4,9 +4,11 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use App\Traits\LogsActivity;
 
 class MedicalRecord extends Model
 {
+    use LogsActivity;
     use HasFactory;
 
     protected $fillable = [

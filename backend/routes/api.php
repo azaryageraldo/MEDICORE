@@ -91,5 +91,17 @@ Route::middleware('auth:sanctum')->group(function () {
 
         // Billing & Keuangan
         Route::apiResource('billings', \App\Http\Controllers\AdminHospital\BillingController::class);
+
+        // Laporan & Analitik
+        Route::get('reports', [\App\Http\Controllers\AdminHospital\ReportController::class, 'index']);
+
+        // Monitoring & Audit
+        Route::get('audit', [\App\Http\Controllers\AdminHospital\AuditController::class, 'index']);
+    });
+
+    // Doctor Routes
+    Route::prefix('doctor')->group(function () {
+        Route::get('/dashboard', [\App\Http\Controllers\Doctor\DashboardController::class, 'index']);
+        // The remaining 7 routes will be iteratively added here when their backend is developed
     });
 });
