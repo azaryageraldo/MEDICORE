@@ -24,6 +24,9 @@ import AdminHospitalAppointments from '@/views/AdminHospital/Appointments.vue'
 import AdminHospitalMedicalRecords from '@/views/AdminHospital/MedicalRecords.vue'
 import AdminHospitalPharmacy from '@/views/AdminHospital/Pharmacy.vue'
 import AdminHospitalBilling from '@/views/AdminHospital/Billing.vue'
+import AdminHospitalReports from '@/views/AdminHospital/Reports.vue'
+import AdminHospitalAudit from '@/views/AdminHospital/Audit.vue'
+import DoctorDashboard from '@/views/Doctor/Dashboard.vue'
 
 // Placeholder page factory for routes that are under development
 const ComingSoon = (title) => ({
@@ -202,17 +205,26 @@ const router = createRouter({
       meta: { requiresAuth: true }
     },
     {
-      path: '/admin-hospital/audit',
-      name: 'admin-hospital.audit',
-      component: ComingSoon('Monitoring & Audit'),
+      path: '/admin-hospital/reports',
+      name: 'admin-hospital.reports',
+      component: AdminHospitalReports,
       meta: { requiresAuth: true }
     },
     {
-      path: '/admin-hospital/access-control',
-      name: 'admin-hospital.access-control',
-      component: ComingSoon('Pengaturan Hak Akses'),
+      path: '/admin-hospital/audit',
+      name: 'admin-hospital.audit',
+      component: AdminHospitalAudit,
       meta: { requiresAuth: true }
     },
+    // DOCTOR ROUTES
+    { path: '/doctor/dashboard', name: 'doctor.dashboard', component: DoctorDashboard, meta: { requiresAuth: true } },
+    { path: '/doctor/schedules', name: 'doctor.schedules', component: ComingSoon('Jadwal Saya'), meta: { requiresAuth: true } },
+    { path: '/doctor/queue', name: 'doctor.queue', component: ComingSoon('Antrian Pasien'), meta: { requiresAuth: true } },
+    { path: '/doctor/patients', name: 'doctor.patients', component: ComingSoon('Data Pasien'), meta: { requiresAuth: true } },
+    { path: '/doctor/emr', name: 'doctor.emr', component: ComingSoon('Rekam Medis (EMR)'), meta: { requiresAuth: true } },
+    { path: '/doctor/prescriptions', name: 'doctor.prescriptions', component: ComingSoon('E-Prescription'), meta: { requiresAuth: true } },
+    { path: '/doctor/orders', name: 'doctor.orders', component: ComingSoon('Order Penunjang'), meta: { requiresAuth: true } },
+    { path: '/doctor/consultations', name: 'doctor.consultations', component: ComingSoon('Riwayat Konsultasi'), meta: { requiresAuth: true } },
   ],
   scrollBehavior(to, from, savedPosition) {
     return { top: 0, behavior: 'smooth' }

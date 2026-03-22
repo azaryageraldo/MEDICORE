@@ -4,79 +4,66 @@ namespace App\Http\Controllers\SuperAdmin;
 
 use App\Http\Controllers\Controller;
 use App\Models\Contract;
-use App\Models\Hospital;
-use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Storage;
+use App\Services\SuperAdmin\ContractService;
 use App\Http\Requests\SuperAdmin\StoreContractRequest;
 use App\Http\Requests\SuperAdmin\UpdateContractRequest;
 
 class ContractController extends Controller
 {
+    protected $contractService;
+
+    public function __construct(ContractService $contractService)
+    {
+        $this->contractService = $contractService;
+    }
+
     public function index()
     {
-        $contracts = Contract::with('hospital')->latest()->paginate(10);
-        return response()->json($contracts);
+        return response()->json($this->contractService->getPaginatedContracts());
     }
 
     public function store(StoreContractRequest $request)
     {
-        $data = $request->validated();
-
-        if ($request->hasFile('document')) {
-            $data['document_path'] = $request->file('document')->store('contracts', 'public');
-        }
-
-        $contract = Contract::create($data);
+        $documentFile = $request->hasFile('document') ? $request->file('document') : null;
+        $contract = $this->contractService->createContract($request->validated(), $documentFile);
 
         return response()->json([
             'message' => 'Kontrak berhasil ditambahkan.',
-            'contract' => $contract->load('hospital'),
+            'contract' => $contract,
         ], 201);
     }
 
-    public function show(Contract $contract)
+    public function show(string $id)
     {
-        return response()->json($contract->load('hospital'));
+        return response()->json($this->contractService->getContractById($id));
     }
 
-    public function update(UpdateContractRequest $request, Contract $contract)
+    public function update(UpdateContractRequest $request, string $id)
     {
-        $data = $request->validated();
-
-        if ($request->hasFile('document')) {
-            // Delete old document if exists
-            if ($contract->document_path) {
-                Storage::disk('public')->delete($contract->document_path);
-            }
-            $data['document_path'] = $request->file('document')->store('contracts', 'public');
-        }
-
-        $contract->update($data);
+        $documentFile = $request->hasFile('document') ? $request->file('document') : null;
+        $contract = $this->contractService->updateContract($id, $request->validated(), $documentFile);
 
         return response()->json([
             'message' => 'Kontrak berhasil diperbarui.',
-            'contract' => $contract->load('hospital'),
+            'contract' => $contract,
         ]);
     }
 
-    public function destroy(Contract $contract)
+    public function destroy(string $id)
     {
-        // Delete document if exists
-        if ($contract->document_path) {
-            Storage::disk('public')->delete($contract->document_path);
-        }
-
-        $contract->delete();
+        $this->contractService->deleteContract($id);
 
         return response()->json(['message' => 'Kontrak berhasil dihapus.'], 200);
     }
 
     public function downloadDocument(Contract $contract)
     {
-        if (!$contract->document_path || !Storage::disk('public')->exists($contract->document_path)) {
-            return response()->json(['message' => 'Dokumen tidak ditemukan.'], 404);
+        $documentPath = $this->contractService->getDownloadableDocument($contract);
+        
+        if (!$documentPath) {
+            return response()->json(['message' => 'Dokumen tidak ditemukan atau sudah tidak tersedia di server.'], 404);
         }
 
-        return Storage::disk('public')->download($contract->document_path);
+        return response()->download($documentPath);
     }
 }

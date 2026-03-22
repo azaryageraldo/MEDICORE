@@ -221,15 +221,8 @@ Sub Menu:
 4. Refund / Pembatalan
 
 
-========================================
-10. INVOICE & KWITANSI
-========================================
 
-Sub Menu:
 
-1. Generate Invoice
-2. Cetak Invoice (PDF)
-3. Kirim Email Invoice
 
 ========================================
 11. LAPORAN
@@ -258,13 +251,6 @@ Sub Menu:
 2. Login History
 3. Perubahan Data (audit trail)
 
-========================================
-13. PENGATURAN RUMAH SAKIT
-========================================
-
-Sub Menu:
-
-1. atur Permission untuk pembagian tugas.
 
 
 ========================================

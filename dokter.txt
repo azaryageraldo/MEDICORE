@@ -36,9 +36,6 @@ DOKTER PANEL (ADVANCED)
 8. RIWAYAT KONSULTASI
 - Histori pasien
 
-9. TELEMEDICINE (opsional)
-- Konsultasi online
-
 ========================================
 END DOKUMEN
 ========================================
