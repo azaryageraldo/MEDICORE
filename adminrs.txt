@@ -220,7 +220,6 @@ Sub Menu:
 
 4. Refund / Pembatalan
 
-5. Integrasi Asuransi (opsional)
 
 ========================================
 10. INVOICE & KWITANSI

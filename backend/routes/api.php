@@ -82,5 +82,14 @@ Route::middleware('auth:sanctum')->group(function () {
         // Appointment & Antrian
         Route::post('appointments/{appointment}/call', [\App\Http\Controllers\AdminHospital\AppointmentController::class, 'callPatient']);
         Route::apiResource('appointments', \App\Http\Controllers\AdminHospital\AppointmentController::class);
+
+        // Medical Records (EMR)
+        Route::apiResource('medical-records', \App\Http\Controllers\AdminHospital\MedicalRecordController::class);
+
+        // Pharmacy & Inventory
+        Route::apiResource('pharmacy', \App\Http\Controllers\AdminHospital\PharmacyController::class);
+
+        // Billing & Keuangan
+        Route::apiResource('billings', \App\Http\Controllers\AdminHospital\BillingController::class);
     });
 });
