@@ -29,12 +29,18 @@ class StaffController extends Controller
     public function store(StoreStaffRequest $request)
     {
         try {
-            $hospitalId = auth()->user()->hospital_id;
-            $staff = $this->staffService->createStaff($request->validated(), $hospitalId);
+            $actor      = auth()->user();
+            $hospitalId = $actor->hospital_id;
+            $staff      = $this->staffService->createStaff(
+                $request->validated(),
+                $hospitalId,
+                $actor->id,
+                $hospitalId
+            );
 
             return response()->json([
                 'message' => 'Staff berhasil ditambahkan',
-                'data' => $staff
+                'data'    => $staff
             ], 201);
         } catch (\Exception $e) {
             return response()->json(['message' => 'Gagal menambahkan staff', 'error' => $e->getMessage()], 500);
@@ -45,7 +51,7 @@ class StaffController extends Controller
     {
         try {
             $hospitalId = auth()->user()->hospital_id;
-            $staff = $this->staffService->getStaffById($id, $hospitalId);
+            $staff      = $this->staffService->getStaffById($id, $hospitalId);
             return response()->json($staff);
         } catch (ValidationException $e) {
             return response()->json(['message' => 'Unauthorized'], 403);
@@ -55,12 +61,19 @@ class StaffController extends Controller
     public function update(UpdateStaffRequest $request, $id)
     {
         try {
-            $hospitalId = auth()->user()->hospital_id;
-            $staff = $this->staffService->updateStaff($id, $request->validated(), $hospitalId);
+            $actor      = auth()->user();
+            $hospitalId = $actor->hospital_id;
+            $staff      = $this->staffService->updateStaff(
+                $id,
+                $request->validated(),
+                $hospitalId,
+                $actor->id,
+                $hospitalId
+            );
 
             return response()->json([
                 'message' => 'Data staff berhasil diperbarui',
-                'data' => $staff
+                'data'    => $staff
             ]);
         } catch (ValidationException $e) {
             return response()->json(['message' => 'Unauthorized'], 403);
@@ -72,8 +85,9 @@ class StaffController extends Controller
     public function destroy($id)
     {
         try {
-            $hospitalId = auth()->user()->hospital_id;
-            $this->staffService->deleteStaff($id, $hospitalId);
+            $actor      = auth()->user();
+            $hospitalId = $actor->hospital_id;
+            $this->staffService->deleteStaff($id, $hospitalId, $actor->id, $hospitalId);
 
             return response()->json([
                 'message' => 'Staff berhasil dihapus'

@@ -19,7 +19,7 @@ class UpdateStaffRequest extends FormRequest
             'name' => 'sometimes|required|string|max:255',
             'email' => 'sometimes|required|string|email|max:255|unique:users,email,' . $staffId,
             'password' => 'nullable|string|min:8',
-            'role' => 'sometimes|required|string|in:kasir,admin_rs,farmasi,nurse',
+            'role' => 'sometimes|required|string|in:kasir,admin_rs,farmasi',
             'phone' => 'nullable|string|max:20',
             'address' => 'nullable|string',
             'is_active' => 'boolean',

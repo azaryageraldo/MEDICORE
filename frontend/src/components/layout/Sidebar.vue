@@ -155,34 +155,35 @@ const isChildActive = (children) => {
 
 const menuItems = computed(() => {
     if (role === 'super_admin') return menuMap['super_admin'];
-    if (role === 'doctor') return menuMap['doctor'];
-    if (role === 'pharmacy') return menuMap['pharmacy'];
-    
-    const baseMenus = menuMap['admin_rs'];
-    if (role === 'admin_rs') return baseMenus;
+    if (role === 'doctor')      return menuMap['doctor'];
+    if (role === 'farmasi')     return menuMap['pharmacy'];
+    if (role === 'pharmacy')    return menuMap['pharmacy'];
 
-    // Filter based on user's menus relation (RBAC)
+    // admin_rs: full menu always
+    if (role === 'admin_rs') return menuMap['admin_rs'];
+
+    // kasir: filter admin_rs menus based on granted user.menus
+    const baseMenus    = menuMap['admin_rs'];
     const allowedPaths = user.menus ? user.menus.map(m => m.menu_path) : [];
-    
-    // Mapping internal menu paths to Sidebar names
+
+    // Map each DB menu_path value → the sidebar item name it unlocks
     const pathNameMap = {
-        'doctors': 'Manajemen Dokter',
+        'dashboard':        'Dashboard',
+        'doctors':          'Manajemen Dokter',
         'doctor-schedules': 'Manajemen Dokter',
-        'nurses': 'Manajemen Perawat',
-        'staff': 'Manajemen Kasir & Staff',
-        'patients': 'Manajemen Pasien',
-        'appointments': 'Appointment & Antrian',
-        'medical-records': 'Rekam Medis (EMR)',
-        'pharmacy': 'Farmasi & Inventory Obat',
-        'billing': 'Billing & Keuangan',
-        'reports': 'Laporan & Analitik',
-        'invoices': 'Invoice & Kwitansi', // Note: billing & invoices mapped differently in earlier files but it matches Sidebar name here.
-        'audit': 'Monitoring & Audit'
+        'nurses':           'Manajemen Perawat',
+        'staff':            'Manajemen Kasir & Staff',
+        'patients':         'Manajemen Pasien',
+        'appointments':     'Appointment & Antrian',
+        'medical-records':  'Rekam Medis (EMR)',
+        'pharmacy':         'Farmasi & Inventory Obat',
+        'billing':          'Billing & Keuangan',
+        'reports':          'Laporan & Analitik',
+        'audit':            'Monitoring & Audit',
     };
 
-    const allowedNames = new Set();
-    allowedNames.add('Dashboard'); // Everyone gets Dashboard
-    
+    const allowedNames = new Set(['Dashboard']); // Dashboard always visible
+
     allowedPaths.forEach(path => {
         if (pathNameMap[path]) {
             allowedNames.add(pathNameMap[path]);
