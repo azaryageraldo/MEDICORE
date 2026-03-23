@@ -45,6 +45,7 @@ const handleLogin = async () => {
             'doctor': '/doctor/dashboard',
             'nurse': '/nurse/dashboard',
             'cashier': '/cashier/dashboard',
+            'pharmacy': '/pharmacy/dashboard',
         };
         const redirectPath = routeMaps[response.data.user.role] || '/';
         router.push(redirectPath);

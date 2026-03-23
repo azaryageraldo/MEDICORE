@@ -119,6 +119,12 @@ const menuMap = {
     { name: "E-Prescription",     icon: Pill,            path: "/doctor/prescriptions" },
     { name: "Order Penunjang",    icon: Stethoscope,     path: "/doctor/orders" },
     { name: "Riwayat Konsultasi", icon: FileText,        path: "/doctor/consultations" },
+  ],
+  pharmacy: [
+    { name: "Dashboard",          icon: LayoutDashboard, path: "/pharmacy/dashboard" },
+    { name: "E-Prescription",     icon: Pill,            path: "/pharmacy/prescriptions" },
+    { name: "Master Data Obat",   icon: Package,         path: "/pharmacy/medicines" },
+    { name: "Laporan/Riwayat",    icon: FileText,        path: "/pharmacy/reports" },
   ]
 };
 
@@ -150,6 +156,7 @@ const isChildActive = (children) => {
 const menuItems = computed(() => {
     if (role === 'super_admin') return menuMap['super_admin'];
     if (role === 'doctor') return menuMap['doctor'];
+    if (role === 'pharmacy') return menuMap['pharmacy'];
     
     const baseMenus = menuMap['admin_rs'];
     if (role === 'admin_rs') return baseMenus;

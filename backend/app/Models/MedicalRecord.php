@@ -63,4 +63,9 @@ class MedicalRecord extends Model
     {
         return $this->belongsTo(User::class, 'updated_by');
     }
+
+    public function prescription()
+    {
+        return $this->hasOne(Prescription::class);
+    }
 }
