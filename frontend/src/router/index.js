@@ -262,11 +262,11 @@ router.beforeEach((to, from, next) => {
       const user = JSON.parse(userStr);
       const routeMaps = {
           'super_admin': '/superadmin/dashboard',
-          'admin_rs': '/admin-hospital/dashboard',
-          'doctor': '/doctor/dashboard',
-          'nurse': '/nurse/dashboard',
-          'cashier': '/cashier/dashboard',
-          'pharmacy': '/pharmacy/dashboard',
+          'admin_rs':    '/admin-hospital/dashboard',
+          'doctor':      '/doctor/dashboard',
+          'nurse':       '/nurse/dashboard',
+          'kasir':       '/admin-hospital/dashboard',
+          'farmasi':     '/pharmacy/dashboard',
       };
       
       const destination = routeMaps[user?.role];

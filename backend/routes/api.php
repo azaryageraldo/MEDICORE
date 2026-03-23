@@ -136,4 +136,10 @@ Route::middleware('auth:sanctum')->group(function () {
         Route::get('/consultations', [\App\Http\Controllers\Doctor\ConsultationHistoryController::class, 'index']);
         Route::get('/consultations/{id}', [\App\Http\Controllers\Doctor\ConsultationHistoryController::class, 'show']);
     });
+
+    // Pharmacy Panel Routes (for farmasi role)
+    Route::prefix('pharmacy-panel')->group(function () {
+        Route::get('/dashboard', [\App\Http\Controllers\Pharmacy\PharmacyDashboardController::class, 'index']);
+    });
 });
+
