@@ -50,6 +50,7 @@ const form = ref({
 });
 
 const availableMenus = [
+    { value: 'dashboard', label: 'Dashboard' },
     { value: 'doctors', label: 'Manajemen Dokter' },
     { value: 'doctor-schedules', label: 'Jadwal Praktek' },
     { value: 'nurses', label: 'Manajemen Perawat' },
@@ -58,7 +59,9 @@ const availableMenus = [
     { value: 'appointments', label: 'Appointment & Antrian' },
     { value: 'medical-records', label: 'Rekam Medis (EMR)' },
     { value: 'pharmacy', label: 'Farmasi & Inventory Obat' },
-    { value: 'billing', label: 'Kasir & Billing' },
+    { value: 'billing', label: 'Billing & Keuangan' },
+    { value: 'reports', label: 'Laporan & Analitik' },
+    { value: 'audit', label: 'Monitoring & Audit' },
 ];
 
 const resetForm = () => {

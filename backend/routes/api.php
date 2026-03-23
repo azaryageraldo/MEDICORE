@@ -105,6 +105,35 @@ Route::middleware('auth:sanctum')->group(function () {
         Route::get('/schedule', [\App\Http\Controllers\Doctor\ScheduleController::class, 'getSchedule']);
         Route::get('/appointments', [\App\Http\Controllers\Doctor\ScheduleController::class, 'getAppointments']);
         Route::patch('/appointments/{id}/status', [\App\Http\Controllers\Doctor\ScheduleController::class, 'updateAppointmentStatus']);
-        // The remaining 6 routes will be iteratively added here when their backend is developed
+        
+        // Queue Routes
+        Route::get('/queue', [\App\Http\Controllers\Doctor\QueueController::class, 'index']);
+        Route::post('/queue/{id}/call', [\App\Http\Controllers\Doctor\QueueController::class, 'callPatient']);
+        Route::patch('/queue/{id}/status', [\App\Http\Controllers\Doctor\QueueController::class, 'updateStatus']);
+        
+        // Patient Routes
+        Route::get('/patients', [\App\Http\Controllers\Doctor\PatientController::class, 'index']);
+        Route::get('/patients/{id}', [\App\Http\Controllers\Doctor\PatientController::class, 'show']);
+        Route::get('/patients/{id}/history', [\App\Http\Controllers\Doctor\PatientController::class, 'history']);
+        
+        // EMR (Medical Records) Routes
+        Route::get('/emr/pending', [\App\Http\Controllers\Doctor\MedicalRecordController::class, 'getPendingAppointments']);
+        Route::apiResource('emr', \App\Http\Controllers\Doctor\MedicalRecordController::class)->except(['create', 'edit', 'destroy']);
+        Route::delete('/emr/attachments/{attachmentId}', [\App\Http\Controllers\Doctor\MedicalRecordController::class, 'deleteAttachment']);
+        
+        // E-Prescription Routes
+        Route::get('/prescriptions/pending', [\App\Http\Controllers\Doctor\PrescriptionController::class, 'getPending']);
+        Route::get('/prescriptions/medicines', [\App\Http\Controllers\Doctor\PrescriptionController::class, 'searchMedicines']);
+        Route::get('/prescriptions', [\App\Http\Controllers\Doctor\PrescriptionController::class, 'index']);
+        Route::post('/prescriptions', [\App\Http\Controllers\Doctor\PrescriptionController::class, 'store']);
+        
+        // Medical Orders (Lab & Radiology)
+        Route::get('/orders/patients', [\App\Http\Controllers\Doctor\MedicalOrderController::class, 'searchPatients']);
+        Route::get('/orders', [\App\Http\Controllers\Doctor\MedicalOrderController::class, 'index']);
+        Route::post('/orders', [\App\Http\Controllers\Doctor\MedicalOrderController::class, 'store']);
+        
+        // Consultation History Routes
+        Route::get('/consultations', [\App\Http\Controllers\Doctor\ConsultationHistoryController::class, 'index']);
+        Route::get('/consultations/{id}', [\App\Http\Controllers\Doctor\ConsultationHistoryController::class, 'show']);
     });
 });

@@ -28,6 +28,13 @@ import AdminHospitalReports from '@/views/AdminHospital/Reports.vue'
 import AdminHospitalAudit from '@/views/AdminHospital/Audit.vue'
 import DoctorDashboard from '@/views/Doctor/Dashboard.vue'
 import DoctorSchedule from '@/views/Doctor/Schedule.vue'
+import DoctorQueue from '@/views/Doctor/Queue.vue'
+import DoctorPatients from '@/views/Doctor/Patients.vue'
+import DoctorEMR from '@/views/Doctor/EMR.vue'
+import DoctorPrescriptions from '@/views/Doctor/Prescriptions.vue'
+import DoctorOrders from '@/views/Doctor/Orders.vue'
+import DoctorConsultations from '@/views/Doctor/Consultations.vue'
+import PharmacyDashboard from '@/views/Pharmacy/Dashboard.vue'
 
 // Placeholder page factory for routes that are under development
 const ComingSoon = (title) => ({
@@ -220,12 +227,18 @@ const router = createRouter({
     // DOCTOR ROUTES
     { path: '/doctor/dashboard', name: 'doctor.dashboard', component: DoctorDashboard, meta: { requiresAuth: true } },
     { path: '/doctor/schedules', name: 'doctor.schedules', component: DoctorSchedule, meta: { requiresAuth: true } },
-    { path: '/doctor/queue', name: 'doctor.queue', component: ComingSoon('Antrian Pasien'), meta: { requiresAuth: true } },
-    { path: '/doctor/patients', name: 'doctor.patients', component: ComingSoon('Data Pasien'), meta: { requiresAuth: true } },
-    { path: '/doctor/emr', name: 'doctor.emr', component: ComingSoon('Rekam Medis (EMR)'), meta: { requiresAuth: true } },
-    { path: '/doctor/prescriptions', name: 'doctor.prescriptions', component: ComingSoon('E-Prescription'), meta: { requiresAuth: true } },
-    { path: '/doctor/orders', name: 'doctor.orders', component: ComingSoon('Order Penunjang'), meta: { requiresAuth: true } },
-    { path: '/doctor/consultations', name: 'doctor.consultations', component: ComingSoon('Riwayat Konsultasi'), meta: { requiresAuth: true } },
+    { path: '/doctor/queue', name: 'doctor.queue', component: DoctorQueue, meta: { requiresAuth: true } },
+    { path: '/doctor/patients', name: 'doctor.patients', component: DoctorPatients, meta: { requiresAuth: true } },
+    { path: '/doctor/emr', name: 'doctor.emr', component: DoctorEMR, meta: { requiresAuth: true } },
+    { path: '/doctor/prescriptions', name: 'doctor.prescriptions', component: DoctorPrescriptions, meta: { requiresAuth: true } },
+    { path: '/doctor/orders', name: 'doctor.orders', component: DoctorOrders, meta: { requiresAuth: true } },
+    { path: '/doctor/consultations', name: 'doctor.consultations', component: DoctorConsultations, meta: { requiresAuth: true } },
+
+    // PHARMACY ROUTES
+    { path: '/pharmacy/dashboard', name: 'pharmacy.dashboard', component: PharmacyDashboard, meta: { requiresAuth: true } },
+    { path: '/pharmacy/prescriptions', name: 'pharmacy.prescriptions', component: ComingSoon('E-Prescription'), meta: { requiresAuth: true } },
+    { path: '/pharmacy/medicines', name: 'pharmacy.medicines', component: ComingSoon('Master Data Obat'), meta: { requiresAuth: true } },
+    { path: '/pharmacy/reports', name: 'pharmacy.reports', component: ComingSoon('Laporan / Riwayat'), meta: { requiresAuth: true } },
   ],
   scrollBehavior(to, from, savedPosition) {
     return { top: 0, behavior: 'smooth' }
@@ -253,6 +266,7 @@ router.beforeEach((to, from, next) => {
           'doctor': '/doctor/dashboard',
           'nurse': '/nurse/dashboard',
           'cashier': '/cashier/dashboard',
+          'pharmacy': '/pharmacy/dashboard',
       };
       
       const destination = routeMaps[user?.role];

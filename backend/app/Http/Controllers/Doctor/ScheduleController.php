@@ -4,6 +4,8 @@ namespace App\Http\Controllers\Doctor;
 
 use App\Http\Controllers\Controller;
 use App\Services\Doctor\ScheduleService;
+use App\Http\Requests\Doctor\GetAppointmentsRequest;
+use App\Http\Requests\Doctor\UpdateAppointmentStatusRequest;
 use Illuminate\Http\Request;
 use Illuminate\Validation\ValidationException;
 
@@ -32,12 +34,12 @@ class ScheduleController extends Controller
     /**
      * Display a paginated list of the doctor's appointments.
      */
-    public function getAppointments(Request $request)
+    public function getAppointments(GetAppointmentsRequest $request)
     {
         $doctorId = auth()->id();
         $hospitalId = auth()->user()->hospital_id;
 
-        $appointments = $this->scheduleService->getMyAppointments($doctorId, $hospitalId, $request->all(), $request->per_page ?? 10);
+        $appointments = $this->scheduleService->getMyAppointments($doctorId, $hospitalId, $request->validated(), $request->per_page ?? 10);
 
         return response()->json($appointments);
     }
@@ -45,12 +47,8 @@ class ScheduleController extends Controller
     /**
      * Update the status of an appointment (e.g., mark as completed).
      */
-    public function updateAppointmentStatus(Request $request, $id)
+    public function updateAppointmentStatus(UpdateAppointmentStatusRequest $request, $id)
     {
-        $request->validate([
-            'status' => 'required|string|in:scheduled,completed,cancelled'
-        ]);
-
         try {
             $doctorId = auth()->id();
             $hospitalId = auth()->user()->hospital_id;
