@@ -125,6 +125,14 @@ const menuMap = {
     { name: "E-Prescription",     icon: Pill,            path: "/pharmacy/prescriptions" },
     { name: "Master Data Obat",   icon: Package,         path: "/pharmacy/medicines" },
     { name: "Laporan/Riwayat",    icon: FileText,        path: "/pharmacy/reports" },
+  ],
+  kasir: [
+    { name: "Dashboard",        icon: LayoutDashboard, path: "/kasir/dashboard" },
+    { name: "Billing",          icon: FileText,        path: "/kasir/billing" },
+    { name: "Pembayaran",       icon: CreditCard,      path: "/kasir/payments" },
+    { name: "Invoice",          icon: FileText,        path: "/kasir/invoices" },
+    { name: "Laporan Keuangan", icon: DollarSign,      path: "/kasir/reports" },
+    { name: "Rekonsiliasi",     icon: Activity,        path: "/kasir/reconciliation" },
   ]
 };
 
@@ -158,39 +166,12 @@ const menuItems = computed(() => {
     if (role === 'doctor')      return menuMap['doctor'];
     if (role === 'farmasi')     return menuMap['pharmacy'];
     if (role === 'pharmacy')    return menuMap['pharmacy'];
+    if (role === 'kasir')       return menuMap['kasir'];
 
     // admin_rs: full menu always
     if (role === 'admin_rs') return menuMap['admin_rs'];
 
-    // kasir: filter admin_rs menus based on granted user.menus
-    const baseMenus    = menuMap['admin_rs'];
-    const allowedPaths = user.menus ? user.menus.map(m => m.menu_path) : [];
-
-    // Map each DB menu_path value → the sidebar item name it unlocks
-    const pathNameMap = {
-        'dashboard':        'Dashboard',
-        'doctors':          'Manajemen Dokter',
-        'doctor-schedules': 'Manajemen Dokter',
-        'nurses':           'Manajemen Perawat',
-        'staff':            'Manajemen Kasir & Staff',
-        'patients':         'Manajemen Pasien',
-        'appointments':     'Appointment & Antrian',
-        'medical-records':  'Rekam Medis (EMR)',
-        'pharmacy':         'Farmasi & Inventory Obat',
-        'billing':          'Billing & Keuangan',
-        'reports':          'Laporan & Analitik',
-        'audit':            'Monitoring & Audit',
-    };
-
-    const allowedNames = new Set(['Dashboard']); // Dashboard always visible
-
-    allowedPaths.forEach(path => {
-        if (pathNameMap[path]) {
-            allowedNames.add(pathNameMap[path]);
-        }
-    });
-
-    return baseMenus.filter(menu => allowedNames.has(menu.name));
+    return [];
 });
 
 const router = useRouter();

@@ -140,6 +140,21 @@ Route::middleware('auth:sanctum')->group(function () {
     // Pharmacy Panel Routes (for farmasi role)
     Route::prefix('pharmacy-panel')->group(function () {
         Route::get('/dashboard', [\App\Http\Controllers\Pharmacy\PharmacyDashboardController::class, 'index']);
+        
+        // E-Prescription Management
+        Route::get('/prescriptions', [\App\Http\Controllers\Pharmacy\PrescriptionController::class, 'index']);
+        Route::get('/prescriptions/{id}', [\App\Http\Controllers\Pharmacy\PrescriptionController::class, 'show']);
+        Route::patch('/prescriptions/{id}/status', [\App\Http\Controllers\Pharmacy\PrescriptionController::class, 'update']);
+
+        // Master Data Obat (Medicine Management)
+        Route::apiResource('medicines', \App\Http\Controllers\Pharmacy\MedicineController::class);
+
+        // Reports & Activity Logs
+        Route::prefix('reports')->group(function () {
+            Route::get('/', [\App\Http\Controllers\Pharmacy\PharmacyReportController::class, 'index']);
+            Route::get('/stats', [\App\Http\Controllers\Pharmacy\PharmacyReportController::class, 'getStatistics']);
+            Route::get('/activity-logs', [\App\Http\Controllers\Pharmacy\PharmacyReportController::class, 'getActivityLogs']);
+        });
     });
 });
 

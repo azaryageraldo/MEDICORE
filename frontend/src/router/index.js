@@ -35,6 +35,10 @@ import DoctorPrescriptions from '@/views/Doctor/Prescriptions.vue'
 import DoctorOrders from '@/views/Doctor/Orders.vue'
 import DoctorConsultations from '@/views/Doctor/Consultations.vue'
 import PharmacyDashboard from '@/views/Pharmacy/Dashboard.vue'
+import PharmacyPrescriptions from '@/views/Pharmacy/PrescriptionManagement.vue'
+import PharmacyMedicines from '@/views/Pharmacy/MedicineManagement.vue'
+import PharmacyReport from '@/views/Pharmacy/PharmacyReport.vue'
+import CashierDashboard from '@/views/Cashier/Dashboard.vue'
 
 // Placeholder page factory for routes that are under development
 const ComingSoon = (title) => ({
@@ -236,9 +240,17 @@ const router = createRouter({
 
     // PHARMACY ROUTES
     { path: '/pharmacy/dashboard', name: 'pharmacy.dashboard', component: PharmacyDashboard, meta: { requiresAuth: true } },
-    { path: '/pharmacy/prescriptions', name: 'pharmacy.prescriptions', component: ComingSoon('E-Prescription'), meta: { requiresAuth: true } },
-    { path: '/pharmacy/medicines', name: 'pharmacy.medicines', component: ComingSoon('Master Data Obat'), meta: { requiresAuth: true } },
-    { path: '/pharmacy/reports', name: 'pharmacy.reports', component: ComingSoon('Laporan / Riwayat'), meta: { requiresAuth: true } },
+    { path: '/pharmacy/prescriptions', name: 'pharmacy.prescriptions', component: PharmacyPrescriptions, meta: { requiresAuth: true } },
+    { path: '/pharmacy/medicines', name: 'pharmacy.medicines', component: PharmacyMedicines, meta: { requiresAuth: true } },
+    { path: '/pharmacy/reports', name: 'pharmacy.reports', component: PharmacyReport, meta: { requiresAuth: true } },
+
+    // KASIR ROUTES
+    { path: '/kasir/dashboard', name: 'kasir.dashboard', component: CashierDashboard, meta: { requiresAuth: true } },
+    { path: '/kasir/billing', name: 'kasir.billing', component: ComingSoon('Billing & Tagihan'), meta: { requiresAuth: true } },
+    { path: '/kasir/payments', name: 'kasir.payments', component: ComingSoon('Pembayaran'), meta: { requiresAuth: true } },
+    { path: '/kasir/invoices', name: 'kasir.invoices', component: ComingSoon('Invoice'), meta: { requiresAuth: true } },
+    { path: '/kasir/reports', name: 'kasir.reports', component: ComingSoon('Laporan Keuangan'), meta: { requiresAuth: true } },
+    { path: '/kasir/reconciliation', name: 'kasir.reconciliation', component: ComingSoon('Rekonsiliasi Kas'), meta: { requiresAuth: true } },
   ],
   scrollBehavior(to, from, savedPosition) {
     return { top: 0, behavior: 'smooth' }
@@ -265,7 +277,7 @@ router.beforeEach((to, from, next) => {
           'admin_rs':    '/admin-hospital/dashboard',
           'doctor':      '/doctor/dashboard',
           'nurse':       '/nurse/dashboard',
-          'kasir':       '/admin-hospital/dashboard',
+          'kasir':       '/kasir/dashboard',
           'farmasi':     '/pharmacy/dashboard',
       };
       

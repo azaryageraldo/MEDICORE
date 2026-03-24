@@ -41,13 +41,19 @@ class MedicineSeeder extends Seeder
         foreach ($hospitals as $hid) {
             foreach ($medicines as $m) {
                 $rows[] = [
-                    'hospital_id' => $hid,
-                    'name'        => $m['name'],
-                    'description' => 'Obat ' . $m['cat'],
-                    'price'       => $m['price'],
-                    'stock'       => rand(50, 500),
-                    'created_at'  => now()->subDays(rand(10, 200)),
-                    'updated_at'  => now(),
+                    'hospital_id'    => $hid,
+                    'name'           => $m['name'],
+                    'category'       => $m['cat'],
+                    'unit'           => $units[array_rand($units)],
+                    'description'    => 'Obat ' . $m['cat'] . ' untuk meredakan gejala.',
+                    'price'          => $m['price'],
+                    'stock'          => rand(50, 500),
+                    'minimum_stock'  => rand(10, 20),
+                    'batch_number'   => 'BCH-' . strtoupper(bin2hex(random_bytes(3))),
+                    'expired_date'   => now()->addMonths(rand(6, 24))->format('Y-m-d'),
+                    'supplier'       => 'PBF Medika Sejahtera',
+                    'created_at'     => now()->subDays(rand(10, 200)),
+                    'updated_at'     => now(),
                 ];
             }
         }
