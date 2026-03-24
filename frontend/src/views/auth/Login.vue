@@ -44,11 +44,10 @@ const handleLogin = async () => {
             'admin_rs':    '/admin-hospital/dashboard',
             'doctor':      '/doctor/dashboard',
             'nurse':       '/nurse/dashboard',
-            'kasir':       '/admin-hospital/dashboard',
+            'kasir':       '/kasir/dashboard',
             'farmasi':     '/pharmacy/dashboard',
             'pharmacy':    '/pharmacy/dashboard',
-        };
-        const redirectPath = routeMaps[response.data.user.role] || '/';
+        };        const redirectPath = routeMaps[response.data.user.role] || '/';
         router.push(redirectPath);
     } catch (error) {
         if (error.response && error.response.status === 422) {
