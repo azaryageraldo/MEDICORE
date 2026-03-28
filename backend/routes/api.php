@@ -156,5 +156,21 @@ Route::middleware('auth:sanctum')->group(function () {
             Route::get('/activity-logs', [\App\Http\Controllers\Pharmacy\PharmacyReportController::class, 'getActivityLogs']);
         });
     });
+
+    // Cashier Routes
+    Route::prefix('cashier')->group(function () {
+        Route::get('/dashboard', [\App\Http\Controllers\Cashier\DashboardController::class, 'index']);
+        
+        // Billing Management
+        Route::get('/billings', [\App\Http\Controllers\Cashier\BillingController::class, 'index']);
+        Route::get('/billings/unbilled', [\App\Http\Controllers\Cashier\BillingController::class, 'unbilled']);
+        Route::get('/billings/{id}', [\App\Http\Controllers\Cashier\BillingController::class, 'show']);
+        Route::post('/billings/generate', [\App\Http\Controllers\Cashier\BillingController::class, 'generate']);
+        
+        // Payment Management
+        Route::get('/payments/pending', [\App\Http\Controllers\Cashier\PaymentController::class, 'pending']);
+        Route::post('/payments/{id}/process', [\App\Http\Controllers\Cashier\PaymentController::class, 'process']);
+        Route::get('/payments/history', [\App\Http\Controllers\Cashier\PaymentController::class, 'history']);
+    });
 });
 
