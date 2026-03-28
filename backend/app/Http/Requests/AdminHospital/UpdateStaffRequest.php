@@ -13,7 +13,8 @@ class UpdateStaffRequest extends FormRequest
 
     public function rules(): array
     {
-        $staffId = $this->route('staff') ? $this->route('staff')->id : $this->route('id');
+        $staffRouteParam = $this->route('staff') ?? $this->route('id');
+        $staffId = is_object($staffRouteParam) ? $staffRouteParam->id : $staffRouteParam;
 
         return [
             'name' => 'sometimes|required|string|max:255',
