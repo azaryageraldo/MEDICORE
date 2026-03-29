@@ -41,6 +41,8 @@ import PharmacyReport from '@/views/Pharmacy/PharmacyReport.vue'
 import CashierDashboard from '@/views/Cashier/Dashboard.vue'
 import CashierBilling from '@/views/Cashier/Billing.vue'
 import CashierPayment from '@/views/Cashier/Payment.vue'
+import CashierInvoice from '@/views/Cashier/Invoice.vue'
+import CashierReport from '@/views/Cashier/Report.vue'
 
 // Placeholder page factory for routes that are under development
 const ComingSoon = (title) => ({
@@ -250,8 +252,8 @@ const router = createRouter({
     { path: '/kasir/dashboard', name: 'kasir.dashboard', component: CashierDashboard, meta: { requiresAuth: true } },
     { path: '/kasir/billing', name: 'kasir.billing', component: CashierBilling, meta: { requiresAuth: true } },
     { path: '/kasir/payments', name: 'kasir.payments', component: CashierPayment, meta: { requiresAuth: true } },
-    { path: '/kasir/invoices', name: 'kasir.invoices', component: ComingSoon('Invoice'), meta: { requiresAuth: true } },
-    { path: '/kasir/reports', name: 'kasir.reports', component: ComingSoon('Laporan Keuangan'), meta: { requiresAuth: true } },
+    { path: '/kasir/invoices', name: 'kasir.invoices', component: CashierInvoice, meta: { requiresAuth: true } },
+    { path: '/kasir/reports', name: 'kasir.reports', component: CashierReport, meta: { requiresAuth: true } },
     { path: '/kasir/reconciliation', name: 'kasir.reconciliation', component: ComingSoon('Rekonsiliasi Kas'), meta: { requiresAuth: true } },
   ],
   scrollBehavior(to, from, savedPosition) {

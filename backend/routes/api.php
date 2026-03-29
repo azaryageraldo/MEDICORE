@@ -1,4 +1,4 @@
-<?php
+    <?php
 
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
@@ -171,6 +171,12 @@ Route::middleware('auth:sanctum')->group(function () {
         Route::get('/payments/pending', [\App\Http\Controllers\Cashier\PaymentController::class, 'pending']);
         Route::post('/payments/{id}/process', [\App\Http\Controllers\Cashier\PaymentController::class, 'process']);
         Route::get('/payments/history', [\App\Http\Controllers\Cashier\PaymentController::class, 'history']);
+        
+        // Invoice Management
+        Route::get('/invoices', [\App\Http\Controllers\Cashier\InvoiceController::class, 'index']);
+        Route::get('/invoices/{id}', [\App\Http\Controllers\Cashier\InvoiceController::class, 'show']);
+
+        Route::get('/reports', [\App\Http\Controllers\Cashier\FinancialReportController::class, 'index']);
     });
 });
 
