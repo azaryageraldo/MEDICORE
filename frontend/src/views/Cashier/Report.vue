@@ -139,19 +139,20 @@ onMounted(() => {
       </div>
 
       <!-- Header & Breadcrumb -->
-      <div class="flex flex-col md:flex-row justify-between items-start md:items-end gap-4 print:hidden">
+      <Breadcrumb 
+        :items="[
+          { label: 'Manajemen Kasir', path: '/kasir/dashboard' },
+          { label: 'Laporan Keuangan' }
+        ]" 
+        class="print:hidden"
+      />
+      <div class="flex flex-col md:flex-row justify-between items-start md:items-end gap-4 border-b border-slate-200 pb-4 print:hidden">
         <div>
-          <Breadcrumb 
-            :items="[
-              { label: 'Kasir', link: '/kasir/dashboard' },
-              { label: 'Laporan Keuangan' }
-            ]" 
-          />
-          <h1 class="text-3xl font-black text-slate-900 tracking-tight uppercase mt-2 flex items-center gap-3">
+          <h1 class="text-3xl font-black text-slate-800 uppercase tracking-tight flex items-center gap-3">
             <Activity class="h-8 w-8 text-teal-600" stroke-width="2.5" />
             Laporan Keuangan
           </h1>
-          <p class="text-sm font-bold text-slate-500 tracking-wide mt-1">
+          <p class="text-slate-500 font-medium mt-1">
             Ringkasan pendapatan kasir harian dan bulanan.
           </p>
         </div>
