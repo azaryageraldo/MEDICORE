@@ -14,7 +14,8 @@ class UpdateDoctorRequest extends FormRequest
 
     public function rules(): array
     {
-        $doctorId = $this->route('doctor')->id ?? $this->route('doctor');
+        $doctor = $this->route('doctor');
+        $doctorId = is_object($doctor) ? $doctor->id : $doctor;
 
         return [
             'name' => ['required', 'string', 'max:255'],

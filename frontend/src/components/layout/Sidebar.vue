@@ -132,7 +132,13 @@ const menuMap = {
     { name: "Pembayaran",       icon: CreditCard,      path: "/kasir/payments" },
     { name: "Invoice",          icon: FileText,        path: "/kasir/invoices" },
     { name: "Laporan Keuangan", icon: DollarSign,      path: "/kasir/reports" },
-    { name: "Rekonsiliasi",     icon: Activity,        path: "/kasir/reconciliation" },
+  ],
+  nurse: [
+    { name: "Dashboard",          icon: LayoutDashboard, path: "/nurse/dashboard" },
+    { name: "Manajemen Pasien",   icon: Users,           path: "/nurse/patients" },
+    { name: "Triage / Data Awal", icon: HeartPulse,      path: "/nurse/triage" },
+    { name: "Antrian",            icon: Calendar,        path: "/nurse/queue" },
+    { name: "Assist Dokter",      icon: Stethoscope,     path: "/nurse/assist" },
   ]
 };
 
@@ -167,6 +173,8 @@ const menuItems = computed(() => {
     if (role === 'farmasi')     return menuMap['pharmacy'];
     if (role === 'pharmacy')    return menuMap['pharmacy'];
     if (role === 'kasir')       return menuMap['kasir'];
+    if (role === 'nurse')       return menuMap['nurse'];
+    if (role === 'perawat')     return menuMap['nurse'];
 
     // admin_rs: full menu always
     if (role === 'admin_rs') return menuMap['admin_rs'];
