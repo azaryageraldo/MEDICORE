@@ -13,7 +13,8 @@ class UpdateNurseRequest extends FormRequest
 
     public function rules(): array
     {
-        $nurseId = $this->route('nurse')->id;
+        $nurse = $this->route('nurse');
+        $nurseId = is_object($nurse) ? $nurse->id : $nurse;
 
         return [
             'name' => 'sometimes|required|string|max:255',

@@ -34,6 +34,11 @@ import DoctorEMR from '@/views/Doctor/EMR.vue'
 import DoctorPrescriptions from '@/views/Doctor/Prescriptions.vue'
 import DoctorOrders from '@/views/Doctor/Orders.vue'
 import DoctorConsultations from '@/views/Doctor/Consultations.vue'
+import NurseDashboard from '@/views/Nurse/Dashboard.vue'
+import NursePatients from '@/views/Nurse/Patients.vue'
+import NurseTriage from '@/views/Nurse/Triage.vue'
+import NurseQueue from '@/views/Nurse/Queue.vue'
+import NurseAssist from '@/views/Nurse/Assist.vue'
 import PharmacyDashboard from '@/views/Pharmacy/Dashboard.vue'
 import PharmacyPrescriptions from '@/views/Pharmacy/PrescriptionManagement.vue'
 import PharmacyMedicines from '@/views/Pharmacy/MedicineManagement.vue'
@@ -242,6 +247,13 @@ const router = createRouter({
     { path: '/doctor/orders', name: 'doctor.orders', component: DoctorOrders, meta: { requiresAuth: true } },
     { path: '/doctor/consultations', name: 'doctor.consultations', component: DoctorConsultations, meta: { requiresAuth: true } },
 
+    // NURSE ROUTES
+    { path: '/nurse/dashboard', name: 'nurse.dashboard', component: NurseDashboard, meta: { requiresAuth: true } },
+    { path: '/nurse/patients', name: 'nurse.patients', component: NursePatients, meta: { requiresAuth: true } },
+    { path: '/nurse/triage', name: 'nurse.triage', component: NurseTriage, meta: { requiresAuth: true } },
+    { path: '/nurse/queue', name: 'nurse.queue', component: NurseQueue, meta: { requiresAuth: true } },
+    { path: '/nurse/assist', name: 'nurse.assist', component: NurseAssist, meta: { requiresAuth: true } },
+
     // PHARMACY ROUTES
     { path: '/pharmacy/dashboard', name: 'pharmacy.dashboard', component: PharmacyDashboard, meta: { requiresAuth: true } },
     { path: '/pharmacy/prescriptions', name: 'pharmacy.prescriptions', component: PharmacyPrescriptions, meta: { requiresAuth: true } },
@@ -254,7 +266,6 @@ const router = createRouter({
     { path: '/kasir/payments', name: 'kasir.payments', component: CashierPayment, meta: { requiresAuth: true } },
     { path: '/kasir/invoices', name: 'kasir.invoices', component: CashierInvoice, meta: { requiresAuth: true } },
     { path: '/kasir/reports', name: 'kasir.reports', component: CashierReport, meta: { requiresAuth: true } },
-    { path: '/kasir/reconciliation', name: 'kasir.reconciliation', component: ComingSoon('Rekonsiliasi Kas'), meta: { requiresAuth: true } },
   ],
   scrollBehavior(to, from, savedPosition) {
     return { top: 0, behavior: 'smooth' }
