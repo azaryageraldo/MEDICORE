@@ -178,5 +178,26 @@ Route::middleware('auth:sanctum')->group(function () {
 
         Route::get('/reports', [\App\Http\Controllers\Cashier\FinancialReportController::class, 'index']);
     });
+
+    // Nurse Routes
+    Route::prefix('nurse')->group(function () {
+        Route::get('/dashboard', [\App\Http\Controllers\Nurse\DashboardController::class, 'index']);
+        
+        // Manajemen Pasien
+        Route::apiResource('patients', \App\Http\Controllers\Nurse\PatientController::class)->except(['destroy']);
+
+        // Triage
+        Route::get('/triages', [\App\Http\Controllers\Nurse\TriageController::class, 'index']);
+        Route::post('/triages', [\App\Http\Controllers\Nurse\TriageController::class, 'store']);
+
+        // Queue Management
+        Route::get('/queue', [\App\Http\Controllers\Nurse\QueueController::class, 'index']);
+        Route::post('/queue/{id}/call', [\App\Http\Controllers\Nurse\QueueController::class, 'callPatient']);
+        Route::patch('/queue/{id}/status', [\App\Http\Controllers\Nurse\QueueController::class, 'updateStatus']);
+
+        // Assist Dokter
+        Route::get('/assist', [\App\Http\Controllers\Nurse\AssistController::class, 'index']);
+        Route::post('/assist/{id}', [\App\Http\Controllers\Nurse\AssistController::class, 'submit']);
+    });
 });
 
