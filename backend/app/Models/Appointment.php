@@ -48,6 +48,11 @@ class Appointment extends Model
         return $this->hasOne(MedicalRecord::class);
     }
 
+    public function triage()
+    {
+        return $this->hasOne(Triage::class);
+    }
+
     public function billing()
     {
         return $this->hasOne(Billing::class);
